@@ -1,0 +1,103 @@
+name: render
+# One 3D episode for the Hidden Class site: story and voice on one machine, the frames drawn with Blender
+# on up to 19 machines at once (CPU), then edited into the video on one machine.
+# Started by the site only. The finished video waits in this run's draft release, which is not public.
+run-name: "Hidden Class ${{ inputs.video }}"
+on:
+  workflow_dispatch:
+    inputs:
+      video: { description: "video id on the site", required: true, type: string }
+      site: { description: "address of the site", required: true, type: string }
+permissions:
+  contents: write   # the draft release that carries the work files and the finished video
+  id-token: write   # proves to the site that this is this repository's workflow
+concurrency: { group: "video-${{ inputs.video }}", cancel-in-progress: false }
+env:
+  VIDEO: ${{ inputs.video }}
+  SITE: ${{ inputs.site }}
+  GH_TOKEN: ${{ github.token }}
+  TAG: v-${{ inputs.video }}-${{ github.run_id }}
+  BLENDER_URL: https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      parts: ${{ steps.story.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Get the job
+        run: bash .github/fetch.sh
+      - name: Story, voice and the split of frames
+        id: story
+        run: |
+          sudo apt-get install -y -qq espeak-ng >/dev/null 2>&1 || true
+          pip install -q numpy pillow soundfile
+          mkdir -p "$RUNNER_TEMP/out"
+          HC_STAGE=prepare OUT_DIR="$RUNNER_TEMP/out" python "$RUNNER_TEMP/run.py"
+          echo "parts=$(cat "$RUNNER_TEMP/out/shards.json")" >> "$GITHUB_OUTPUT"
+          tar -C "$RUNNER_TEMP/out" -cf "$RUNNER_TEMP/prep.tar" state
+          gh release create "$TAG" --draft --title "$TAG" --notes "work files of one episode (removed when it is done)" -R "$GITHUB_REPOSITORY"
+          gh release upload "$TAG" "$RUNNER_TEMP/prep.tar" -R "$GITHUB_REPOSITORY"
+
+  render:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 19
+      matrix:
+        part: ${{ fromJson(needs.prepare.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/cache@v4
+        with: { path: ~/blender, key: blender-5.0.1-pillow-1 }
+      - name: Blender
+        run: |
+          sudo apt-get install -y -qq libxi6 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 >/dev/null 2>&1 || true
+          if [ ! -x ~/blender/blender ]; then
+            mkdir -p ~/blender && curl -sSL "$BLENDER_URL" | tar xJ -C ~/blender --strip-components=1
+            PY=$(ls ~/blender/*/python/bin/python3.* | head -1)
+            "$PY" -m ensurepip -q >/dev/null 2>&1; "$PY" -m pip install -q pillow
+          fi
+          ~/blender/blender --version | head -1
+      - name: Get the job
+        run: bash .github/fetch.sh
+      - name: Draw this part
+        run: |
+          pip install -q pillow
+          mkdir -p "$RUNNER_TEMP/out"
+          gh release download "$TAG" -p prep.tar -D "$RUNNER_TEMP" -R "$GITHUB_REPOSITORY"
+          tar -C "$RUNNER_TEMP/out" -xf "$RUNNER_TEMP/prep.tar"
+          HC_STAGE=render HC_SHARD=${{ matrix.part }} HC_BLENDER=$HOME/blender/blender OUT_DIR="$RUNNER_TEMP/out" python "$RUNNER_TEMP/run.py"
+          tar -C /tmp -cf "$RUNNER_TEMP/frames-${{ matrix.part }}.tar" frames
+          gh release upload "$TAG" "$RUNNER_TEMP/frames-${{ matrix.part }}.tar" --clobber -R "$GITHUB_REPOSITORY"
+
+  finish:
+    needs: [prepare, render]
+    if: ${{ always() && needs.prepare.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Get the job
+        run: bash .github/fetch.sh
+      - name: Edit, check and store the episode
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
+          pip install -q numpy pillow soundfile imageio imageio-ffmpeg opencv-python-headless
+          mkdir -p "$RUNNER_TEMP/out" "$RUNNER_TEMP/dl"
+          gh release download "$TAG" -p 'prep.tar' -p 'frames-*.tar' -D "$RUNNER_TEMP/dl" -R "$GITHUB_REPOSITORY"
+          tar -C "$RUNNER_TEMP/out" -xf "$RUNNER_TEMP/dl/prep.tar"
+          for f in "$RUNNER_TEMP"/dl/frames-*.tar; do tar -C /tmp -xf "$f"; done
+          rm -rf "$RUNNER_TEMP/dl"
+          HC_STAGE=finish OUT_DIR="$RUNNER_TEMP/out" python "$RUNNER_TEMP/run.py"
