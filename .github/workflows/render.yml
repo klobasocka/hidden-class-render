@@ -19,6 +19,7 @@ env:
   TAG: v-${{ inputs.video }}-${{ github.run_id }}
   BLENDER_URL: https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz
   PYTHONUNBUFFERED: "1"
+  HC_ASSETS: ${{ github.workspace }}/assets   # rooms, furniture and gear (KayKit, CC0) for the 3D engine
 
 jobs:
   prepare:
