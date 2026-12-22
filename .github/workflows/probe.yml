@@ -1,0 +1,29 @@
+name: probe
+on: { push: { branches: [probe] } }
+permissions: { contents: write }
+env: { GH_TOKEN: "${{ github.token }}", TAG: "v-probe-${{ github.run_id }}" }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: ~/blender, key: blender-5.0.1-pillow-2 }
+      - run: bash .github/blender.sh
+        env: { BLENDER_URL: "https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz" }
+      - env: { PARTS: "[0, 1, 2]" }
+        run: |
+          source .github/again.sh
+          cd "$RUNNER_TEMP"; echo x > prep.txt; tar -cf prep.tar prep.txt; cp prep.tar frames-0.tar; cp prep.tar frames-2.tar
+          again gh release create "$TAG" --draft --title "$TAG" --notes "probe" -R "$GITHUB_REPOSITORY"
+          again gh release upload "$TAG" prep.tar --clobber -R "$GITHUB_REPOSITORY"
+          again gh release upload "$TAG" frames-0.tar frames-2.tar --clobber -R "$GITHUB_REPOSITORY"
+          again gh release download "$TAG" -p prep.tar -D "$RUNNER_TEMP" --clobber -R "$GITHUB_REPOSITORY"
+          HAVE=$(gh release view "$TAG" --json assets -q '.assets[].name' -R "$GITHUB_REPOSITORY" || true)
+          echo "have: $HAVE"
+          for k in $(python3 -c 'import json, os; print(*json.loads(os.environ["PARTS"]))'); do
+            if grep -qx "frames-$k.tar" <<< "$HAVE"; then continue; fi
+            echo "RESULT part $k is missing: drawing it again"
+          done
+      - if: always()
+        run: gh release delete "$TAG" --yes -R "$GITHUB_REPOSITORY"
