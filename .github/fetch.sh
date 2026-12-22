@@ -18,4 +18,17 @@ print(json.loads(base64.b64decode(m.group(1)))["token"] if m else "")
 PY
 )
 if [ -n "$TOKEN" ]; then echo "::add-mask::$TOKEN"; fi
+# The 3D program itself (pipeline/produce3d.py, the same file the site serves at /pipeline/produce3d.py) is taken from this
+# repository when it is here, so a newer engine works even before the site is published again. The job line stays the site's.
+ENGINE="$GITHUB_WORKSPACE/pipeline/produce3d.py"
+if [ -f "$ENGINE" ] && grep -q "one 3D episode of a series" "$RUNNER_TEMP/run.py"; then
+  python3 - "$RUNNER_TEMP/run.py" "$ENGINE" <<'PY'
+import sys
+run, engine = sys.argv[1], sys.argv[2]
+src = open(run, encoding="utf-8").read()
+cut = src.index("\n# Hidden Class studio")
+open(run, "w", encoding="utf-8").write(src[:cut + 1] + open(engine, encoding="utf-8").read())
+print("engine from this repository:", engine)
+PY
+fi
 echo "job ready ($(wc -c < "$RUNNER_TEMP/run.py") bytes)"
