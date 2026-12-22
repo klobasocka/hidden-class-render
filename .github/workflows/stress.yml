@@ -54,6 +54,7 @@ jobs:
             python .github/stress/gen.py $S "$RUNNER_TEMP/s$S.json" || { echo "GEN FAILED $S" >> "$RUNNER_TEMP/res/log_$S.txt"; continue; }
             ~/blender/blender -b -P .github/stress/run.py -- "$RUNNER_TEMP/s$S.json" "$RUNNER_TEMP/r$S" 0-60 --render mid --scale 0.45 --samples 10 > "$RUNNER_TEMP/full_$S.txt" 2>&1 || true
             grep -E "^S[0-9]|Traceback|Error" "$RUNNER_TEMP/full_$S.txt" > "$RUNNER_TEMP/res/log_$S.txt" || tail -20 "$RUNNER_TEMP/full_$S.txt" > "$RUNNER_TEMP/res/log_$S.txt"
+            ~/blender/blender -b -P .github/stress/motion.py -- "$RUNNER_TEMP/s$S.json" 0-60 2>&1 | grep -E "^M|Traceback|Error" > "$RUNNER_TEMP/res/motion_$S.txt" || true
             python .github/stress/sheet.py "$RUNNER_TEMP/r$S" "$RUNNER_TEMP/res/sheet_$S.jpg" 7 230 || true
             cp "$RUNNER_TEMP/s$S.json" "$RUNNER_TEMP/res/"
           done
