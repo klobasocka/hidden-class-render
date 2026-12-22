@@ -301,7 +301,7 @@
       ],
       "line": {
        "who": "tom",
-       "text": "Morning again... wait. What happened yesterday?",
+       "text": "Mmm... morning again? Wait. What happened yesterday?",
        "mood": "worried"
       },
       "shot": {
@@ -336,7 +336,7 @@
      {
       "line": {
        "who": "tom",
-       "text": "Seventy-three days? Until what?",
+       "text": "Seventy-three days?! Until... what?",
        "mood": "shocked"
       },
       "do": [
@@ -379,7 +379,7 @@
       ],
       "line": {
        "who": "tom",
-       "text": "Do not trust the man in the hood.",
+       "text": "Do not trust... the man in the hood.",
        "mood": "scared"
       },
       "shot": {
@@ -410,8 +410,8 @@
      {
       "line": {
        "who": "tom",
-       "text": "Mara. Who is the man in the hood?",
-       "mood": "worried"
+       "text": "Mara? Who is the man in the hood?",
+       "mood": "shocked"
       },
       "shot": {
        "type": "over_shoulder",
@@ -431,7 +431,7 @@
      {
       "line": {
        "who": "mara",
-       "text": "Where did you hear that name?",
+       "text": "Where... where did you hear that name?",
        "mood": "scared"
       },
       "shot": {
@@ -466,7 +466,7 @@
      {
       "line": {
        "who": "mara",
-       "text": "Don't turn around. He's right behind you.",
+       "text": "Don't turn around... He's right behind you.",
        "mood": "scared"
       },
       "shot": {
