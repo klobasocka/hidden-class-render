@@ -1,1 +1,491 @@
-{"video_id": "selftest", "episode": 1, "episodes": 14, "engine": 2, "bible": {"title": "The Last Lantern", "logline": "x", "world_rule": "Everyone has a Memory Level.", "hidden_class": {"name": "Lantern Keeper", "rule": "y"}, "cast": [{"id": "tom", "name": "Tom", "role": "hero", "want": "", "look": {"age": "adult", "hair_style": "spiky", "shirt": "tunic", "hair": "#5a3420", "top": "#3f8f3c", "top2": "#316f2e", "skin": "#f1c7a1"}, "gender": "m", "home": "home"}, {"id": "mara", "name": "Mara", "role": "ally", "want": "", "look": {"hair_style": "ponytail", "age": "kid", "shirt": "tunic", "hair": "#b8402a", "top": "#f4f1ea", "top2": "#d9d2c4", "skin": "#c98e66"}, "gender": "f", "home": "mug"}], "episodes": [{"n": 1, "title": "Ep 1", "summary": "s", "places": ["home"], "cliffhanger": "?"}, {"n": 2, "title": "Ep 2", "summary": "s", "places": ["home"], "cliffhanger": "?"}, {"n": 3, "title": "Ep 3", "summary": "s", "places": ["home"], "cliffhanger": "?"}, {"n": 4, "title": "Ep 4", "summary": "s", "places": ["home"], "cliffhanger": "?"}, {"n": 5, "title": "Ep 5", "summary": "s", "places": ["home"], "cliffhanger": "?"}, {"n": 6, "title": "Ep 6", "summary": "s", "places": ["home"], "cliffhanger": "?"}, {"n": 7, "title": "Ep 7", "summary": "s", "places": ["home"], "cliffhanger": "?"}, {"n": 8, "title": "Ep 8", "summary": "s", "places": ["home"], "cliffhanger": "?"}, {"n": 9, "title": "Ep 9", "summary": "s", "places": ["home"], "cliffhanger": "?"}, {"n": 10, "title": "Ep 10", "summary": "s", "places": ["home"], "cliffhanger": "?"}, {"n": 11, "title": "Ep 11", "summary": "s", "places": ["home"], "cliffhanger": "?"}, {"n": 12, "title": "Ep 12", "summary": "s", "places": ["home"], "cliffhanger": "?"}, {"n": 13, "title": "Ep 13", "summary": "s", "places": ["home"], "cliffhanger": "?"}, {"n": 14, "title": "Ep 14", "summary": "s", "places": ["home"], "cliffhanger": "?"}], "narrator_voice": "am_puck", "narration": "third", "world": {"characters": {"tom": {"name": "Tom", "role": "hero", "look": {"age": "adult", "hair_style": "spiky", "shirt": "tunic", "hair": "#5a3420", "top": "#3f8f3c", "top2": "#316f2e", "skin": "#f1c7a1"}, "voice": "am_liam", "gender": "m", "home": "home"}, "mara": {"name": "Mara", "role": "ally", "look": {"hair_style": "ponytail", "age": "kid", "shirt": "tunic", "hair": "#b8402a", "top": "#f4f1ea", "top2": "#d9d2c4", "skin": "#c98e66"}, "voice": "af_sky", "gender": "f", "home": null}}, "places": {"home": {"id": "home", "name": "Tom's cottage", "rooms": [{"name": "bedroom", "template": "bedroom"}, {"name": "kitchen", "template": "kitchen"}], "seed": 11}, "square": {"id": "square", "name": "Market Square", "template": "town_square", "seed": 12}}, "items": {"note": {"kind": "note", "name": "Old note", "color": "#8a8a8a"}, "ring": {"kind": "ring", "name": "Memory Ring", "color": "#d8b24a"}}, "state": {"note": {"owner": null, "worn": false, "where": null}, "ring": {"owner": "tom", "worn": true, "where": null}}}, "version": 2}, "screenplay": {"title": "The Last Lantern", "summary": "Tom wakes, his ring counts down, a note warns him; Mara at the kitchen table; the square.", "scenes": [{"place": "home", "room": "bedroom", "time": "day", "people": {"tom": {"at": "bed", "pose": "lie", "mood": "asleep"}}, "things": {"note": {"at": "bedroom/nightstand", "text": "Do not trust the man in the hood."}}, "beats": [{"say": "Morning light crept over the little cottage at the edge of town.", "shot": {"type": "establishing", "move": "push_in"}}, {"line": {"who": "tom", "text": "Sunrise again... huh? What happened yesterday?", "mood": "worried"}, "shot": {"type": "closeup", "on": "tom"}}, {"say": "Tom had no idea. He never did.", "do": [{"who": "tom", "act": "wake_up"}, {"who": "tom", "act": "get_up"}]}, {"say": "The ring on his finger glowed: seventy three days left.", "do": [{"who": "tom", "act": "look_at_hand"}], "shot": {"type": "closeup", "on": "tom"}, "fx": [{"kind": "glow", "on": "ring"}]}, {"say": "On the nightstand lay a note in his own handwriting.", "do": [{"who": "tom", "act": "go", "to": "bedroom/nightstand"}, {"who": "tom", "act": "take", "item": "note"}]}, {"do": [{"who": "tom", "act": "examine", "item": "note"}], "line": {"who": "tom", "text": "Do not trust the man in the hood.", "mood": "shocked"}}]}, {"place": "home", "room": "kitchen", "time": "day", "people": {"mara": {"at": "table"}, "tom": {"at": "door"}}, "beats": [{"line": {"who": "mara", "text": "You are late again, sleepyhead.", "mood": "happy"}, "shot": {"type": "medium", "on": "mara"}}, {"line": {"who": "tom", "text": "Mara, who is the man in the hood?", "mood": "worried"}, "shot": {"type": "over_shoulder", "on": "tom"}}, {"say": "Mara's smile was gone in a heartbeat.", "mood": {"mara": "scared"}, "shot": {"type": "closeup", "on": "mara"}}]}, {"place": "square", "time": "day", "crowd": 6, "people": {"tom": {"at": "front"}, "mara": {"at": "left"}}, "beats": [{"say": "Outside, the market square was already loud.", "shot": {"type": "establishing"}}, {"line": {"who": "mara", "text": "Not here. Somebody is always listening.", "mood": "scared"}, "shot": {"type": "medium", "on": "mara"}}]}]}, "settings": {"length": 40, "language": "English", "voice": "am_puck", "voice_id": "am_puck", "captions": "word", "music": "epic"}, "cpu_scale": 0.75, "cpu_samples": 10}
+{
+ "video_id": "selftest",
+ "episode": 1,
+ "episodes": 14,
+ "engine": 2,
+ "bible": {
+  "title": "The Last Lantern",
+  "logline": "x",
+  "world_rule": "Everyone has a Memory Level.",
+  "hidden_class": {
+   "name": "Lantern Keeper",
+   "rule": "y"
+  },
+  "cast": [
+   {
+    "id": "tom",
+    "name": "Tom",
+    "role": "hero",
+    "want": "",
+    "look": {
+     "age": "adult",
+     "hair_style": "spiky",
+     "shirt": "tunic",
+     "hair": "#5a3420",
+     "top": "#3f8f3c",
+     "top2": "#316f2e",
+     "skin": "#f1c7a1"
+    },
+    "gender": "m",
+    "home": "home"
+   },
+   {
+    "id": "mara",
+    "name": "Mara",
+    "role": "ally",
+    "want": "",
+    "look": {
+     "hair_style": "ponytail",
+     "age": "kid",
+     "shirt": "tunic",
+     "hair": "#b8402a",
+     "top": "#f4f1ea",
+     "top2": "#d9d2c4",
+     "skin": "#c98e66"
+    },
+    "gender": "f",
+    "home": "mug"
+   }
+  ],
+  "episodes": [
+   {
+    "n": 1,
+    "title": "Ep 1",
+    "summary": "s",
+    "places": [
+     "home"
+    ],
+    "cliffhanger": "?"
+   },
+   {
+    "n": 2,
+    "title": "Ep 2",
+    "summary": "s",
+    "places": [
+     "home"
+    ],
+    "cliffhanger": "?"
+   },
+   {
+    "n": 3,
+    "title": "Ep 3",
+    "summary": "s",
+    "places": [
+     "home"
+    ],
+    "cliffhanger": "?"
+   },
+   {
+    "n": 4,
+    "title": "Ep 4",
+    "summary": "s",
+    "places": [
+     "home"
+    ],
+    "cliffhanger": "?"
+   },
+   {
+    "n": 5,
+    "title": "Ep 5",
+    "summary": "s",
+    "places": [
+     "home"
+    ],
+    "cliffhanger": "?"
+   },
+   {
+    "n": 6,
+    "title": "Ep 6",
+    "summary": "s",
+    "places": [
+     "home"
+    ],
+    "cliffhanger": "?"
+   },
+   {
+    "n": 7,
+    "title": "Ep 7",
+    "summary": "s",
+    "places": [
+     "home"
+    ],
+    "cliffhanger": "?"
+   },
+   {
+    "n": 8,
+    "title": "Ep 8",
+    "summary": "s",
+    "places": [
+     "home"
+    ],
+    "cliffhanger": "?"
+   },
+   {
+    "n": 9,
+    "title": "Ep 9",
+    "summary": "s",
+    "places": [
+     "home"
+    ],
+    "cliffhanger": "?"
+   },
+   {
+    "n": 10,
+    "title": "Ep 10",
+    "summary": "s",
+    "places": [
+     "home"
+    ],
+    "cliffhanger": "?"
+   },
+   {
+    "n": 11,
+    "title": "Ep 11",
+    "summary": "s",
+    "places": [
+     "home"
+    ],
+    "cliffhanger": "?"
+   },
+   {
+    "n": 12,
+    "title": "Ep 12",
+    "summary": "s",
+    "places": [
+     "home"
+    ],
+    "cliffhanger": "?"
+   },
+   {
+    "n": 13,
+    "title": "Ep 13",
+    "summary": "s",
+    "places": [
+     "home"
+    ],
+    "cliffhanger": "?"
+   },
+   {
+    "n": 14,
+    "title": "Ep 14",
+    "summary": "s",
+    "places": [
+     "home"
+    ],
+    "cliffhanger": "?"
+   }
+  ],
+  "narrator_voice": "am_puck",
+  "narration": "third",
+  "world": {
+   "characters": {
+    "tom": {
+     "name": "Tom",
+     "role": "hero",
+     "look": {
+      "age": "adult",
+      "hair_style": "spiky",
+      "shirt": "tunic",
+      "hair": "#5a3420",
+      "top": "#3f8f3c",
+      "top2": "#316f2e",
+      "skin": "#f1c7a1"
+     },
+     "voice": "am_liam",
+     "gender": "m",
+     "home": "home"
+    },
+    "mara": {
+     "name": "Mara",
+     "role": "ally",
+     "look": {
+      "hair_style": "ponytail",
+      "age": "kid",
+      "shirt": "tunic",
+      "hair": "#b8402a",
+      "top": "#f4f1ea",
+      "top2": "#d9d2c4",
+      "skin": "#c98e66"
+     },
+     "voice": "af_sky",
+     "gender": "f",
+     "home": null
+    }
+   },
+   "places": {
+    "home": {
+     "id": "home",
+     "name": "Tom's cottage",
+     "rooms": [
+      {
+       "name": "bedroom",
+       "template": "bedroom"
+      },
+      {
+       "name": "kitchen",
+       "template": "kitchen"
+      }
+     ],
+     "seed": 11
+    },
+    "square": {
+     "id": "square",
+     "name": "Market Square",
+     "template": "town_square",
+     "seed": 12
+    }
+   },
+   "items": {
+    "note": {
+     "kind": "note",
+     "name": "Old note",
+     "color": "#8a8a8a"
+    },
+    "ring": {
+     "kind": "ring",
+     "name": "Memory Ring",
+     "color": "#d8b24a"
+    }
+   },
+   "state": {
+    "note": {
+     "owner": null,
+     "worn": false,
+     "where": null
+    },
+    "ring": {
+     "owner": "tom",
+     "worn": true,
+     "where": null
+    }
+   }
+  },
+  "version": 2
+ },
+ "screenplay": {
+  "title": "The Last Lantern",
+  "summary": "Tom wakes with no memory and a countdown on his ring; his own note warns him; Mara knows the hooded man.",
+  "scenes": [
+   {
+    "place": "home",
+    "room": "bedroom",
+    "time": "day",
+    "people": {
+     "tom": {
+      "at": "bed",
+      "pose": "lie",
+      "mood": "asleep"
+     }
+    },
+    "things": {
+     "note": {
+      "at": "bedroom/nightstand",
+      "text": "Do not trust the man in the hood."
+     }
+    },
+    "crowd": 0,
+    "beats": [
+     {
+      "say": "Every morning Tom forgot yesterday. This morning, someone was counting on it.",
+      "shot": {
+       "type": "establishing",
+       "move": "push_in"
+      }
+     },
+     {
+      "do": [
+       {
+        "who": "tom",
+        "act": "wake_up"
+       }
+      ],
+      "line": {
+       "who": "tom",
+       "text": "Morning again... wait. What happened yesterday?",
+       "mood": "worried"
+      },
+      "shot": {
+       "type": "closeup",
+       "on": "tom"
+      }
+     },
+     {
+      "say": "His ring knew. It was counting down.",
+      "do": [
+       {
+        "who": "tom",
+        "act": "look_at_hand"
+       }
+      ],
+      "fx": [
+       {
+        "kind": "glow",
+        "on": "ring"
+       }
+      ],
+      "shot": {
+       "type": "insert",
+       "on": "ring"
+      },
+      "card": {
+       "title": "Days left",
+       "value": "73",
+       "kind": "bad"
+      }
+     },
+     {
+      "line": {
+       "who": "tom",
+       "text": "Seventy-three days? Until what?",
+       "mood": "shocked"
+      },
+      "do": [
+       {
+        "who": "tom",
+        "act": "get_up"
+       }
+      ],
+      "shot": {
+       "type": "full",
+       "on": "tom"
+      }
+     },
+     {
+      "say": "On the nightstand waited a note. In his own handwriting.",
+      "do": [
+       {
+        "who": "tom",
+        "act": "go",
+        "to": "bedroom/nightstand"
+       },
+       {
+        "who": "tom",
+        "act": "take",
+        "item": "note"
+       }
+      ],
+      "shot": {
+       "type": "follow",
+       "on": "tom"
+      }
+     },
+     {
+      "do": [
+       {
+        "who": "tom",
+        "act": "examine",
+        "item": "note"
+       }
+      ],
+      "line": {
+       "who": "tom",
+       "text": "Do not trust the man in the hood.",
+       "mood": "scared"
+      },
+      "shot": {
+       "type": "insert",
+       "on": "note"
+      }
+     }
+    ]
+   },
+   {
+    "place": "home",
+    "room": "kitchen",
+    "time": "day",
+    "people": {
+     "mara": {
+      "at": "table",
+      "pose": "stand",
+      "mood": "happy"
+     },
+     "tom": {
+      "at": "door",
+      "pose": "stand",
+      "mood": "worried"
+     }
+    },
+    "crowd": 0,
+    "beats": [
+     {
+      "line": {
+       "who": "tom",
+       "text": "Mara. Who is the man in the hood?",
+       "mood": "worried"
+      },
+      "shot": {
+       "type": "over_shoulder",
+       "on": "mara"
+      }
+     },
+     {
+      "say": "Mara knew. She had promised never to tell.",
+      "mood": {
+       "mara": "scared"
+      },
+      "shot": {
+       "type": "closeup",
+       "on": "mara"
+      }
+     },
+     {
+      "line": {
+       "who": "mara",
+       "text": "Where did you hear that name?",
+       "mood": "scared"
+      },
+      "shot": {
+       "type": "medium",
+       "on": "mara"
+      }
+     }
+    ]
+   },
+   {
+    "place": "square",
+    "time": "day",
+    "people": {
+     "tom": {
+      "at": "front",
+      "pose": "stand"
+     },
+     "mara": {
+      "at": "left",
+      "pose": "stand"
+     }
+    },
+    "crowd": 6,
+    "beats": [
+     {
+      "say": "In the square, a hooded figure stopped walking.",
+      "crowd": "idle",
+      "shot": {
+       "type": "establishing"
+      }
+     },
+     {
+      "line": {
+       "who": "mara",
+       "text": "Don't turn around. He's right behind you.",
+       "mood": "scared"
+      },
+      "shot": {
+       "type": "closeup",
+       "on": "mara"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "settings": {
+  "length": 40,
+  "language": "English",
+  "voice": "am_puck",
+  "voice_id": "am_puck",
+  "captions": "word",
+  "music": "epic"
+ },
+ "cpu_scale": 0.75,
+ "cpu_samples": 10
+}
