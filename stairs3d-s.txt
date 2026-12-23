@@ -1,0 +1,2 @@
+163 s on x86_64, 432x768, 0 references
+Still from a modern 3D animated feature film, stylized characters with big expressive eyes, soft global illumination, rich real materials, cinematic lighting, shallow depth of field, highly detailed. The tall narrow spiral iron staircase inside the Statue of Liberty, seen from below, walls are the folded green copper robe with an iron frame, thin shafts of light come through small holes, dust in the air. No people.
