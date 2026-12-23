@@ -9,3 +9,4 @@ All of them are KayKit kits by Kay Lousberg (https://kaylousberg.com), released 
 - `kaykit/gear`      – KayKit Character Pack: Adventures (weapons, books, mugs)
 
 Font for handwriting on notes: `fonts/Caveat.ttf` – Caveat by Impallari Type, SIL Open Font License 1.1 (`fonts/OFL-Caveat.txt`).
+Font of the captions: `fonts/LilitaOne-Regular.ttf` – Lilita One by Juan Montoreano, SIL Open Font License 1.1 (`fonts/OFL-LilitaOne.txt`).

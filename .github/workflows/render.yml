@@ -2,6 +2,7 @@ name: render
 # One 3D episode for the Hidden Class site: story and voice on one machine, the frames drawn with Blender
 # on up to 19 machines at once (CPU), then edited into the video on one machine.
 # Started by the site only. The finished video waits in this run's draft release, which is not public.
+# The steps live in .github/*.sh; the workflow "chain" tests the very same scripts with a site and a network that misbehave.
 run-name: "Hidden Class ${{ inputs.video }}"
 on:
   workflow_dispatch:
@@ -24,7 +25,7 @@ env:
 jobs:
   prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     outputs:
       parts: ${{ steps.story.outputs.parts }}
     steps:
@@ -35,16 +36,7 @@ jobs:
         run: bash .github/fetch.sh
       - name: Story, voice and the split of frames
         id: story
-        run: |
-          source .github/again.sh
-          sudo apt-get install -y -qq espeak-ng >/dev/null 2>&1 || true
-          again pip install -q numpy pillow soundfile
-          mkdir -p "$RUNNER_TEMP/out"
-          HC_STAGE=prepare OUT_DIR="$RUNNER_TEMP/out" python "$RUNNER_TEMP/run.py"
-          echo "parts=$(cat "$RUNNER_TEMP/out/shards.json")" >> "$GITHUB_OUTPUT"
-          tar -C "$RUNNER_TEMP/out" -cf "$RUNNER_TEMP/prep.tar" state
-          again gh release create "$TAG" --draft --title "$TAG" --notes "work files of one episode (removed when it is done)" -R "$GITHUB_REPOSITORY"
-          again gh release upload "$TAG" "$RUNNER_TEMP/prep.tar" --clobber -R "$GITHUB_REPOSITORY"
+        run: bash .github/prepare.sh
 
   render:
     needs: prepare
@@ -66,22 +58,14 @@ jobs:
       - name: Get the job
         run: bash .github/fetch.sh
       - name: Draw this part
-        run: |
-          source .github/again.sh
-          again pip install -q pillow
-          mkdir -p "$RUNNER_TEMP/out"
-          again gh release download "$TAG" -p prep.tar -D "$RUNNER_TEMP" --clobber -R "$GITHUB_REPOSITORY"
-          tar -C "$RUNNER_TEMP/out" -xf "$RUNNER_TEMP/prep.tar"
-          HC_STAGE=render HC_SHARD=${{ matrix.part }} HC_BLENDER=$HOME/blender/blender OUT_DIR="$RUNNER_TEMP/out" python "$RUNNER_TEMP/run.py"
-          tar -C /tmp -cf "$RUNNER_TEMP/frames-${{ matrix.part }}.tar" frames
-          again gh release upload "$TAG" "$RUNNER_TEMP/frames-${{ matrix.part }}.tar" --clobber -R "$GITHUB_REPOSITORY"
+        run: bash .github/draw.sh ${{ matrix.part }}
 
   # a machine that was lost (it does happen) left a hole: its part is drawn once more before the cut
   repair:
     needs: [prepare, render]
     if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.render.result != 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -94,28 +78,13 @@ jobs:
         run: bash .github/fetch.sh
       - name: Draw what is missing
         env: { PARTS: "${{ needs.prepare.outputs.parts }}" }
-        run: |
-          source .github/again.sh
-          again pip install -q pillow
-          mkdir -p "$RUNNER_TEMP/out"
-          again gh release download "$TAG" -p prep.tar -D "$RUNNER_TEMP" --clobber -R "$GITHUB_REPOSITORY"
-          tar -C "$RUNNER_TEMP/out" -xf "$RUNNER_TEMP/prep.tar"
-          HAVE=$(gh release view "$TAG" --json assets -q '.assets[].name' -R "$GITHUB_REPOSITORY" || true)
-          for k in $(python3 -c 'import json, os; print(*json.loads(os.environ["PARTS"]))'); do
-            if grep -qx "frames-$k.tar" <<< "$HAVE"; then continue; fi
-            echo "part $k is missing: drawing it again"
-            rm -rf /tmp/frames
-            HC_STAGE=render HC_SHARD=$k HC_BLENDER=$HOME/blender/blender OUT_DIR="$RUNNER_TEMP/out" python "$RUNNER_TEMP/run.py" || continue
-            tar -C /tmp -cf "$RUNNER_TEMP/frames-$k.tar" frames
-            again gh release upload "$TAG" "$RUNNER_TEMP/frames-$k.tar" --clobber -R "$GITHUB_REPOSITORY" || true
-            rm -f "$RUNNER_TEMP/frames-$k.tar"
-          done
+        run: bash .github/draw.sh missing
 
   finish:
     needs: [prepare, render, repair]
     if: ${{ always() && needs.prepare.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -123,13 +92,4 @@ jobs:
       - name: Get the job
         run: bash .github/fetch.sh
       - name: Edit, check and store the episode
-        run: |
-          source .github/again.sh
-          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
-          again pip install -q numpy pillow soundfile imageio imageio-ffmpeg opencv-python-headless
-          mkdir -p "$RUNNER_TEMP/out" "$RUNNER_TEMP/dl"
-          again gh release download "$TAG" -p 'prep.tar' -p 'frames-*.tar' -D "$RUNNER_TEMP/dl" --clobber -R "$GITHUB_REPOSITORY"
-          tar -C "$RUNNER_TEMP/out" -xf "$RUNNER_TEMP/dl/prep.tar"
-          for f in "$RUNNER_TEMP"/dl/frames-*.tar; do tar -C /tmp -xf "$f"; done
-          rm -rf "$RUNNER_TEMP/dl"
-          HC_STAGE=finish OUT_DIR="$RUNNER_TEMP/out" python "$RUNNER_TEMP/run.py"
+        run: bash .github/finish.sh
