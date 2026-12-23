@@ -8,6 +8,8 @@ M="$HOME/m"; mkdir -p "$M" "$HOME/sd"
   hf unsloth/FLUX.2-klein-4B-GGUF/resolve/main/flux-2-klein-4b-Q4_K_M.gguf dit.gguf &
   hf unsloth/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf llm.gguf &
   hf Comfy-Org/vae-text-encorder-for-flux-klein-4b/resolve/main/split_files/vae/flux2-vae.safetensors vae.safetensors &
+  hf onnx-community/depth-anything-v2-small/resolve/main/onnx/model.onnx depth.onnx &
+  pip install -q --break-system-packages onnxruntime numpy pillow > /dev/null 2>&1 || pip install -q onnxruntime numpy pillow &
   wait
 ) &
 D=$!

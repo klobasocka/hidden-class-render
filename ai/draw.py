@@ -22,8 +22,11 @@ for n, p in enumerate(job["pics"]):
            "-W", str(p["w"]), "-H", str(p["h"]), "--seed", str(p.get("seed", 7)), "-t", str(os.cpu_count()), "--diffusion-fa", "-o", out]
     for r in p.get("refs", []):
         cmd += ["-r", f"{root}/{r}"]
-    r = subprocess.run(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    r = subprocess.run(cmd + (["--disable-auto-resize-ref-image"] if p.get("refs") else []), env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    if r.returncode and p.get("refs"): print(r.stdout[-600:]); r = subprocess.run(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     sec = round(time.time() - t); print("\n".join(r.stdout.splitlines()[-25:])); print("PICTURE", p["id"], r.returncode, sec, "s", flush=True)
     if os.path.exists(out):
         open(f"/tmp/{p['id']}.txt", "w").write(f"{sec} s on {os.uname().machine}, {p['w']}x{p['h']}, {len(p.get('refs', []))} references\n{p['prompt']}\n")
-        push([out, f"/tmp/{p['id']}.txt"], f"{p['id']} {sec} s")
+        files = [out, f"/tmp/{p['id']}.txt"]
+        if subprocess.run(["python3", "ai/depth.py", out]).returncode == 0: files.append(out[:-4] + "-depth.png")
+        push(files, f"{p['id']} {sec} s")
