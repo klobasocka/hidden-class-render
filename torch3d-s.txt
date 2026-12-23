@@ -1,0 +1,2 @@
+159 s on x86_64, 432x768, 0 references
+Still from a modern 3D animated feature film, stylized characters with big expressive eyes, soft global illumination, rich real materials, cinematic lighting, shallow depth of field, highly detailed. The round golden balcony around the torch of the Statue of Liberty at sunset, the huge golden flame glows behind the railing, the city and the harbor far below, strong orange clouds. No people.
