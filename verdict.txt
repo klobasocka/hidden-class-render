@@ -1,0 +1,7 @@
+  site:  Nakreslené všetko | Animácia hotová
+  site:  Skladá sa video | Strih, titulky a hudba
+  site:  Kontrola 12 záberov pred kreslením: lepšia kamera v 2 záberoch, upravené svetlo v 3 | 
+  site:  Kontroluje sa výsledok | Kontrola kvality
+  site: done Hotové za 1 min na GitHube · 12 3D záberov | Epizóda je hotová
+video: {'programs': [], 'stream_groups': [], 'streams': [{'codec_type': 'video', 'width': 1080, 'height': 1920}, {'codec_type': 'audio'}], 'format': {'duration': '28.041667'}}
+CHAIN OK

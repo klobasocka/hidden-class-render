@@ -1,0 +1,18 @@
+{"path": "job", "call": 1, "token": true}
+{"path": "job", "call": 2, "token": true}
+{"path": "job", "call": 3, "token": true}
+{"path": "progress", "refused": true, "step": 2, "progress": 1, "message": "Animácia hotová", "event": "Nakreslené všetko"}
+{"path": "progress", "refused": false, "step": 2, "progress": 1, "message": "Animácia hotová", "event": "Nakreslené všetko"}
+{"path": "progress", "refused": false, "step": 4, "progress": 0.02, "message": "Strih, titulky a hudba", "event": "Skladá sa video"}
+{"path": "progress", "refused": false, "event": "Kontrola 12 záberov pred kreslením: lepšia kamera v 2 záberoch, upravené svetlo v 3"}
+{"path": "progress", "refused": false, "step": 4, "progress": 0.17804154302670624, "message": "Strih 17 %"}
+{"path": "progress", "refused": false, "step": 4, "progress": 0.3560830860534125, "message": "Strih 35 %"}
+{"path": "progress", "refused": false, "step": 4, "progress": 0.5341246290801187, "message": "Strih 53 %"}
+{"path": "progress", "refused": false, "step": 4, "progress": 0.712166172106825, "message": "Strih 71 %"}
+{"path": "progress", "refused": false, "step": 4, "progress": 0.8902077151335311, "message": "Strih 89 %"}
+{"path": "progress", "refused": false, "step": 4, "progress": 1, "message": "Video zložené"}
+{"path": "progress", "refused": false, "step": 5, "progress": 0.3, "message": "Kontrola kvality", "event": "Kontroluje sa výsledok"}
+{"path": "progress", "refused": true, "step": 6, "progress": 1, "message": "Epizóda je hotová", "event": "Hotové za 1 min na GitHube · 12 3D záberov", "result": {"file": "final.mp4", "duration": 28.0, "title": "The Last Lantern – 1. Three", "shots": 12, "rendered": 12, "problems": [], "summary": "Tom's number falls to three, the lanterns turn blue and Lord Karn is already waiting.", "episode": 1, "store": "github", "repo": "klobasocka/hidden-class-render", "asset": 928953198, "size": 24854370, "minutes": 1}, "status": "done"}
+{"path": "progress", "refused": true, "step": 6, "progress": 1, "message": "Epizóda je hotová", "event": "Hotové za 1 min na GitHube · 12 3D záberov", "result": {"file": "final.mp4", "duration": 28.0, "title": "The Last Lantern – 1. Three", "shots": 12, "rendered": 12, "problems": [], "summary": "Tom's number falls to three, the lanterns turn blue and Lord Karn is already waiting.", "episode": 1, "store": "github", "repo": "klobasocka/hidden-class-render", "asset": 928953198, "size": 24854370, "minutes": 1}, "status": "done"}
+{"path": "progress", "refused": true, "step": 6, "progress": 1, "message": "Epizóda je hotová", "event": "Hotové za 1 min na GitHube · 12 3D záberov", "result": {"file": "final.mp4", "duration": 28.0, "title": "The Last Lantern – 1. Three", "shots": 12, "rendered": 12, "problems": [], "summary": "Tom's number falls to three, the lanterns turn blue and Lord Karn is already waiting.", "episode": 1, "store": "github", "repo": "klobasocka/hidden-class-render", "asset": 928953198, "size": 24854370, "minutes": 1}, "status": "done"}
+{"path": "progress", "refused": false, "step": 6, "progress": 1, "message": "Epizóda je hotová", "event": "Hotové za 1 min na GitHube · 12 3D záberov", "result": {"file": "final.mp4", "duration": 28.0, "title": "The Last Lantern – 1. Three", "shots": 12, "rendered": 12, "problems": [], "summary": "Tom's number falls to three, the lanterns turn blue and Lord Karn is already waiting.", "episode": 1, "store": "github", "repo": "klobasocka/hidden-class-render", "asset": 928953198, "size": 24854370, "minutes": 1}, "status": "done"}

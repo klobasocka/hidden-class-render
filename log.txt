@@ -1,0 +1,7 @@
+15:56:01 report failed: <HTTPError 500: 'Internal Server Error'>
+15:57:00 storing the video: HTTP 502: Bad gateway (test, upload 1) HTTP 502: Bad gateway (test, list 1)
+ not there yet
+15:57:06 storing the video: HTTP 502: Bad gateway (test, upload 2)  not there yet
+15:57:27 report failed: <HTTPError 500: 'Internal Server Error'>
+15:57:30 report failed: <HTTPError 500: 'Internal Server Error'>
+15:57:36 report failed: <HTTPError 500: 'Internal Server Error'>
