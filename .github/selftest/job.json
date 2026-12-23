@@ -45,6 +45,30 @@
     },
     "gender": "f",
     "home": "mug"
+   },
+   {
+    "id": "karn",
+    "name": "Karn",
+    "role": "villain",
+    "want": "the ring",
+    "look": {
+     "age": "adult",
+     "build": "big",
+     "hair_style": "bald",
+     "hat": "hood",
+     "shirt": "robe",
+     "hair": "#1e1a18",
+     "top": "#34343f",
+     "top2": "#24242d",
+     "pants": "#2a2a32",
+     "boots": "#1e1a18",
+     "skin": "#e8b48c",
+     "eyes": "#b02a2a",
+     "beard": "#1e1a18",
+     "cape": "#24242d"
+    },
+    "gender": "m",
+    "home": "square"
    }
   ],
   "episodes": [
@@ -210,6 +234,29 @@
      "voice": "af_sky",
      "gender": "f",
      "home": null
+    },
+    "karn": {
+     "name": "Karn",
+     "role": "villain",
+     "voice": "am_onyx",
+     "gender": "m",
+     "home": "square",
+     "look": {
+      "age": "adult",
+      "build": "big",
+      "hair_style": "bald",
+      "hat": "hood",
+      "shirt": "robe",
+      "hair": "#1e1a18",
+      "top": "#34343f",
+      "top2": "#24242d",
+      "pants": "#2a2a32",
+      "boots": "#1e1a18",
+      "skin": "#e8b48c",
+      "eyes": "#b02a2a",
+      "beard": "#1e1a18",
+      "cape": "#24242d"
+     }
     }
    },
    "places": {
@@ -263,8 +310,8 @@
   "version": 2
  },
  "screenplay": {
-  "title": "The Last Lantern",
-  "summary": "Tom wakes with no memory and a countdown on his ring; his own note warns him; Mara knows the hooded man.",
+  "title": "The Note",
+  "summary": "Tom wakes without yesterday, a note warns him, and somebody is at the door.",
   "scenes": [
    {
     "place": "home",
@@ -275,6 +322,11 @@
       "at": "bed",
       "pose": "lie",
       "mood": "asleep"
+     },
+     "mara": {
+      "at": "center",
+      "pose": "stand",
+      "mood": "scared"
      }
     },
     "things": {
@@ -293,17 +345,17 @@
       }
      },
      {
+      "line": {
+       "who": "tom",
+       "text": "Mmm... morning again? Wait. What happened yesterday?",
+       "mood": "worried"
+      },
       "do": [
        {
         "who": "tom",
         "act": "wake_up"
        }
       ],
-      "line": {
-       "who": "tom",
-       "text": "Mmm... morning again? Wait. What happened yesterday?",
-       "mood": "worried"
-      },
       "shot": {
        "type": "closeup",
        "on": "tom"
@@ -317,16 +369,16 @@
         "act": "look_at_hand"
        }
       ],
+      "shot": {
+       "type": "insert",
+       "on": "ring"
+      },
       "fx": [
        {
         "kind": "glow",
         "on": "ring"
        }
       ],
-      "shot": {
-       "type": "insert",
-       "on": "ring"
-      },
       "card": {
        "title": "Days left",
        "value": "73",
@@ -370,6 +422,11 @@
       }
      },
      {
+      "line": {
+       "who": "tom",
+       "text": "Do not trust... the man in the hood.",
+       "mood": "scared"
+      },
       "do": [
        {
         "who": "tom",
@@ -377,51 +434,41 @@
         "item": "note"
        }
       ],
-      "line": {
-       "who": "tom",
-       "text": "Do not trust... the man in the hood.",
-       "mood": "scared"
-      },
       "shot": {
        "type": "insert",
        "on": "note"
       }
-     }
-    ]
-   },
-   {
-    "place": "home",
-    "room": "kitchen",
-    "time": "day",
-    "people": {
-     "mara": {
-      "at": "table",
-      "pose": "stand",
-      "mood": "happy"
      },
-     "tom": {
-      "at": "door",
-      "pose": "stand",
-      "mood": "worried"
-     }
-    },
-    "crowd": 0,
-    "beats": [
+     {
+      "say": "Three knocks came from the door.",
+      "shot": {
+       "type": "medium",
+       "on": "tom"
+      }
+     },
      {
       "line": {
        "who": "tom",
-       "text": "Mara? Who is the man in the hood?",
-       "mood": "shocked"
+       "text": "Who... who is it?",
+       "mood": "scared"
       },
       "shot": {
-       "type": "over_shoulder",
+       "type": "closeup",
+       "on": "tom"
+      }
+     },
+     {
+      "say": "The door burst open, and Mara ran in.",
+      "shot": {
+       "type": "wide",
        "on": "mara"
       }
      },
      {
-      "say": "Mara knew. She had promised never to tell.",
-      "mood": {
-       "mara": "scared"
+      "line": {
+       "who": "mara",
+       "text": "Get dressed. He is coming!",
+       "mood": "scared"
       },
       "shot": {
        "type": "closeup",
@@ -429,36 +476,38 @@
       }
      },
      {
-      "line": {
-       "who": "mara",
-       "text": "Where... where did you hear that name?",
-       "mood": "scared"
-      },
+      "say": "The old clock struck eight. Too late.",
       "shot": {
        "type": "medium",
-       "on": "mara"
+       "on": "tom"
       }
      }
     ]
    },
    {
     "place": "square",
-    "time": "day",
+    "time": "night",
     "people": {
      "tom": {
       "at": "front",
-      "pose": "stand"
+      "pose": "stand",
+      "mood": "scared"
      },
      "mara": {
       "at": "left",
-      "pose": "stand"
+      "pose": "stand",
+      "mood": "scared"
+     },
+     "karn": {
+      "at": "back",
+      "pose": "stand",
+      "mood": "evil"
      }
     },
     "crowd": 6,
     "beats": [
      {
-      "say": "In the square, a hooded figure stopped walking.",
-      "crowd": "idle",
+      "say": "In the square, a hooded man stopped walking.",
       "shot": {
        "type": "establishing"
       }
@@ -466,12 +515,31 @@
      {
       "line": {
        "who": "mara",
-       "text": "Don't turn around... He's right behind you.",
+       "text": "Don't turn around... He is right behind you.",
        "mood": "scared"
       },
       "shot": {
        "type": "closeup",
        "on": "mara"
+      }
+     },
+     {
+      "say": "Lightning split the sky.",
+      "shot": {
+       "type": "medium",
+       "on": "tom"
+      }
+     },
+     {
+      "line": {
+       "who": "karn",
+       "text": "Good morning, Tom. Again.",
+       "mood": "evil"
+      },
+      "shot": {
+       "type": "closeup",
+       "on": "karn",
+       "move": "push_in"
       }
      }
     ]
@@ -479,7 +547,7 @@
   ]
  },
  "settings": {
-  "length": 40,
+  "length": 50,
   "language": "English",
   "voice": "am_puck",
   "voice_id": "am_puck",

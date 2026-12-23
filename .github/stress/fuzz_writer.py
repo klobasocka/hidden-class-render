@@ -5,7 +5,7 @@ import collections, copy, json, os, random, re, sys, traceback
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 sys.path.insert(0, os.environ.get("ENG") or os.path.join(ROOT, "engine3d"))
 import numpy as np
-import writer2 as W2, planner as PN, retention as R, truth, writer as W1
+import writer2 as W2, planner as PN, retention as R, truth, writer as W1, doors
 SR = 24000
 
 
@@ -32,7 +32,15 @@ PLAY = {"title": "The Note", "summary": "Tom wakes with no memory; his note warn
         {"do": [{"who": "tom", "act": "wake_up"}], "line": {"who": "tom", "text": "Mmm... morning again? Wait. What happened yesterday?", "mood": "worried"}, "shot": {"type": "closeup", "on": "tom"}},
         {"say": "On his finger the ring was counting down.", "do": [{"who": "tom", "act": "look_at_hand"}], "fx": [{"kind": "glow", "on": "count_ring"}], "shot": {"type": "insert", "on": "count_ring"}, "card": {"title": "Memory", "value": "3 -> 2", "kind": "bad"}},
         {"say": "He got up and took the note.", "do": [{"who": "tom", "act": "get_up"}, {"who": "tom", "act": "take", "item": "note"}, {"who": "tom", "act": "examine", "item": "note"}], "shot": {"type": "follow", "on": "tom"}},
-        {"line": {"who": "tom", "text": "That is my own handwriting!", "mood": "shocked"}, "mood": {"tom": "shocked"}, "shot": {"type": "closeup", "on": "tom"}}]},
+        {"line": {"who": "tom", "text": "That is my own handwriting!", "mood": "shocked"}, "mood": {"tom": "shocked"}, "shot": {"type": "closeup", "on": "tom"}},
+        {"say": "Three knocks came from the door.", "shot": {"type": "medium", "on": "tom"}},
+        {"say": "Tom slipped out into the cold.", "do": [{"who": "tom", "act": "go", "to": "door"}], "shot": {"type": "follow", "on": "tom"}}]},
+    {"place": "mug", "time": "night", "people": {"tom": {"at": "center", "pose": "stand", "mood": "worried"}, "elric": {"at": "bar", "pose": "stand", "mood": "neutral"}, "mara": {"at": "door", "pose": "stand", "mood": "scared"}}, "things": {}, "crowd": 5, "beats": [
+        {"say": "Tom pushed open the tavern door.", "shot": {"type": "establishing", "move": "push_in"}},
+        {"say": "The old clock struck midnight, and the floor trembled.", "shot": {"type": "medium", "on": "elric"}},
+        {"line": {"who": "elric", "text": "You are late. Again.", "mood": "angry"}, "shot": {"type": "closeup", "on": "elric"}},
+        {"say": "The door burst open and Mara stormed in.", "do": [{"who": "mara", "act": "run", "to": "center"}], "shot": {"type": "wide", "on": "mara"}},
+        {"line": {"who": "mara", "text": "He is here!", "mood": "scared"}, "shot": {"type": "closeup", "on": "mara"}}]},
     {"place": "square", "time": "night", "people": {"tom": {"at": "left", "pose": "stand", "mood": "scared"}, "mara": {"at": "fountain", "pose": "stand", "mood": "worried"}, "karn": {"at": "back", "pose": "stand", "mood": "evil"}}, "things": {"lamp": "karn"}, "crowd": 6, "beats": [
         {"say": "But on the square a hooded man was already waiting.", "crowd": "scared", "shot": {"type": "wide", "on": "karn"}},
         {"do": [{"who": "tom", "act": "go", "to": "mara"}], "line": {"who": "tom", "text": "Mara? ... Who is the man in the hood?", "mood": "worried"}, "shot": {"type": "two", "on": "tom"}},
@@ -176,7 +184,10 @@ def main():
             iss = R.screenplay_checks(ep, bible, 1, 60)
             R.review_prompt(bible, 1, ep, iss, 60, None, W2.vocab_text(bible))
             step = "plan"
+            doors.mend(ep, bible)
             shots, items = PN.plan_episode(bible, ep, say, SR, log=lambda *a: None)
+            if any(not s["start"] for s in shots):
+                raise RuntimeError("a shot without people")
             step = "look"
             for b in check(bible, ep, shots):
                 odd[b] += 1; example.setdefault(b, did)
