@@ -1,0 +1,9 @@
+M003 forest/ tom in elric: hand in the body: 1x first (41, 0.15) last (41, 0.15) do=['tom:laugh', 'tom:fall']
+M003 forest/ tom in elric: hand in the head: 1x first (49, 0.28) last (49, 0.28) do=['tom:laugh', 'tom:fall']
+M003 forest/ scroll1 jumps: 2x first (51, 1.12) last (53, 1.0) do=['tom:laugh', 'tom:fall']
+M005 forest/ elric in tom: body in the head: 2x first (65, 0.15) last (69, 0.17) do=['tom:wake_up', 'elric:get_up', 'elric:go', 'tom:get_up', 'tom:run']
+M005 forest/ tom in elric: head in the body: 1x first (69, 0.18) last (69, 0.18) do=['tom:wake_up', 'elric:get_up', 'elric:go', 'tom:get_up', 'tom:run']
+M005 forest/ elric in mara: hand in the body: 1x first (85, 0.08) last (85, 0.08) do=['tom:wake_up', 'elric:get_up', 'elric:go', 'tom:get_up', 'tom:run']
+M005 forest/ scroll1 jumps: 1x first (99, 1.05) last (99, 1.05) do=['tom:wake_up', 'elric:get_up', 'elric:go', 'tom:get_up', 'tom:run']
+M012 tavern/ coin_bag1 jumps: 1x first (23, 1.17) last (23, 1.17) do=['mara:punch', 'mara:shocked']
+MOTION 17 shots: {'somebody in somebody: hand in the body': 2, 'somebody in somebody: hand in the head': 1, 'jumps': 3, 'somebody in somebody: body in the head': 1, 'somebody in somebody: head in the body': 1}

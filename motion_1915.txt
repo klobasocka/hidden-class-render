@@ -1,0 +1,9 @@
+M001 forest/ elric in karn: hand in the body: 1x first (17, 0.2) last (17, 0.2) do=['elric:fall', 'elric:scared']
+M001 forest/ scroll1 jumps: 2x first (21, 1.09) last (23, 1.03) do=['elric:fall', 'elric:scared']
+M002 forest/ timer_karn jumps: 2x first (13, 1.05) last (15, 1.14) do=['karn:jump']
+M003 forest/ potion1 jumps: 1x first (37, 1.03) last (37, 1.03) do=['elric:get_up', 'elric:go']
+M003 forest/ scroll1 jumps: 1x first (37, 1.06) last (37, 1.06) do=['elric:get_up', 'elric:go']
+M008 home/bedroom tom in mara: hand in the body: 1x first (13, 0.17) last (13, 0.17) do=['tom:run', 'karn:go', 'elric:go', 'mara:run']
+M012 home/bedroom karn in mara: hand in the body: 1x first (33, 0.19) last (33, 0.19) do=['karn:get_up', 'karn:go']
+M012 home/bedroom elric in karn: hand in the body: 1x first (37, 0.08) last (37, 0.08) do=['karn:get_up', 'karn:go']
+MOTION 18 shots: {'somebody in somebody: hand in the body': 4, 'jumps': 4}

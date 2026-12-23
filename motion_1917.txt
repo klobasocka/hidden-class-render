@@ -1,0 +1,7 @@
+M005 tavern/ note1 jumps: 1x first (11, 1.27) last (11, 1.27) do=['karn:jump', 'karn:turn_to']
+M010 throne_room/ note1 jumps: 1x first (7, 1.01) last (7, 1.01) do=['karn:shocked']
+M013 forest/ elric in tom: hand in the body: 14x first (9, 0.15) last (61, 0.19) do=['elric:point']
+M016 forest/ mug jumps: 1x first (7, 1.42) last (7, 1.42) do=['elric:go', 'mara:go', 'tom:run']
+M016 forest/ crystal1 jumps: 1x first (7, 1.17) last (7, 1.17) do=['elric:go', 'mara:go', 'tom:run']
+M016 forest/ tom in elric: hand in the body: 1x first (9, 0.15) last (9, 0.15) do=['elric:go', 'mara:go', 'tom:run']
+MOTION 22 shots: {'jumps': 4, 'somebody in somebody: hand in the body': 2}

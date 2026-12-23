@@ -1,0 +1,4 @@
+M003 dungeon/ scroll1 jumps: 1x first (95, 1.02) last (95, 1.02) do=['mara:wake_up', 'mara:get_up', 'mara:fall']
+M005 dungeon/ scroll1 jumps: 1x first (37, 1.11) last (37, 1.11) do=['mara:get_up', 'mara:go']
+M007 home/bedroom crown1 jumps: 1x first (75, 1.09) last (75, 1.09) do=['elric:wake_up', 'elric:fall']
+MOTION 17 shots: {'jumps': 3}

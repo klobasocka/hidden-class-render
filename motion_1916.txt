@@ -1,0 +1,2 @@
+M014 throne_room/ map1 jumps: 1x first (31, 1.09) last (31, 1.09) do=['elric:put']
+MOTION 18 shots: {'jumps': 1}

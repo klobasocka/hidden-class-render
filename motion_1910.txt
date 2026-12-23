@@ -1,0 +1,7 @@
+M003 tavern/ map1 jumps: 1x first (45, 1.04) last (45, 1.04) do=['elric:go', 'tom:get_up', 'tom:run', 'mara:get_up', 'mara:run', 'karn:get_up', 'karn:go']
+M003 tavern/ mara floats: 1x first (1, 0.26) last (1, 0.26) do=['elric:go', 'tom:get_up', 'tom:run', 'mara:get_up', 'mara:run', 'karn:get_up', 'karn:go']
+M006 tavern/ elric in mara: hand in the body: 2x first (1, 0.18) last (5, 0.16) do=['elric:run', 'tom:go', 'mara:run', 'karn:go']
+M006 tavern/ tom in elric: body in the head: 1x first (1, 0.08) last (1, 0.08) do=['elric:run', 'tom:go', 'mara:run', 'karn:go']
+M006 tavern/ tom in elric: hand in the body: 2x first (13, 0.1) last (17, 0.1) do=['elric:run', 'tom:go', 'mara:run', 'karn:go']
+M018 prison/ tom in elric: hand in the body: 1x first (9, 0.08) last (9, 0.08) do=['elric:go']
+MOTION 19 shots: {'jumps': 1, 'floats': 1, 'somebody in somebody: hand in the body': 3, 'somebody in somebody: body in the head': 1}

@@ -1,0 +1,4 @@
+M004 town_square/ timer_karn jumps: 2x first (13, 1.05) last (15, 1.14) do=['karn:jump']
+M004 town_square/ map1 jumps: 3x first (13, 1.45) last (23, 1.26) do=['karn:jump']
+M018 home/study mara in karn: hand in the body: 1x first (57, 0.17) last (57, 0.17) do=['karn:get_up', 'karn:go']
+MOTION 19 shots: {'jumps': 2, 'somebody in somebody: hand in the body': 1}

@@ -1,0 +1,4 @@
+M003 throne_room/ karn in elric: hand in the body: 6x first (49, 0.16) last (77, 0.13) do=['karn:run', 'mara:get_up', 'mara:go', 'elric:go', 'tom:go']
+M003 throne_room/ karn floats: 1x first (9, 0.17) last (9, 0.17) do=['karn:run', 'mara:get_up', 'mara:go', 'elric:go', 'tom:go']
+Traceback (most recent call last):
+IndexError: list index out of range

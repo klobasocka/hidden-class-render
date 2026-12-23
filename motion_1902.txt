@@ -1,0 +1,2 @@
+M013 forest/ sword1 jumps: 1x first (15, 1.19) last (15, 1.19) do=['karn:swing']
+MOTION 17 shots: {'jumps': 1}

@@ -1,0 +1,4 @@
+M000 town_square/ karn in tom: hand in the body: 1x first (13, 0.11) last (13, 0.11) do=['karn:run', 'tom:block']
+M000 town_square/ tom in karn: hand in the head: 1x first (13, 0.1) last (13, 0.1) do=['karn:run', 'tom:block']
+M019 dungeon/ tom in mara: hand in the body: 1x first (21, 0.14) last (21, 0.14) do=['karn:wake_up', 'tom:run', 'karn:run', 'mara:go', 'elric:run']
+MOTION 20 shots: {'somebody in somebody: hand in the body': 2, 'somebody in somebody: hand in the head': 1}

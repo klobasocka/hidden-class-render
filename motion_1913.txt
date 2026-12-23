@@ -1,0 +1,12 @@
+M003 home/kitchen tom in mara: hand in the body: 1x first (37, 0.09) last (37, 0.09) do=['tom:run']
+M003 home/kitchen mara in tom: hand in the body: 1x first (41, 0.18) last (41, 0.18) do=['tom:run']
+M003 home/kitchen tom in mara: body in the body: 1x first (41, 0.08) last (41, 0.08) do=['tom:run']
+M009 dungeon/ mara in karn: body in the body: 2x first (9, 0.1) last (13, 0.15) do=['karn:run', 'tom:go', 'elric:get_up', 'elric:go', 'mara:go']
+M009 dungeon/ karn in mara: body in the body: 1x first (13, 0.16) last (13, 0.16) do=['karn:run', 'tom:go', 'elric:get_up', 'elric:go', 'mara:go']
+M009 dungeon/ mara in karn: hand in the body: 2x first (37, 0.09) last (41, 0.11) do=['karn:run', 'tom:go', 'elric:get_up', 'elric:go', 'mara:go']
+M013 dungeon/ karn in elric: head in the head: 1x first (9, 0.08) last (9, 0.08) do=['elric:bow', 'karn:give']
+M013 dungeon/ elric in karn: head in the head: 5x first (9, 0.13) last (25, 0.14) do=['elric:bow', 'karn:give']
+M013 dungeon/ karn in elric: body in the head: 4x first (13, 0.26) last (25, 0.26) do=['elric:bow', 'karn:give']
+M016 dungeon/ karn in elric: hand in the body: 1x first (9, 0.16) last (9, 0.16) do=['karn:run']
+M016 dungeon/ mug jumps: 1x first (9, 1.02) last (9, 1.02) do=['karn:run']
+MOTION 21 shots: {'somebody in somebody: hand in the body': 4, 'somebody in somebody: body in the body': 3, 'somebody in somebody: head in the head': 2, 'somebody in somebody: body in the head': 1, 'jumps': 1}

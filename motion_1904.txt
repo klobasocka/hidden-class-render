@@ -1,0 +1,4 @@
+M009 throne_room/ karn in tom: hand in the body: 2x first (21, 0.14) last (25, 0.07) do=['karn:run', 'elric:get_up', 'elric:go', 'tom:go', 'mara:go']
+M009 throne_room/ elric in tom: hand in the body: 1x first (113, 0.18) last (113, 0.18) do=['karn:run', 'elric:get_up', 'elric:go', 'tom:go', 'mara:go']
+M011 town_square/ elric in tom: hand in the body: 2x first (61, 0.13) last (65, 0.08) do=['elric:run', 'tom:go']
+MOTION 18 shots: {'somebody in somebody: hand in the body': 3}

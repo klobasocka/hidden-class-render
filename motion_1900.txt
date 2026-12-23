@@ -1,0 +1,10 @@
+M001 prison/ mara in elric: hand in the body: 3x first (13, 0.11) last (25, 0.21) do=['mara:go']
+M001 prison/ mara in elric: body in the body: 1x first (21, 0.07) last (21, 0.07) do=['mara:go']
+M001 prison/ elric in mara: head in the body: 1x first (25, 0.09) last (25, 0.09) do=['mara:go']
+M005 prison/ torch1 jumps: 2x first (7, 1.1) last (9, 1.04) do=['tom:go', 'elric:run', 'karn:go']
+M016 forest/ mara in tom: hand in the head: 4x first (17, 0.13) last (29, 0.21) do=['mara:cheer', 'mara:fall']
+M016 forest/ mara in karn: hand in the body: 1x first (45, 0.17) last (45, 0.17) do=['mara:cheer', 'mara:fall']
+M016 forest/ mara in karn: hand in the head: 1x first (53, 0.07) last (53, 0.07) do=['mara:cheer', 'mara:fall']
+M016 forest/ ring1 jumps: 1x first (57, 1.01) last (57, 1.01) do=['mara:cheer', 'mara:fall']
+M016 forest/ note1 jumps: 1x first (57, 1.12) last (57, 1.12) do=['mara:cheer', 'mara:fall']
+MOTION 18 shots: {'somebody in somebody: hand in the body': 2, 'somebody in somebody: body in the body': 1, 'somebody in somebody: head in the body': 1, 'jumps': 3, 'somebody in somebody: hand in the head': 2}
