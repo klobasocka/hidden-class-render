@@ -1,0 +1,2 @@
+286 s on x86_64, 432x768, 1 references
+Still from a modern 3D animated feature film, cinematic lighting, highly detailed, expressive acting. Night. The boy stands on the round golden balcony at the top of the Statue of Liberty's torch, seen from behind his shoulder, and looks at a tall stranger in a long black hooded cloak who stands on the other side of the balcony and holds the golden flame in a glass bottle. The boy is exactly the boy from image 1. The big flame of the torch is gone, only grey smoke rises, city lights far below.
