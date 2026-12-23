@@ -1,4 +1,4 @@
-"""Runs shots through the director: run.py shots.json out_dir "0-20,25" [--render mid|3] [--scale .4] [--samples 8]
+"""Runs shots through the director: run.py shots.json out_dir "0-20,25" [--render mid|3|1,8,16] [--scale .4] [--samples 8]
 Prints one line per shot with what the last look found; optionally films a few frames of each."""
 import json, os, sys, time, traceback
 os.environ.setdefault("HC3D_ASSETS", f"/tmp/hc3d_assets_{os.getpid()}"); os.makedirs(os.environ["HC3D_ASSETS"], exist_ok=True)
@@ -19,6 +19,7 @@ for i in idx:
     nf = max(4, D.frames(sh["dur"], 0))
     only = None
     if render == "mid": only = [max(1, nf // 2)]
+    elif "," in render: only = [f for f in map(int, render.split(",")) if 1 <= f <= nf]
     elif render == "3": only = sorted({max(1, nf // 6), max(1, nf // 2), max(1, 5 * nf // 6)})
     t0 = time.time()
     try:
