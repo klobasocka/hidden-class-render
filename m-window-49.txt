@@ -1,0 +1,27 @@
+1344 s on x86_64, exit 0
+The boy presses his hands against the window and leans forward in shock, his hair and hoodie move, the big old ship sails closer towards the window, waves move, the string lights swing. 3D animated film, smooth natural motion, static camera.
+[I] Diffusion model weights: 5163.77 MiB --- model_runtime.cpp:513
+[I] Conditioner model weights: 3479.75 MiB --- model_runtime.cpp:513
+[I] VAE weights: 21.79 MiB --- model_runtime.cpp:513
+[I] loading 64/128 tensors from /home/runner/m/tae.safetensors --- model_loader.cpp:1319
+
+  |#                                                 |  1/64 -   0.00MB/s[K
+  |##################################################| 64/64 -  14.25MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.00s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1586
+[I] vae_encode completed in 2.04 s --- executor.cpp:22
+[I] encode_prompt completed in 12.22 s --- executor.cpp:22
+[I] running in FLOW mode --- denoising_parameterization.cpp:67
+[I] sampling started: method=lcm, steps=3 --- sampling.cpp:59
+[I] loading 3/825 tensors from /home/runner/m/fw.gguf --- model_loader.cpp:1319
+
+  |##################################                | 2/3 -   0.00MB/s[K
+  |##################################################| 3/3 -   4.86GB/s[K
+[I] loading tensors completed, taking 0.03s (read: 0.02s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1586
+
+  |================>                                 | 1/3 - 434.63s/it - ETA 14:29[K
+  |=================================>                | 2/3 - 432.43s/it - ETA 07:13[K
+  |==================================================| 3/3 - 429.92s/it[K
+[I] sample completed in 1297.01 s --- executor.cpp:22
+[I] vae_decode completed in 31.98 s --- executor.cpp:22
+[I] DGL execution completed in 1343.97 s --- executor.cpp:22
+[I] save result video to '/tmp/m-window-49.avi' --- main.cpp:531
