@@ -58,7 +58,11 @@ def model(prompt):
         p = json.loads(json.dumps(PLAY))
         p["scenes"][0]["beats"][0]["say"] = "The number on Tom's wrist fell to three."
         p["scenes"][0]["beats"][4]["say"] = "But the door was locked from outside."
-        return json.dumps({"issues": [{"beat": "s1b5", "rule": "but", "why": "no obstacle"}], "screenplay": p, **p})
+        for si, sc in enumerate(p["scenes"]):           # as a real model did: the labels of the editor stand among the beats, and the narrator speaks in headlines
+            sc["beats"] = [x for bi, b in enumerate(sc["beats"]) for x in (f"s{si + 1}b{bi + 1}", b)]
+        p["scenes"][1]["beats"][1]["say"] = "But a hooded man waits on the square."
+        p["scenes"][1]["beats"].append({"do": [{"who": "tom", "act": "go", "to": "right"}], "card": {"title": "Cliffhanger", "value": "What now?", "kind": "mystery"}})
+        return json.dumps({"review": [{"where": "s1b5", "rule": "but", "why": "no obstacle"}], "screenplay": p})
     if "spoken lines" in prompt[:200]:
         return json.dumps(LINES)
     return "I cannot help with that."

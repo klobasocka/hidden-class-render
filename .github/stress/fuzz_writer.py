@@ -63,7 +63,7 @@ def spoil(raw, rnd, n):
         if not ns:
             break
         box, k = rnd.choice(ns)
-        op = rnd.choice(["del", "word", "word", "other", "other", "list", "dict", "unwrap", "key", "dup", "aslist"])
+        op = rnd.choice(["del", "word", "word", "other", "other", "list", "dict", "unwrap", "key", "dup", "aslist", "labels", "labels"])
         v = box[k]
         did.append(f"{op} {k}={str(v)[:40]}")
         if op == "del":
@@ -85,12 +85,25 @@ def spoil(raw, rnd, n):
             box[rnd.choice(KEYS[k])] = box.pop(k)
         elif op == "dup" and isinstance(box, list):
             box.insert(k, copy.deepcopy(v))
+        elif op == "labels" and isinstance(raw, dict) and isinstance(raw.get("scenes"), list):     # the labels of the editor among the beats (a real model did that)
+            for si, sc in enumerate(raw["scenes"]):
+                if not (isinstance(sc, dict) and isinstance(sc.get("beats"), list)):
+                    continue
+                bs, how = sc["beats"], rnd.choice(["between", "wrapped", "dict", "text"])
+                if how == "between":
+                    sc["beats"] = [x for i, b in enumerate(bs) for x in (f"s{si + 1}b{i + 1}", b)]
+                elif how == "wrapped":
+                    sc["beats"] = [{f"s{si + 1}b{i + 1}": b} for i, b in enumerate(bs)]
+                elif how == "dict":
+                    sc["beats"] = {f"s{si + 1}b{i + 1}": b for i, b in enumerate(bs)}
+                else:
+                    sc["beats"] = [f"s{si + 1}b{i + 1} " + (f"N: {b.get('say')} " if isinstance(b, dict) and b.get("say") else "") + (f"{b['line'].get('who')} ({b['line'].get('mood')}): {b['line'].get('text')}" if isinstance(b, dict) and isinstance(b.get("line"), dict) else "") for i, b in enumerate(bs)]
         elif op == "aslist" and isinstance(v, dict):
             box[k] = [({"id": a, **b} if isinstance(b, dict) else {"id": a, "at": b}) for a, b in v.items()]
     return did
 
 
-NOT_WORDS = re.compile(r"[\[\]{}]|\bNone\b|\bnull\b|\bTrue\b|\bFalse\b|'text'|\bx{20,}")
+NOT_WORDS = re.compile(r"\bs\d+b\d+\b|[\[\]{}]|\bNone\b|\bnull\b|\bTrue\b|\bFalse\b|'text'|\bx{20,}")
 NOT_PEOPLE = {"none", "null", "true", "false", "unknown", "narrator", "the_narrator", "nobody", "everyone", "voice", "system", "camera", "x", "tom_s_house", "kitchen", "bed", "bedroom", "forest", "castle", "ring", "night", "door", "happy", "wide_shot"}
 
 
