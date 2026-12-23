@@ -25,7 +25,7 @@ jobs:
         with: { python-version: "3.11" }
       - id: prep
         run: |
-          sudo apt-get install -y -qq espeak-ng >/dev/null 2>&1 || true
+          source .github/again.sh; apts espeak-ng
           pip install -q numpy pillow soundfile
           mkdir -p "$RUNNER_TEMP/out"
           HC_MAX_PARTS=${{ inputs.parts }} OUT_DIR="$RUNNER_TEMP/out" python .github/selftest/run.py prepare
@@ -49,7 +49,7 @@ jobs:
         with: { path: ~/blender, key: blender-5.0.1-pillow-2 }
       - name: Blender
         run: |
-          sudo apt-get install -y -qq libxi6 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 >/dev/null 2>&1 || true
+          source .github/again.sh; apts libxi6 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3
           if [ ! -x ~/blender/blender ]; then
             F="$RUNNER_TEMP/b.tar.xz"; NAME=$(basename "$BLENDER_URL"); DIR=release/Blender5.0
             for u in "$BLENDER_URL" "https://mirror.clarkson.edu/blender/$DIR/$NAME" "https://ftp.nluug.nl/pub/graphics/blender/$DIR/$NAME" "https://mirrors.ocf.berkeley.edu/blender/$DIR/$NAME"; do
@@ -84,8 +84,9 @@ jobs:
       - env:
           GH_PUSH: ${{ github.token }}
         run: |
-          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
-          pip install -q numpy pillow soundfile imageio imageio-ffmpeg opencv-python-headless
+          source .github/again.sh
+          pips numpy pillow soundfile imageio imageio-ffmpeg opencv-python-headless
+          films
           mkdir -p "$RUNNER_TEMP/out"
           tar -C "$RUNNER_TEMP/out" -xf "$RUNNER_TEMP/dl/prep/prep.tar"
           for f in "$RUNNER_TEMP"/dl/frames-*/*.tar; do tar -C /tmp -xf "$f"; done

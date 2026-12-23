@@ -40,7 +40,7 @@ bible["world"] = W2.clean_world({"places": places, "things": things}, bible, see
 w = bible["world"]
 SAY = ["Nobody in the town knew what waited behind the door.", "He counted the days again, and one was missing.", "But the hooded man was already there.", "The ring grew cold in her hand.", "So they ran.", "It was a trap from the start, and only one of them knew it."]
 # what happens to things, lamps and guests only because the narrator says so (vision.py)
-WONDER = ["The candles went out.", "Every lantern turned blue.", "Suddenly the lanterns exploded in green flame.", "The torches flickered.", "A letter lay on the table.", "Two patrons gasped and stepped back.", "The {item} cracked.", "The {item} hummed.",
+WONDER = ["The ground trembled.", "Lightning split the sky.", "The old clock struck midnight.", "An hourglass stood on the table.", "The candles went out.", "Every lantern turned blue.", "Suddenly the lanterns exploded in green flame.", "The torches flickered.", "A letter lay on the table.", "Two patrons gasped and stepped back.", "The {item} cracked.", "The {item} hummed.",
           "{Name}'s number fell to seven.", "{Name}'s eyes widened.", "One shard landed at {Name}'s feet.", "Now it rested in {Name}'s hand.", "A black key gleamed in the dust.", "The {item} shattered into pieces.", "The countdown on {Name}'s wrist stopped at forty-two."]
 # who comes, who goes, and what the door does (doors.py)
 DOORS = ["The door creaked open.", "The door burst open and {Name} stormed in.", "{Name} slipped out into the night.", "{Name} came in without a word.", "A hooded man appeared in the doorway.", "{Name} slammed the door.",
