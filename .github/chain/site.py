@@ -66,6 +66,10 @@ def model(prompt):
         p["scenes"][1]["beats"][1]["say"] = "But a hooded man waits on the square."
         p["scenes"][1]["beats"].append({"do": [{"who": "tom", "act": "go", "to": "right"}], "card": {"title": "Cliffhanger", "value": "What now?", "kind": "mystery"}})
         return json.dumps({"review": [{"where": "s1b5", "rule": "but", "why": "no obstacle"}], "screenplay": p})
+    if "too hard" in prompt[:200]:              # an older plan told again in simple English
+        plan = json.loads(prompt[prompt.index("The plan (JSON):") + 16:prompt.rindex("Reply with only JSON")])
+        return json.dumps({**{k: plan.get(k) for k in ("logline", "world_rule", "hidden_rule")},
+                           "episodes": [{**e, "summary": str(e.get("summary") or "")[:300] + " Then the bell rings."} for e in plan["episodes"]]})
     if "spoken lines" in prompt[:200]:
         return json.dumps(LINES)
     return "I cannot help with that."
