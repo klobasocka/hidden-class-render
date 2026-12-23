@@ -66,7 +66,10 @@ def model(prompt):
         p["scenes"][1]["beats"][1]["say"] = "But a hooded man waits on the square."
         p["scenes"][1]["beats"].append({"do": [{"who": "tom", "act": "go", "to": "right"}], "card": {"title": "Cliffhanger", "value": "What now?", "kind": "mystery"}})
         return json.dumps({"review": [{"where": "s1b5", "rule": "but", "why": "no obstacle"}], "screenplay": p})
-    if "too hard" in prompt[:200]:              # an older plan told again in simple English
+    if "episode is too short" in prompt[:300]:
+        return json.dumps({"beats": [{"after": "s1b3", "line": {"who": "tom", "text": "Who is there? ... Say something!", "mood": "scared"}, "shot": {"type": "closeup", "on": "tom"}},
+                                     {"after": "s2b2", "say": "Somebody had been there before him.", "shot": {"type": "wide"}}, {"after": "s7b1", "say": "There is no such place."}, 7]})
+    if "too hard" in prompt[:200] and "The plan (JSON):" in prompt:              # an older plan told again in simple English
         plan = json.loads(prompt[prompt.index("The plan (JSON):") + 16:prompt.rindex("Reply with only JSON")])
         return json.dumps({**{k: plan.get(k) for k in ("logline", "world_rule", "hidden_rule")},
                            "episodes": [{**e, "summary": str(e.get("summary") or "")[:300] + " Then the bell rings."} for e in plan["episodes"]]})
@@ -110,7 +113,7 @@ class Site(http.server.BaseHTTPRequestHandler):
                 return self.answer(502, json.dumps({"error": "shared @cf/openai/gpt-oss-120b: capacity"}))
             t = model(p)
             note(path="ai", call=k, asked=p[:60], length=len(t))
-            return self.answer(200, json.dumps({"text": t}))
+            return self.answer(200, json.dumps({"text": t, "usage": {"prompt_tokens": len(p) // 4, "completion_tokens": len(t) // 4}, "left": max(0, 9000 - 1200 * k)}))        # the share of today runs out while the editor works
         if self.path == "/api/worker/progress":
             d = json.loads(raw)
             with lock:
