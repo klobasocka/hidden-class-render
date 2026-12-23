@@ -42,6 +42,10 @@ SAY = ["Nobody in the town knew what waited behind the door.", "He counted the d
 # what happens to things, lamps and guests only because the narrator says so (vision.py)
 WONDER = ["The candles went out.", "Every lantern turned blue.", "Suddenly the lanterns exploded in green flame.", "The torches flickered.", "A letter lay on the table.", "Two patrons gasped and stepped back.", "The {item} cracked.", "The {item} hummed.",
           "{Name}'s number fell to seven.", "{Name}'s eyes widened.", "One shard landed at {Name}'s feet.", "Now it rested in {Name}'s hand.", "A black key gleamed in the dust.", "The {item} shattered into pieces.", "The countdown on {Name}'s wrist stopped at forty-two."]
+# who comes, who goes, and what the door does (doors.py)
+DOORS = ["The door creaked open.", "The door burst open and {Name} stormed in.", "{Name} slipped out into the night.", "{Name} came in without a word.", "A hooded man appeared in the doorway.", "{Name} slammed the door.",
+         "Three knocks came from the door.", "A guard burst in.", "The cell door slammed shut.", "{Name} left the room.", "{Name} pushed the door open.", "{Name} appeared.", "The cell door swung open.", "{Name} ran out of the house.",
+         "Someone kicked the door open.", "{Name} stood in the doorway.", "The door swung shut."]
 LINE = ["Mara? What now?", "Give it back!", "I never told you the truth.", "Run. Now!", "Who sent you... and why tonight?", "Seventy-three days?!"]
 scenes = []
 def spots(pid, room):
@@ -77,14 +81,28 @@ for pid in order[:3]:
             it = R.choice(list(w["items"]))
             bt["say"] = R.choice(WONDER).format(item=w["items"][it]["name"].replace("_", " "), Name=R.choice(who).title())
             if R.random() < 0.6: bt["do"] = []
+        elif R.random() < 0.3:
+            bt["say"] = R.choice(DOORS).format(Name=R.choice(names).title())
+            if R.random() < 0.7: bt["do"] = []
         elif R.random() < 0.5: bt["say"] = R.choice(SAY)
         else: bt["line"] = {"who": c, "text": R.choice(LINE), "mood": R.choice(W2.MOODS)}
         if R.random() < 0.15: bt["fx"] = [{"kind": R.choice(W2.FX), "on": R.choice(who + list(w["items"]))}]
         beats.append(bt)
+    rest = [x for x in names if x not in who]
+    if rest and R.random() < 0.55:              # somebody nobody has seen yet comes, and acts from then on
+        g_, k_ = R.choice(rest), R.randint(1, len(beats) - 1)
+        beats[k_] = {"do": [], "say": R.choice(["The door burst open and {Name} stormed in.", "{Name} came in without a word.", "{Name} stood in the doorway.", "{Name} pushed the door open and stepped inside.", "{Name} appeared.", "{Name} walked through the door."]).format(Name=g_.title()),
+                     "shot": {"type": R.choice(W2.SHOTS), "on": R.choice(who), "move": None}}
+        for b_ in beats[k_ + 1:]:
+            if R.random() < 0.4: b_["line"], b_["say"] = {"who": g_, "text": R.choice(LINE), "mood": R.choice(W2.MOODS)}, None
+    if R.random() < 0.4:
+        beats.append({"do": [], "say": R.choice(["{Name} slipped out into the night.", "{Name} left the room.", "{Name} ran out of the house.", "{Name} walked out without a word."]).format(Name=R.choice(who).title()), "shot": {"type": R.choice(W2.SHOTS), "on": R.choice(who), "move": None}})
     scenes.append({"place": pid, "room": room, "time": R.choice(["day", "night", "sunset"]), "people": people, "crowd": R.choice([0, 0, 4, 8]),
                    "things": {i: R.choice(sp + who) for i in R.sample(list(w["items"]), 2)}, "beats": beats})
 ep = W2.clean_episode2({"title": "T", "summary": "", "scenes": scenes}, bible)
 W2.show_what_is_told(ep, bible, None, lambda *a: print(*a) if "-v" in sys.argv else None)
+import doors
+came = doors.mend(ep, bible, lambda *a: print(*a) if "-v" in sys.argv else None)
 shots, items = PN.plan_episode(bible, ep, say, SR, log=lambda *a: None)
 json.dump({"world": bible["world"], "ep": ep, "shots": [{k: v for k, v in s.items() if not k.startswith("_") and k != "words"} for s in shots]}, open(sys.argv[2], "w"))
 print(seed, "shots", len(shots), "secs", round(sum(s["dur"] for s in shots), 1), [x["place"] for x in ep["scenes"]])
