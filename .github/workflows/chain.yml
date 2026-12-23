@@ -1,0 +1,116 @@
+name: chain
+# Test of the whole production chain with the scripts of render.yml: a stand-in site that is away for a moment, a writer model that
+# answers badly, one machine that is lost, one that breaks, a GitHub that refuses the finished video twice. In the end there must be
+# one whole video, stored, and the site must have heard that it is done. Tiny pictures: about ten minutes. Nobody's series.
+on:
+  workflow_dispatch:
+    inputs:
+      parts: { description: "machines that draw", default: "4", type: string }
+permissions:
+  contents: write
+  id-token: write
+env:
+  VIDEO: chaintest
+  SITE: http://127.0.0.1:8787
+  GH_TOKEN: ${{ github.token }}
+  TAG: chaintest-${{ github.run_id }}
+  BLENDER_URL: https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz
+  PYTHONUNBUFFERED: "1"
+  HC_ASSETS: ${{ github.workspace }}/assets
+  HC_MAX_PARTS: ${{ inputs.parts }}
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      parts: ${{ steps.story.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: nohup python .github/chain/site.py 8787 "$RUNNER_TEMP/site.jsonl" > "$RUNNER_TEMP/site.txt" 2>&1 & sleep 2
+      - run: bash .github/fetch.sh
+      - id: story
+        run: bash .github/prepare.sh
+      - if: always()
+        run: cut -c1-300 "$RUNNER_TEMP/site.jsonl"; cat "$RUNNER_TEMP/site.txt"; echo ==FREEZE; pip freeze; echo ==END
+  render:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJson(needs.prepare.outputs.parts) }}
+    steps:
+      - name: a machine that is lost
+        if: matrix.part == 1
+        run: echo "this machine is gone"; exit 1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/cache@v4
+        with: { path: ~/blender, key: blender-5.0.1-pillow-2 }
+      - run: bash .github/blender.sh
+      - run: nohup python .github/chain/site.py 8787 "$RUNNER_TEMP/site.jsonl" > "$RUNNER_TEMP/site.txt" 2>&1 & sleep 2
+      - run: bash .github/fetch.sh
+      - name: a machine that breaks at its work
+        if: matrix.part == 2
+        run: sed -i 's/^    parts = json.load(open(f"{STATE}\/parts.json"))$/    raise MemoryError("test")/' "$RUNNER_TEMP/run.py"
+      - run: bash .github/draw.sh ${{ matrix.part }}
+      - if: always() && matrix.part != 1
+        run: |
+          cut -c1-300 "$RUNNER_TEMP/site.jsonl"; cat "$RUNNER_TEMP/site.txt"
+          if grep -q '"status": "failed"' "$RUNNER_TEMP/site.jsonl"; then echo "one machine said that the whole episode failed"; exit 1; fi
+  repair:
+    needs: [prepare, render]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.render.result != 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/cache@v4
+        with: { path: ~/blender, key: blender-5.0.1-pillow-2 }
+      - run: bash .github/blender.sh
+      - run: nohup python .github/chain/site.py 8787 "$RUNNER_TEMP/site.jsonl" > "$RUNNER_TEMP/site.txt" 2>&1 & sleep 2
+      - run: bash .github/fetch.sh
+      - env: { PARTS: "${{ needs.prepare.outputs.parts }}" }
+        run: bash .github/draw.sh missing
+  finish:
+    needs: [prepare, render, repair]
+    if: ${{ always() && needs.prepare.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: nohup python .github/chain/site.py 8787 "$RUNNER_TEMP/site.jsonl" > "$RUNNER_TEMP/site.txt" 2>&1 & sleep 2
+      - run: bash .github/fetch.sh
+      - name: the cut, with a GitHub that refuses at first
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin" && cp .github/chain/gh.sh "$RUNNER_TEMP/bin/gh" && chmod +x "$RUNNER_TEMP/bin/gh"
+          export REAL_GH="$(command -v gh)"; export PATH="$RUNNER_TEMP/bin:$PATH"
+          bash .github/finish.sh
+      - name: verdict
+        if: always()
+        run: |
+          echo ==FREEZE; pip freeze; echo ==END
+          cat "$RUNNER_TEMP/site.txt"
+          D="$RUNNER_TEMP/res"; mkdir -p "$D"
+          gh release download "$TAG" -p final.mp4 -D "$D" -R "$GITHUB_REPOSITORY" || true
+          gh release view "$TAG" --json assets -q '.assets[] | [.name, .size] | @tsv' -R "$GITHUB_REPOSITORY" || true
+          python .github/chain/verdict.py "$RUNNER_TEMP/site.jsonl" "$D/final.mp4" | tee "$D/verdict.txt"; R=${PIPESTATUS[0]}
+          cp "$RUNNER_TEMP/site.jsonl" "$RUNNER_TEMP/out/log.txt" "$RUNNER_TEMP/out/state/ep.json" "$RUNNER_TEMP/out/state/bible.json" "$D/" || true
+          cd "$D" && git init -q && git checkout -q -b chain-results && git add . \
+            && git -c user.name=selftest -c user.email=selftest@users.noreply.github.com commit -qm "chain run $GITHUB_RUN_ID" \
+            && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" chain-results
+          exit $R
+  clean:
+    needs: [prepare, render, repair, finish]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh release delete "$TAG" --yes --cleanup-tag -R "$GITHUB_REPOSITORY" || true
