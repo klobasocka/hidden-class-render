@@ -1,0 +1,23 @@
+name: ai motion
+on:
+  push: { branches: [mv] }
+permissions: { contents: write }
+env: { GH_TOKEN: "${{ github.token }}" }
+jobs:
+  move:
+    name: ${{ matrix.j.id }}
+    runs-on: ${{ matrix.j.os }}
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        j:
+          - { id: m-window-49, os: ubuntu-24.04, pic: window, n: 49, vae: tae, prompt: "The boy presses his hands against the window and leans forward in shock, his hair and hoodie move, the big old ship sails closer towards the window, waves move, the string lights swing. 3D animated film, smooth natural motion, static camera." }
+          - { id: m-window-73, os: ubuntu-24.04-arm, pic: window, n: 73, vae: tae, prompt: "The boy turns his head from the window to the camera, eyes wide open, he shouts something, then points at the ship outside. The ship sails closer. 3D animated film, smooth natural motion, static camera." }
+          - { id: m-torch-49, os: ubuntu-24.04, pic: torch, n: 49, vae: tae, prompt: "The big fire of the torch burns and flickers wildly, sparks fly up, clouds drift slowly, the camera slowly circles around the statue. 3D animated film, smooth motion." }
+          - { id: m-hero-49, os: ubuntu-24.04-arm, pic: hero, n: 49, vae: vae, prompt: "The boy smiles, blinks, lifts his right hand and waves at the camera, the brass key swings on its string. 3D animated film, smooth natural motion, static camera." }
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash mv/setup.sh
+      - env: { J: "${{ toJson(matrix.j) }}" }
+        run: python3 -u mv/move.py
