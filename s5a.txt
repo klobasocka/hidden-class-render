@@ -1,0 +1,2 @@
+426 s on x86_64, 432x768, 2 references
+Still from a modern 3D animated feature film, cinematic lighting, highly detailed, expressive acting. The boy runs up the narrow spiral iron staircase, seen from below, he holds the glowing golden key in his raised hand and looks up, golden light on the green copper walls. The boy is exactly the boy from image 1: same face, hair, green hoodie with the white star, red sneakers. The staircase is exactly the staircase from image 2.
