@@ -4,7 +4,7 @@ plan of the series comes cut in the middle, the screenplay comes wrapped in talk
 
     python site.py PORT LOG.jsonl
 """
-import base64, collections, http.server, json, sys, threading
+import base64, collections, http.server, json, os, sys, threading
 
 PORT, LOG = int(sys.argv[1]), sys.argv[2]
 JOB = {"video_id": "chaintest", "token": "chain-test-token", "site": f"http://127.0.0.1:{PORT}", "title": "Test", "idea": "", "engine": 2, "episode": 1, "episodes": 3,
@@ -33,6 +33,9 @@ PLAY = {"title": "Three", "summary": "Tom's number falls to three, the lanterns 
         {"line": {"who": "karn", "text": "Good evening, Tom. Again.", "mood": "evil"}, "shot": {"type": "closeup", "on": "karn"}}]}]}
 LINES = {"lines": [{"beat": "s1b2", "who": "mara", "text": "Tom... your wrist!", "mood": "scared", "keep": ""}, {"beat": "s1b3", "who": "tom", "text": "What is happening?!", "mood": "shocked", "keep": "Every lantern turned blue."},
                    {"beat": "s2b1", "who": "tom", "text": "You? ... Who are you?", "mood": "worried", "keep": "But a hooded man was already waiting."}]}
+HERE = os.path.dirname(os.path.abspath(__file__))
+if os.path.exists(os.path.join(HERE, "again.on")):         # an old series that starts again from its first episode (the plan is there, the world is worn)
+    JOB["bible"] = json.load(open(os.path.join(HERE, "again.json"), encoding="utf-8"))
 calls, lock = collections.Counter(), threading.Lock()
 
 
