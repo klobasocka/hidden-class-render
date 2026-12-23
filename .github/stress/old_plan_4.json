@@ -1,0 +1,457 @@
+{
+ "title": "The Cell of Shifting Fate",
+ "logline": "A wronged prison guard, bound by a cursed ring, must navigate daily cell swaps, letter clues, and a hidden power to free himself and the city from a tyrant's looming decree.",
+ "world_rule": "Every 24 hours, a prisoner wakes in a new cell; the cell's number increases by 1 each day, and the number determines the prison's layout for that day.",
+ "hidden_class": {
+  "name": "Ring-Bound Wanderers",
+  "rule": "A ring wearer can reverse the next cell number, but only once per life."
+ },
+ "cast": [
+  {
+   "id": "darren",
+   "name": "Darren \"The Shift\" Marlowe",
+   "role": "hero",
+   "want": "To find the true prison layout and expose the tyrant's plan before the final cell shift.",
+   "look": {
+    "age": "adult",
+    "build": "slim",
+    "hair_style": "slick",
+    "shirt": "tunic",
+    "hair": "#3b2f1d",
+    "top": "#6d4c41",
+    "top2": "#4d342a",
+    "pants": "#5a4b3b",
+    "boots": "#3b2f1d",
+    "skin": "#f6d8c4",
+    "eyes": "#5d3e2c",
+    "trim": "#7d5a3d",
+    "lashes": false
+   },
+   "gender": "m",
+   "home": "home"
+  },
+  {
+   "id": "lina",
+   "name": "Lina \"The Whisper\" Voss",
+   "role": "ally",
+   "want": "To protect the city's forgotten archive and help Darren decode the letters.",
+   "look": {
+    "age": "adult",
+    "build": "normal",
+    "hair_style": "long",
+    "shirt": "robe",
+    "hair": "#8b5a2b",
+    "top": "#6a4fc8",
+    "top2": "#523d9c",
+    "pants": "#8b5a2b",
+    "boots": "#5e3b1f",
+    "skin": "#f6d8c4",
+    "eyes": "#6a4d2a",
+    "trim": "#bfa18b",
+    "lashes": false
+   },
+   "gender": "f",
+   "home": "mug"
+  },
+  {
+   "id": "thomas",
+   "name": "Thomas \"The Iron\" Graye",
+   "role": "villain",
+   "want": "To lock the city's fate in a single cell and rule with absolute control.",
+   "look": {
+    "age": "adult",
+    "build": "big",
+    "hair_style": "bald",
+    "hat": "crown",
+    "shirt": "armor",
+    "hair": "#000000",
+    "top": "#4c4c4c",
+    "top2": "#2b2b2b",
+    "pants": "#4c4c4c",
+    "boots": "#1a1a1a",
+    "skin": "#f1c7a1",
+    "eyes": "#1a1a1a",
+    "trim": "#6e6e6e",
+    "lashes": false
+   },
+   "gender": "m",
+   "home": "throne"
+  },
+  {
+   "id": "mira",
+   "name": "Mira \"The Scholar\" Kade",
+   "role": "mentor",
+   "want": "To reveal the secret of the prison's shifting system to those who seek it.",
+   "look": {
+    "age": "adult",
+    "build": "slim",
+    "hair_style": "ponytail",
+    "hat": "wizard",
+    "shirt": "robe",
+    "hair": "#c2b280",
+    "top": "#d8cfa9",
+    "top2": "#bfa18b",
+    "pants": "#c2b280",
+    "boots": "#8b5a2b",
+    "skin": "#f6d8c4",
+    "eyes": "#4d342a",
+    "trim": "#6e6e6e",
+    "lashes": false
+   },
+   "gender": "f",
+   "home": "study"
+  }
+ ],
+ "episodes": [
+  {
+   "n": 1,
+   "title": "The First Shift",
+   "summary": "Darren wakes in a new cell numbered 5. In the dim corridor he finds a letter from the previous prisoner warning him of Thomas's decree. The letter hints at the ring's hidden power. Darren leaves the prison, heart racing, toward the town square. He learns the number 5 means he has 5 days before the final shift.",
+   "places": [
+    "prison",
+    "square"
+   ],
+   "cliffhanger": "A shadow watches him from the tavern doorway.",
+   "hook": "The night a cell changed, a letter slipped under a door, whispering doom."
+  },
+  {
+   "n": 2,
+   "title": "The Whispering Note",
+   "summary": "Darren meets Lina at The Rusty Mug. She reads a crystal note that reveals a pattern in the numbers. The note suggests the ring can reverse a cell number. The two plan to find the key that opens the cell gate. They head to the Whispering Woods.",
+   "places": [
+    "mug",
+    "forest"
+   ],
+   "cliffhanger": "A rusted gate blocks their path, and a rusted key lies on the ground.",
+   "hook": "Lina's voice echoes: the letters are clues to the prison's map."
+  },
+  {
+   "n": 3,
+   "title": "The Rusted Gate",
+   "summary": "Darren puts on the Ebon Ring; the gate's lock brightens. The lock opens, but a trapdoor opens beneath them. They fall into a hidden chamber in the dungeon, filled with ancient scrolls. The scroll shows Thomas's plan to use the final cell to imprison the city forever.",
+   "places": [
+    "dungeon"
+   ],
+   "cliffhanger": "A flickering torch falls and reveals a hidden compartment.",
+   "hook": "The gate's lock glows a strange blue when the ring is worn."
+  },
+  {
+   "n": 4,
+   "title": "The Compartment's Secret",
+   "summary": "They open the compartment and find the Key of Dawn, glowing faintly. The key hums, hinting it can change the prison's layout. The torch's flame dims, and the dungeon wall starts to shift, reshaping the cells. Darren and Lina race to the prison's gate before it closes.",
+   "places": [
+    "dungeon",
+    "prison"
+   ],
+   "cliffhanger": "The prison door cracks open, but a figure steps out.",
+   "hook": "Inside the compartment lies a key, but it's not just metal."
+  },
+  {
+   "n": 5,
+   "title": "The Shadow's Claim",
+   "summary": "Thomas confronts Darren, demanding the key. Darren refuses; a battle of words ensues. The prison's numbers shift again, sending Darren into cell 7. He realizes the ring can reverse the next number but only once. He must decide when to use it.",
+   "places": [
+    "prison"
+   ],
+   "cliffhanger": "The cell door slams, and a faint whisper echoes: \"The final shift is near.\"",
+   "hook": "Thomas steps through the cracked door, eyes blazing with power."
+  },
+  {
+   "n": 6,
+   "title": "The Final Countdown",
+   "summary": "The clock in the cell's wall reads 07:00. Darren learns the final shift will lock all of the city in a single cell. He must reach the throne room before 08:00 to stop Thomas. The wall cracks, revealing a hidden passage to the throne room.",
+   "places": [
+    "prison",
+    "throne"
+   ],
+   "cliffhanger": "A sudden roar shakes the throne room; Thomas's army enters.",
+   "hook": "The prison's clock ticks, counting down the last 24 hours to the final shift."
+  },
+  {
+   "n": 7,
+   "title": "The Midnight Duel",
+   "summary": "Darren and Lina infiltrate the throne room, dodging soldiers. They confront Thomas in the throne's shadow. Thomas boasts that the prison's system is immutable. Darren uses the ring to reverse the next number, sending Thomas into the cell 6, where his power weakens. The battle escalates as the throne cracks.",
+   "places": [
+    "throne"
+   ],
+   "cliffhanger": "The throne shatters, and a sudden surge of light engulfs the room.",
+   "hook": "Midnight strikes, and Thomas's minions swarm the throne room."
+  },
+  {
+   "n": 8,
+   "title": "The Surge of Light",
+   "summary": "The light pulls them into a subterranean chamber. Inside lies a crystal heart, the source of the prison's power. If the heart is destroyed, the prison collapses. Darren must decide whether to destroy it and free the city or keep it to stop Thomas forever.",
+   "places": [
+    "throne",
+    "dungeon"
+   ],
+   "cliffhanger": "A crack in the chamber's floor threatens to collapse.",
+   "hook": "The light reveals a hidden chamber beneath the throne, holding the city's heart."
+  },
+  {
+   "n": 9,
+   "title": "The Heart's Choice",
+   "summary": "Darren debates with Lina. Lina wants to destroy the heart to free the city. Darren fears the chaos. They decide to split the heart, keeping half to maintain balance. As they cut, the chamber shakes, and the prison's numbers start to spiral out of control.",
+   "places": [
+    "dungeon"
+   ],
+   "cliffhanger": "The numbers on the wall flash 9, 8, 7, 6, 5, 4, 3, 2, 1.",
+   "hook": "A choice: destroy the heart, free the city, or keep it, trapping Thomas forever."
+  },
+  {
+   "n": 10,
+   "title": "The Spiral In",
+   "summary": "The numbers on the wall collapse into a single 0, indicating the prison will collapse. Darren and Lina must escape before the collapse. They race through shifting corridors to the city's main gate. Thomas's forces chase them, but the prison's walls crumble behind them.",
+   "places": [
+    "dungeon",
+    "square"
+   ],
+   "cliffhanger": "A massive stone door slams shut, sealing their escape.",
+   "hook": "The numbers spiral, each shift pulling the city closer to collapse."
+  },
+  {
+   "n": 11,
+   "title": "The Lowest Point",
+   "summary": "Inside the sealed door, Darren and Lina are trapped. Thomas arrives with the army. They fight, but the stone door refuses to budge. Darren realizes the ring can reverse the next number, but using it will lock them all in a single cell forever. He must sacrifice the ring to free them.",
+   "places": [
+    "prison",
+    "throne"
+   ],
+   "cliffhanger": "The ring shatters, and the prison's numbers flicker.",
+   "hook": "The stone door seals, and the city's fate hangs in a single number."
+  },
+  {
+   "n": 12,
+   "title": "The Sacrifice",
+   "summary": "Darren sacrifices the ring, causing the prison's numbers to reset to 1. The prison collapses, freeing the city. Thomas is trapped in a single cell that becomes a prison of his own. The city erupts in cheers, but a faint whisper remains: the system is not finished.",
+   "places": [
+    "prison",
+    "square"
+   ],
+   "cliffhanger": "A hidden compartment in the prison wall opens, revealing a new, darker key.",
+   "hook": "With the ring broken, the numbers flicker, and the prison's power wanes."
+  },
+  {
+   "n": 13,
+   "title": "The New Key",
+   "summary": "The new key is made of obsidian, pulsing with dark energy. Thomas's spirit escapes the cell, using the key to begin a new shift system. Darren and Lina realize the prison's system has not ended; a new cycle is starting. They must prepare to confront the new threat.",
+   "places": [
+    "prison",
+    "throne"
+   ],
+   "cliffhanger": "The numbers on the wall start to rise again, counting 1, 2, 3...",
+   "hook": "A darker key glows, hinting a new threat rises from the ashes."
+  },
+  {
+   "n": 14,
+   "title": "The Final Battle",
+   "summary": "Darren and Lina, armed with the crystal heart fragment, confront Thomas's new army. They use the heart's power to reverse the numbers once more, sending Thomas into a new, endless cell. The city's freedom is secured, but the prison's system remains alive, awaiting the next cycle. The series ends with Darren looking at the new key, hinting future seasons.",
+   "places": [
+    "prison",
+    "throne"
+   ],
+   "cliffhanger": "The new key clicks into place, and the prison's walls glow ominously.",
+   "hook": "The final battle begins as the numbers reach the final cell number, and destiny decides its own fate."
+  }
+ ],
+ "narrator_voice": "am_puck",
+ "narration": "third",
+ "world": {
+  "characters": {
+   "darren": {
+    "name": "Darren \"The Shift\" Marlowe",
+    "role": "hero",
+    "look": {
+     "age": "adult",
+     "build": "slim",
+     "hair_style": "slick",
+     "shirt": "tunic",
+     "hair": "#3b2f1d",
+     "top": "#6d4c41",
+     "top2": "#4d342a",
+     "pants": "#5a4b3b",
+     "boots": "#3b2f1d",
+     "skin": "#f6d8c4",
+     "eyes": "#5d3e2c",
+     "trim": "#7d5a3d",
+     "lashes": false
+    },
+    "voice": "am_liam",
+    "gender": "m",
+    "home": "home"
+   },
+   "lina": {
+    "name": "Lina \"The Whisper\" Voss",
+    "role": "ally",
+    "look": {
+     "age": "adult",
+     "build": "normal",
+     "hair_style": "long",
+     "shirt": "robe",
+     "hair": "#8b5a2b",
+     "top": "#6a4fc8",
+     "top2": "#523d9c",
+     "pants": "#8b5a2b",
+     "boots": "#5e3b1f",
+     "skin": "#f6d8c4",
+     "eyes": "#6a4d2a",
+     "trim": "#bfa18b",
+     "lashes": false
+    },
+    "voice": "af_heart",
+    "gender": "f",
+    "home": "mug"
+   },
+   "thomas": {
+    "name": "Thomas \"The Iron\" Graye",
+    "role": "villain",
+    "look": {
+     "age": "adult",
+     "build": "big",
+     "hair_style": "bald",
+     "hat": "crown",
+     "shirt": "armor",
+     "hair": "#000000",
+     "top": "#4c4c4c",
+     "top2": "#2b2b2b",
+     "pants": "#4c4c4c",
+     "boots": "#1a1a1a",
+     "skin": "#f1c7a1",
+     "eyes": "#1a1a1a",
+     "trim": "#6e6e6e",
+     "lashes": false
+    },
+    "voice": "am_onyx",
+    "gender": "m",
+    "home": "throne"
+   },
+   "mira": {
+    "name": "Mira \"The Scholar\" Kade",
+    "role": "mentor",
+    "look": {
+     "age": "adult",
+     "build": "slim",
+     "hair_style": "ponytail",
+     "hat": "wizard",
+     "shirt": "robe",
+     "hair": "#c2b280",
+     "top": "#d8cfa9",
+     "top2": "#bfa18b",
+     "pants": "#c2b280",
+     "boots": "#8b5a2b",
+     "skin": "#f6d8c4",
+     "eyes": "#4d342a",
+     "trim": "#6e6e6e",
+     "lashes": false
+    },
+    "voice": "af_bella",
+    "gender": "f",
+    "home": null
+   }
+  },
+  "places": {
+   "home": {
+    "id": "home",
+    "name": "Darren's House",
+    "rooms": [
+     {
+      "name": "bedroom",
+      "template": "bedroom"
+     },
+     {
+      "name": "kitchen",
+      "template": "kitchen"
+     }
+    ],
+    "seed": 11
+   },
+   "mug": {
+    "id": "mug",
+    "name": "The Rusty Mug",
+    "template": "tavern",
+    "seed": 12
+   },
+   "square": {
+    "id": "square",
+    "name": "Town Square",
+    "template": "town_square",
+    "seed": 13
+   },
+   "forest": {
+    "id": "forest",
+    "name": "Whispering Woods",
+    "template": "forest",
+    "seed": 14
+   },
+   "dungeon": {
+    "id": "dungeon",
+    "name": "The Deep Dungeon",
+    "template": "dungeon",
+    "seed": 15
+   },
+   "prison": {
+    "id": "prison",
+    "name": "The Shifting Prison",
+    "template": "prison",
+    "seed": 16
+   },
+   "throne": {
+    "id": "throne",
+    "name": "King's Throne Room",
+    "template": "throne_room",
+    "seed": 17
+   }
+  },
+  "items": {
+   "black_ring": {
+    "kind": "ring",
+    "name": "Ebon Ring",
+    "color": "#1a1420",
+    "gem": "#9a4cff",
+    "glow": true
+   },
+   "crystal_note": {
+    "kind": "note",
+    "name": "Crystal Note",
+    "color": "#ffffff",
+    "gem": "#00ffea"
+   },
+   "scroll": {
+    "kind": "scroll",
+    "name": "Arcane Scroll",
+    "color": "#ffd700",
+    "gem": "#ffffff"
+   },
+   "key": {
+    "kind": "key",
+    "name": "Key of Dawn",
+    "color": "#ffd700",
+    "gem": "#ffffff"
+   }
+  },
+  "state": {
+   "black_ring": {
+    "owner": "darren",
+    "worn": true,
+    "where": null
+   },
+   "crystal_note": {
+    "owner": "darren",
+    "worn": false,
+    "where": null
+   },
+   "scroll": {
+    "owner": "mira",
+    "worn": false,
+    "where": null
+   },
+   "key": {
+    "owner": "lina",
+    "worn": false,
+    "where": null
+   }
+  }
+ },
+ "version": 2,
+ "restart": true
+}

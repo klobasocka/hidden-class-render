@@ -1,0 +1,458 @@
+{
+ "title": "The Untainted",
+ "logline": "In a world where every lie paints a mark on skin, a woman born without any blemish discovers that her lack of marks is a curse that can become the key to overthrow a lie-weaving tyrant.",
+ "world_rule": "Every spoken lie leaves a faint, glowing scar on the speaker's skin that fades only when the lie is truthfully confessed.",
+ "hidden_class": {
+  "name": "The Blank",
+  "rule": "A Blank's skin will never take a mark, but if the Blank tells a lie they cannot speak until the lie is truthfully confessed."
+ },
+ "cast": [
+  {
+   "id": "elena",
+   "name": "Elena",
+   "role": "hero",
+   "want": "To expose the tyrant's lies and protect the truth.",
+   "look": {
+    "age": "adult",
+    "build": "slim",
+    "hair_style": "ponytail",
+    "shirt": "tunic",
+    "hair": "#d2a679",
+    "top": "#e8d8b3",
+    "top2": "#d0b58c",
+    "pants": "#a67d52",
+    "boots": "#7c4a26",
+    "skin": "#f6d8c4",
+    "eyes": "#4b6eab",
+    "trim": "#e8d8b3",
+    "freckles": false,
+    "scar": false,
+    "lashes": true
+   },
+   "gender": "f",
+   "home": "elena_house"
+  },
+  {
+   "id": "cyrus",
+   "name": "Cyrus",
+   "role": "rival",
+   "want": "To cement his rule by making everyone confess their lies before the truth surfaces.",
+   "look": {
+    "age": "adult",
+    "build": "normal",
+    "hair_style": "slick",
+    "hat": "crown",
+    "shirt": "robe",
+    "hair": "#2d2d2d",
+    "top": "#3b3b3b",
+    "top2": "#1f1f1f",
+    "pants": "#2d2d2d",
+    "boots": "#1b1b1b",
+    "skin": "#f6d8c4",
+    "eyes": "#ffffff",
+    "trim": "#000000",
+    "freckles": false,
+    "scar": true,
+    "lashes": false
+   },
+   "gender": "m",
+   "home": "cyrus_tower"
+  },
+  {
+   "id": "mara",
+   "name": "Mara",
+   "role": "villain",
+   "want": "To acquire the hidden power of the Blank and become the ultimate truth-speaker.",
+   "look": {
+    "age": "adult",
+    "build": "slim",
+    "hair_style": "mohawk",
+    "hat": "hood",
+    "shirt": "armor",
+    "hair": "#8a4baf",
+    "top": "#2c3e50",
+    "top2": "#1d2b36",
+    "pants": "#1d2b36",
+    "boots": "#3a506b",
+    "skin": "#f6d8c4",
+    "eyes": "#9e9e9e",
+    "trim": "#1d2b36",
+    "freckles": false,
+    "scar": false,
+    "lashes": false
+   },
+   "gender": "f",
+   "home": "mara_lair"
+  },
+  {
+   "id": "tomas",
+   "name": "Tomas",
+   "role": "mentor",
+   "want": "To protect the truth and train the Blank to use her power wisely.",
+   "look": {
+    "age": "adult",
+    "build": "normal",
+    "hair_style": "curly",
+    "shirt": "robe",
+    "hair": "#5d3a21",
+    "top": "#b89d73",
+    "top2": "#9c8063",
+    "pants": "#b89d73",
+    "boots": "#6c4a2b",
+    "skin": "#f6d8c4",
+    "eyes": "#4b6eab",
+    "trim": "#b89d73",
+    "freckles": true,
+    "scar": false,
+    "lashes": false
+   },
+   "gender": "m",
+   "home": "tomas_house"
+  }
+ ],
+ "episodes": [
+  {
+   "n": 1,
+   "title": "The First Mark",
+   "summary": "Elena is falsely accused of lying during a town debate and a faint scar appears on her cheek. She is mocked but shows kindness to a hurt villager. The scar fades when the villager confesses their own lie, revealing the rule of scar fading. Elena leaves the square determined to understand her anomaly.",
+   "places": [
+    "town_square",
+    "elena_house"
+   ],
+   "cliffhanger": "Elena hears a whisper that someone is watching her from the shadows.",
+   "hook": "What does a markless face mean in a world where lies leave scars?"
+  },
+  {
+   "n": 2,
+   "title": "The Whispering Tavern",
+   "summary": "In The Rusty Mug, Elena overhears a drunken rumor that a Blank exists. She is approached by Tomas, who offers to teach her. Tomas warns that the Blank can never speak a lie. Elena accepts, but the tavern's owner curses her with a false lie, leaving a small scar on her arm. Elena swears to learn the truth.",
+   "places": [
+    "rusty_mug",
+    "elena_house"
+   ],
+   "cliffhanger": "Tomas receives a sealed note demanding Elena's silence.",
+   "hook": "Can a tavern be the key to a secret power?"
+  },
+  {
+   "n": 3,
+   "title": "The Tale of Two Lies",
+   "summary": "Elena tests her new rule in the forest by telling a harmless lie to a startled deer. The deer's eyes glow and the lie becomes a visible scar that dissolves when Elena confesses the truth. She realizes she can force a lie to reveal the truth. A shadowy figure watches her from a tree.",
+   "places": [
+    "forest",
+    "elena_house"
+   ],
+   "cliffhanger": "Elena's shadow on the forest floor begins to move independently.",
+   "hook": "What happens when a truth is forced upon a lie?"
+  },
+  {
+   "n": 4,
+   "title": "The Hidden Crown",
+   "summary": "Elena visits Cyrus's Tower to confront him. He offers her a silver crown that promises to erase her scars. She refuses, but Cyrus curses the crown to bind her voice. Elena's own truth is forced onto the crown, leaving her unable to speak. Tomas arrives, breaking the curse with a whispered confession. Elena regains speech.",
+   "places": [
+    "cyrus_tower",
+    "elena_house"
+   ],
+   "cliffhanger": "The crown emits a low hum, hinting at an unseen power.",
+   "hook": "Can a crown hide a lie?"
+  },
+  {
+   "n": 5,
+   "title": "The Broken Hourglass",
+   "summary": "In the tower, Tomas gives Elena an hourglass that measures truth's duration. As the sand runs out, Elena sees the truth of Cyrus's lies evaporate. She learns that truth can be time-bound. Tomas warns that Mara is using a similar hourglass to trap people. Elena vows to find Mara before her power grows.",
+   "places": [
+    "cyrus_tower",
+    "mara_lair"
+   ],
+   "cliffhanger": "A cracked hourglass falls from the tower, its sand leaking into the forest.",
+   "hook": "What if time itself is a lie?"
+  },
+  {
+   "n": 6,
+   "title": "The Pact of Silence",
+   "summary": "Elena and Tomas sneak into Mara's Lair. They discover that Mara has captured a Blank's voice in a crystal. Elena attempts to free it, but Mara's spell forces her to speak a lie, leaving a bright scar that burns away. Elena realizes that silence can be used to break spells. She escapes, but Mara's crystal shatters.",
+   "places": [
+    "mara_lair",
+    "forest"
+   ],
+   "cliffhanger": "A fragment of crystal floats into Elena's hand.",
+   "hook": "Can silence be a weapon?"
+  },
+  {
+   "n": 7,
+   "title": "The Midnight Duel",
+   "summary": "At midnight, Elena challenges Cyrus to a duel of truth. They exchange lies that manifest as glowing scars. The duel ends with a sudden silence from Elena, her voice trapped by a hidden rule she didn't know. The shadow of the duel fades, revealing that Cyrus has been manipulating truth all along. Elena is left speechless, her hidden class rule awakening.",
+   "places": [
+    "town_square",
+    "cyrus_tower"
+   ],
+   "cliffhanger": "Elena's ring begins to glow brighter than ever.",
+   "hook": "What lies beneath a duel of shadows?"
+  },
+  {
+   "n": 8,
+   "title": "The Crystal Heart",
+   "summary": "Elena learns that the glowing ring is a fragment of the Crystal Heart, which can absorb lies. Tomas explains that the Heart can erase all scars if it is whole. Elena must retrieve the missing pieces before the final hour of truth. She ventures into the forest to find the heart's shards, facing her own fear of lying.",
+   "places": [
+    "forest",
+    "elena_house"
+   ],
+   "cliffhanger": "A hidden door opens in the forest, revealing an ancient stone.",
+   "hook": "Can a crystal hold a truth beyond time?"
+  },
+  {
+   "n": 9,
+   "title": "The Silent Guardian",
+   "summary": "Inside the ancient stone, Elena meets a Silent Guardian who tests her by refusing to speak. Elena must ask questions without words, using gestures to convey truth. She succeeds, earning the Guardian's blessing: a key to the throne room. The guardian's silence becomes a warning that truth can be spoken in many ways.",
+   "places": [
+    "forest",
+    "cyrus_tower"
+   ],
+   "cliffhanger": "The key glows faintly, pulsing with an urgent rhythm.",
+   "hook": "Who guards the truth when silence is all you have?"
+  },
+  {
+   "n": 10,
+   "title": "The Countdown Begins",
+   "summary": "Elena returns to the throne room with the key. She discovers an hourglass that counts down the final hour of truth in the kingdom. As the sand dwindles, the throne room's walls begin to glow with scar patterns. Elena must activate the key before the last grain falls, but the door is sealed by a lie she must confess.",
+   "places": [
+    "throne_room",
+    "town_square"
+   ],
+   "cliffhanger": "The last grain of sand falls, and the throne room shimmers with darkness.",
+   "hook": "When a clock ticks, who decides the fate of truth?"
+  },
+  {
+   "n": 11,
+   "title": "The Fall of the Crown",
+   "summary": "Elena confronts Cyrus at the throne room. Cyrus reveals he has been lying about the truth for centuries. He forces Elena to speak a lie, but her hidden rule activates: she cannot speak until she confesses the truth. Cyrus's crown shatters, releasing a wave of scars that flood the room. Elena's silence turns the tide, and the truth erupts from the shattered crown.",
+   "places": [
+    "throne_room",
+    "cyrus_tower"
+   ],
+   "cliffhanger": "Elena's voice echoes, but the throne room begins to collapse.",
+   "hook": "What happens when a crown falls from power?"
+  },
+  {
+   "n": 12,
+   "title": "The Echoing Silence",
+   "summary": "As the throne room crumbles, Elena uses her silence to send a truth message to all citizens. The truth spreads through the town, erasing all lies. The crowd rushes to the square, breaking the tyrant's hold. Mara attempts to seize the Crystal Heart, but Elena's ring emits a shield, protecting it. The truth is restored, but a new threat looms.",
+   "places": [
+    "throne_room",
+    "town_square"
+   ],
+   "cliffhanger": "A shadowy figure steps into the square, holding a broken crystal.",
+   "hook": "Can silence echo louder than a scream?"
+  },
+  {
+   "n": 13,
+   "title": "The Final Piece",
+   "summary": "Elena realizes that the final piece of the Crystal Heart is the truth of her own heart. She must confront the hidden fear of lying to herself. In the forest, she faces an apparition of her doubts. She speaks her truth aloud, breaking the curse and completing the Heart. The crystal glows, purging all remaining lies from the kingdom.",
+   "places": [
+    "forest",
+    "elena_house"
+   ],
+   "cliffhanger": "The crystal's light flickers, and a new shadow passes through its glow.",
+   "hook": "What is the last piece that completes the truth?"
+  },
+  {
+   "n": 14,
+   "title": "The Untainted Dawn",
+   "summary": "With the Crystal Heart whole, the kingdom is cleansed of scars. Elena becomes the first Blank to speak openly, her voice a symbol of truth. The shadow that appeared in the last episode turns out to be the tyrant's spirit, now freed. The kingdom celebrates a new dawn, and Elena looks toward a future where truth is the only rule.",
+   "places": [
+    "town_square",
+    "elena_house"
+   ],
+   "cliffhanger": "A soft wind blows, carrying the faint scent of a new secret.",
+   "hook": "What does a world without lies look like?"
+  }
+ ],
+ "narrator_voice": "am_puck",
+ "narration": "third",
+ "world": {
+  "characters": {
+   "elena": {
+    "name": "Elena",
+    "role": "hero",
+    "look": {
+     "age": "adult",
+     "build": "slim",
+     "hair_style": "ponytail",
+     "shirt": "tunic",
+     "hair": "#d2a679",
+     "top": "#e8d8b3",
+     "top2": "#d0b58c",
+     "pants": "#a67d52",
+     "boots": "#7c4a26",
+     "skin": "#f6d8c4",
+     "eyes": "#4b6eab",
+     "trim": "#e8d8b3",
+     "freckles": false,
+     "scar": false,
+     "lashes": true
+    },
+    "voice": "af_heart",
+    "gender": "f",
+    "home": "elena_house"
+   },
+   "cyrus": {
+    "name": "Cyrus",
+    "role": "rival",
+    "look": {
+     "age": "adult",
+     "build": "normal",
+     "hair_style": "slick",
+     "hat": "crown",
+     "shirt": "robe",
+     "hair": "#2d2d2d",
+     "top": "#3b3b3b",
+     "top2": "#1f1f1f",
+     "pants": "#2d2d2d",
+     "boots": "#1b1b1b",
+     "skin": "#f6d8c4",
+     "eyes": "#ffffff",
+     "trim": "#000000",
+     "freckles": false,
+     "scar": true,
+     "lashes": false
+    },
+    "voice": "am_onyx",
+    "gender": "m",
+    "home": "cyrus_tower"
+   },
+   "mara": {
+    "name": "Mara",
+    "role": "villain",
+    "look": {
+     "age": "adult",
+     "build": "slim",
+     "hair_style": "mohawk",
+     "hat": "hood",
+     "shirt": "armor",
+     "hair": "#8a4baf",
+     "top": "#2c3e50",
+     "top2": "#1d2b36",
+     "pants": "#1d2b36",
+     "boots": "#3a506b",
+     "skin": "#f6d8c4",
+     "eyes": "#9e9e9e",
+     "trim": "#1d2b36",
+     "freckles": false,
+     "scar": false,
+     "lashes": false
+    },
+    "voice": "af_nicole",
+    "gender": "f",
+    "home": "mara_lair"
+   },
+   "tomas": {
+    "name": "Tomas",
+    "role": "mentor",
+    "look": {
+     "age": "adult",
+     "build": "normal",
+     "hair_style": "curly",
+     "shirt": "robe",
+     "hair": "#5d3a21",
+     "top": "#b89d73",
+     "top2": "#9c8063",
+     "pants": "#b89d73",
+     "boots": "#6c4a2b",
+     "skin": "#f6d8c4",
+     "eyes": "#4b6eab",
+     "trim": "#b89d73",
+     "freckles": true,
+     "scar": false,
+     "lashes": false
+    },
+    "voice": "bm_fable",
+    "gender": "m",
+    "home": null
+   }
+  },
+  "places": {
+   "elena_house": {
+    "id": "elena_house",
+    "name": "Elena's House",
+    "rooms": [
+     {
+      "name": "bedroom",
+      "template": "bedroom"
+     },
+     {
+      "name": "kitchen",
+      "template": "kitchen"
+     },
+     {
+      "name": "study",
+      "template": "study"
+     }
+    ],
+    "seed": 11
+   },
+   "rusty_mug": {
+    "id": "rusty_mug",
+    "name": "The Rusty Mug",
+    "template": "tavern",
+    "seed": 12
+   },
+   "town_square": {
+    "id": "town_square",
+    "name": "Town Square",
+    "template": "town_square",
+    "seed": 13
+   },
+   "forest": {
+    "id": "forest",
+    "name": "Whispering Forest",
+    "template": "forest",
+    "seed": 14
+   },
+   "cyrus_tower": {
+    "id": "cyrus_tower",
+    "name": "Cyrus's Tower",
+    "template": "study",
+    "seed": 15
+   },
+   "mara_lair": {
+    "id": "mara_lair",
+    "name": "Mara's Lair",
+    "template": "dungeon",
+    "seed": 16
+   },
+   "throne_room": {
+    "id": "throne_room",
+    "name": "Throne Room",
+    "template": "throne_room",
+    "seed": 17
+   }
+  },
+  "items": {
+   "black_ring": {
+    "kind": "ring",
+    "name": "Black Ring",
+    "color": "#1a1420",
+    "gem": "#9a4cff",
+    "glow": true
+   },
+   "truth_scroll": {
+    "kind": "scroll",
+    "name": "Scroll of Truth",
+    "color": "#e8d8b3"
+   }
+  },
+  "state": {
+   "black_ring": {
+    "owner": "elena",
+    "worn": true,
+    "where": null
+   },
+   "truth_scroll": {
+    "owner": null,
+    "worn": false,
+    "where": null
+   }
+  }
+ },
+ "version": 2,
+ "restart": true
+}

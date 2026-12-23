@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       stories: { description: "ideas (one machine each)", default: "6", type: string }
-      first: { description: "number of the first idea", default: "0", type: string }
+      first: { description: "number of the first idea, or a list: 1,5,90", default: "0", type: string }
       episodes: { description: "episodes of each", default: "1", type: string }
       effort: { description: "how much the model thinks: low, medium", default: "low", type: string }
 permissions:
@@ -20,7 +20,7 @@ jobs:
     outputs: { list: "${{ steps.p.outputs.list }}" }
     steps:
       - id: p
-        run: echo "list=$(python3 -c 'import json,sys; a,b=int(sys.argv[1]),int(sys.argv[2]); print(json.dumps(list(range(a,a+b))))' '${{ inputs.first }}' '${{ inputs.stories }}')" >> "$GITHUB_OUTPUT"
+        run: echo "list=$(python3 -c 'import json,sys; f=sys.argv[1]; print(json.dumps([int(x) for x in f.split(",")] if "," in f else list(range(int(f),int(f)+int(sys.argv[2])))))' '${{ inputs.first }}' '${{ inputs.stories }}')" >> "$GITHUB_OUTPUT"
   write:
     needs: plan
     runs-on: ubuntu-latest
