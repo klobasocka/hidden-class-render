@@ -34,10 +34,14 @@ places = [{"id": "home", "name": "Home", "rooms": R.choice(houses)}] + [{"id": k
 things = []
 for k in R.sample(W2.ITEM_KINDS, 9):
     things.append({"id": f"{k}1", "kind": k, "name": k, "color": R.choice(COL), "glow": R.random() < 0.3, "owner": R.choice(names + [None]), **({"text": "Do not trust the man in the hood."} if k in ("note", "map", "scroll") else {})})
-bible = {"title": "S", "cast": cast, "narration": "third", "narrator_voice": "am_puck", "version": 2}
+bible = {"title": "S", "cast": cast, "narration": "third", "narrator_voice": "am_puck", "version": 2, "episodes": [],
+         "world_rule": "Everybody is born with a glowing countdown on the wrist." if R.random() < 0.7 else "Nobody may lie after dark."}
 bible["world"] = W2.clean_world({"places": places, "things": things}, bible, seed)
 w = bible["world"]
 SAY = ["Nobody in the town knew what waited behind the door.", "He counted the days again, and one was missing.", "But the hooded man was already there.", "The ring grew cold in her hand.", "So they ran.", "It was a trap from the start, and only one of them knew it."]
+# what happens to things, lamps and guests only because the narrator says so (vision.py)
+WONDER = ["The candles went out.", "Every lantern turned blue.", "Suddenly the lanterns exploded in green flame.", "The torches flickered.", "A letter lay on the table.", "Two patrons gasped and stepped back.", "The {item} cracked.", "The {item} hummed.",
+          "{Name}'s number fell to seven.", "{Name}'s eyes widened.", "One shard landed at {Name}'s feet.", "Now it rested in {Name}'s hand.", "A black key gleamed in the dust.", "The {item} shattered into pieces.", "The countdown on {Name}'s wrist stopped at forty-two."]
 LINE = ["Mara? What now?", "Give it back!", "I never told you the truth.", "Run. Now!", "Who sent you... and why tonight?", "Seventy-three days?!"]
 scenes = []
 def spots(pid, room):
@@ -69,13 +73,18 @@ for pid in order[:3]:
             t = R.choice(sp); do = [{"who": x, "act": R.choice(["go", "go", "run"]), "to": t} for x in who]
         bt = {"do": do, "shot": {"type": R.choice(W2.SHOTS), "on": R.choice([c, o if o in who else c]), "move": R.choice(W2.MOVES)}}
         if bt["shot"]["type"] == "insert": bt["shot"]["on"] = R.choice(list(w["items"]))
-        if R.random() < 0.5: bt["say"] = R.choice(SAY)
+        if R.random() < 0.25:
+            it = R.choice(list(w["items"]))
+            bt["say"] = R.choice(WONDER).format(item=w["items"][it]["name"].replace("_", " "), Name=R.choice(who).title())
+            if R.random() < 0.6: bt["do"] = []
+        elif R.random() < 0.5: bt["say"] = R.choice(SAY)
         else: bt["line"] = {"who": c, "text": R.choice(LINE), "mood": R.choice(W2.MOODS)}
         if R.random() < 0.15: bt["fx"] = [{"kind": R.choice(W2.FX), "on": R.choice(who + list(w["items"]))}]
         beats.append(bt)
     scenes.append({"place": pid, "room": room, "time": R.choice(["day", "night", "sunset"]), "people": people, "crowd": R.choice([0, 0, 4, 8]),
                    "things": {i: R.choice(sp + who) for i in R.sample(list(w["items"]), 2)}, "beats": beats})
 ep = W2.clean_episode2({"title": "T", "summary": "", "scenes": scenes}, bible)
+W2.show_what_is_told(ep, bible, None, lambda *a: print(*a) if "-v" in sys.argv else None)
 shots, items = PN.plan_episode(bible, ep, say, SR, log=lambda *a: None)
 json.dump({"world": bible["world"], "ep": ep, "shots": [{k: v for k, v in s.items() if not k.startswith("_") and k != "words"} for s in shots]}, open(sys.argv[2], "w"))
 print(seed, "shots", len(shots), "secs", round(sum(s["dur"] for s in shots), 1), [x["place"] for x in ep["scenes"]])
