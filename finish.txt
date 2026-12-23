@@ -1,0 +1,3 @@
+missing shots: []
+frames: shot 14: 1 flickering frames replaced
+check: {'duration': 44.3, 'problems': []}
