@@ -63,7 +63,7 @@ def inside(a, b):
 
 
 total = {}
-for i in idx:
+for i in [i for i in idx if i < len(data["shots"])]:
     sh = data["shots"][i]
     try:
         D.shoot(sh, data["world"], f"/tmp/motion_{os.getpid()}", 1, 0.1, None, dry=True)

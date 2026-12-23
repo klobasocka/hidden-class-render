@@ -1,0 +1,271 @@
+{
+"title": "The Last Lantern",
+"logline": "A man wakes without yesterday.",
+"world_rule": "Everyone wears a glowing number on the wrist: the days that are left.",
+"hidden_class": {
+"name": "Lantern Keeper",
+"rule": "He forgets every night and glows when he lies."
+},
+"cast": [
+{
+"id": "tom",
+"name": "Tom",
+"role": "hero",
+"want": "his memory",
+"look": {
+"age": "adult",
+"build": "normal",
+"hair_style": "spiky",
+"shirt": "tunic",
+"hair": "#5a3420",
+"top": "#3f8f3c",
+"pants": "#4a3a2c",
+"boots": "#3a2a1e",
+"skin": "#f1c7a1",
+"eyes": "#4a3020",
+"top2": "#316f2e"
+},
+"gender": "m",
+"home": "mug"
+},
+{
+"id": "mara",
+"name": "Mara",
+"role": "ally",
+"want": "the truth",
+"look": {
+"age": "adult",
+"build": "normal",
+"hair_style": "ponytail",
+"shirt": "tunic",
+"hair": "#5a3420",
+"top": "#f4f1ea",
+"pants": "#4a3a2c",
+"boots": "#3a2a1e",
+"skin": "#f1c7a1",
+"eyes": "#4a3020",
+"top2": "#bebbb6",
+"lashes": true
+},
+"gender": "f",
+"home": "mug"
+},
+{
+"id": "karn",
+"name": "Lord Karn",
+"role": "villain",
+"want": "the ring",
+"look": {
+"age": "adult",
+"build": "normal",
+"hair_style": "spiky",
+"hat": "hood",
+"shirt": "tunic",
+"hair": "#5a3420",
+"top": "#6a4fc8",
+"pants": "#4a3a2c",
+"boots": "#3a2a1e",
+"skin": "#f1c7a1",
+"eyes": "#4a3020",
+"beard": "#1e1a18",
+"top2": "#523d9c"
+},
+"gender": "m",
+"home": "square"
+}
+],
+"episodes": [
+{
+"n": 1,
+"title": "Ep 1",
+"summary": "I saw my number fall; the lanterns turned blue; Lord Karn waited.",
+"places": [
+"mug",
+"square"
+],
+"cliffhanger": "The number stops.",
+"hook": "The number on Tom's wrist fell to three."
+},
+{
+"n": 2,
+"title": "Ep 2",
+"summary": "Tom's number falls; the lanterns turn blue; Lord Karn waits.",
+"places": [
+"mug",
+"square"
+],
+"cliffhanger": "The number stops.",
+"hook": "The number on Tom's wrist fell to three."
+},
+{
+"n": 3,
+"title": "Ep 3",
+"summary": "Tom's number falls; the lanterns turn blue; Lord Karn waits.",
+"places": [
+"mug",
+"square"
+],
+"cliffhanger": "The number stops.",
+"hook": "The number on Tom's wrist fell to three."
+}
+],
+"narrator_voice": "am_onyx",
+"world": {
+"characters": {
+"tom": {
+"name": "Tom",
+"role": "hero",
+"look": {
+"age": "adult",
+"build": "normal",
+"hair_style": "spiky",
+"shirt": "tunic",
+"hair": "#5a3420",
+"top": "#3f8f3c",
+"pants": "#4a3a2c",
+"boots": "#3a2a1e",
+"skin": "#f1c7a1",
+"eyes": "#4a3020",
+"top2": "#316f2e"
+},
+"voice": "am_onyx",
+"gender": "m",
+"home": "mug"
+},
+"mara": {
+"name": "Mara",
+"role": "ally",
+"look": {
+"age": "adult",
+"build": "normal",
+"hair_style": "ponytail",
+"shirt": "tunic",
+"hair": "#5a3420",
+"top": "#f4f1ea",
+"pants": "#4a3a2c",
+"boots": "#3a2a1e",
+"skin": "#f1c7a1",
+"eyes": "#4a3020",
+"top2": "#bebbb6",
+"lashes": true
+},
+"voice": "af_heart",
+"gender": "f",
+"home": "mug"
+},
+"karn": {
+"name": "Lord Karn",
+"role": "villain",
+"look": {
+"age": "adult",
+"build": "normal",
+"hair_style": "spiky",
+"hat": "hood",
+"shirt": "tunic",
+"hair": "#5a3420",
+"top": "#6a4fc8",
+"pants": "#4a3a2c",
+"boots": "#3a2a1e",
+"skin": "#f1c7a1",
+"eyes": "#4a3020",
+"beard": "#1e1a18",
+"top2": "#523d9c"
+},
+"voice": "am_onyx",
+"gender": "m",
+"home": "square"
+},
+"guard": {
+"name": "Guard",
+"role": "extra",
+"look": {
+"age": "adult",
+"build": "normal",
+"hair_style": "spiky",
+"shirt": "tunic",
+"hair": "#5a3420",
+"top": "#3f8f3c",
+"pants": "#4a3a2c",
+"boots": "#3a2a1e",
+"skin": "#f1c7a1",
+"eyes": "#4a3020",
+"top2": "#316f2e"
+},
+"voice": "am_adam",
+"gender": "m",
+"home": null
+}
+},
+"places": {
+"mug": {
+"id": "mug",
+"name": "The Rusty Mug",
+"template": "tavern",
+"seed": 11
+},
+"square": {
+"id": "square",
+"name": "Lantern Square",
+"template": "town_square",
+"seed": 12
+},
+"home": {
+"id": "home",
+"name": "Home",
+"rooms": [
+{
+"name": "bedroom",
+"template": "bedroom"
+},
+{
+"name": "kitchen",
+"template": "kitchen"
+}
+],
+"seed": 11
+}
+},
+"items": {
+"count_ring": {
+"kind": "ring",
+"name": "the ring",
+"color": "#1a1420",
+"gem": "#9a4cff",
+"glow": true
+},
+"crystal": {
+"kind": "crystal",
+"name": "a crystal ornament",
+"color": "#7fd8ff",
+"glow": true
+},
+"note": {
+"kind": "note",
+"name": "note",
+"color": "#f0e6c8",
+"text": "Run."
+}
+},
+"state": {
+"count_ring": {
+"owner": "karn",
+"worn": true,
+"where": null
+},
+"crystal": {
+"owner": null,
+"worn": false,
+"where": "broken",
+"state": "broken"
+},
+"note": {
+"owner": "guard",
+"worn": false,
+"where": null
+}
+}
+},
+"version": 2,
+"made": 2,
+"restart": true
+}
