@@ -36,7 +36,7 @@ jobs:
         with: { path: ~/blender, key: blender-5.0.1-pillow-2 }
       - name: Blender
         run: |
-          sudo apt-get install -y -qq libxi6 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 >/dev/null 2>&1 || true
+          source .github/again.sh; apts libxi6 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3
           if [ ! -x ~/blender/blender ]; then
             F="$RUNNER_TEMP/b.tar.xz"; curl -fsSL --retry 3 -o "$F" "$BLENDER_URL" || curl -fsSL --retry 3 -o "$F" "https://mirror.clarkson.edu/blender/release/Blender5.0/$(basename "$BLENDER_URL")"
             mkdir -p ~/blender && tar -xJf "$F" -C ~/blender --strip-components=1 && rm -f "$F"

@@ -101,6 +101,11 @@ for ep_no in range(1, EPS + 1):
     for x in logs:
         out("   ", x[:400])
     logs.clear()
+    try:
+        import doors
+        logs += ["doors: " + x for x in doors.mend(ep, bible)]
+    except Exception as e:  # noqa: BLE001
+        logs.append("doors failed: " + repr(e)[:200])
     shots, items = PN.plan_episode(bible, ep, say, SR, log=lambda *a: None)
     m = R.timeline_metrics(shots, SR)
     out("TIMELINE", R.scorecard(m, (ep.get("review") or {}).get("left") or []), json.dumps({k: v for k, v in m.items() if not isinstance(v, (list, dict))}))

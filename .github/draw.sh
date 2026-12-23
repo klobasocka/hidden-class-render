@@ -10,7 +10,7 @@ tar -C "$RUNNER_TEMP/out" -xf "$RUNNER_TEMP/prep.tar"
 export HC_STAGE=render HC_BLENDER="$HOME/blender/blender" OUT_DIR="$RUNNER_TEMP/out"
 part() {
   rm -rf /tmp/frames
-  HC_SHARD="$1" alive python "$RUNNER_TEMP/run.py" || return 1
+  HC_SHARD="$1" alive 4000 python "$RUNNER_TEMP/run.py" || return 1        # (ten to twenty minutes)
   tar -C /tmp -cf "$RUNNER_TEMP/frames-$1.tar" frames || return 1
   again gh release upload "$TAG" "$RUNNER_TEMP/frames-$1.tar" --clobber -R "$GITHUB_REPOSITORY" || return 1
   rm -f "$RUNNER_TEMP/frames-$1.tar"
