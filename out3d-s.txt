@@ -1,0 +1,2 @@
+94 s on x86_64, 432x768, 0 references
+Still from a modern 3D animated feature film, stylized characters with big expressive eyes, soft global illumination, rich real materials, cinematic lighting, shallow depth of field, highly detailed. The whole gigantic Statue of Liberty at night on her island, one small crown window is lit warm yellow because somebody lives there, big moon, dark water with reflections, city lights far behind. No people.
