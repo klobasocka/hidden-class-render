@@ -12,6 +12,7 @@ IDEAS = ["", "Everyone is born with a countdown on the wrist. The weakest boy in
          "In a world where every lie leaves a mark on the skin, a girl without any marks", "A boy buys a cursed sword at the market for one coin", "The last candle maker: when a candle goes out, somebody is forgotten"]
 SR = 24000
 URL, NO, OUT = sys.argv[1].rstrip("/"), int(sys.argv[2]), sys.argv[3]
+OLD = {90: "old_plan_4.json", 91: "old_plan_15.json"}.get(NO)        # an older plan (of a sample story) that starts again: told again in simple English first
 EPS = int(sys.argv[4]) if len(sys.argv) > 4 else 1
 LENGTH = int(os.environ.get("LENGTH", 60))
 os.makedirs(OUT, exist_ok=True)
@@ -70,6 +71,8 @@ def keep(raw, bible, *a, **k):
 
 W2.clean_episode2 = keep
 bible, before = None, []
+if OLD:
+    bible = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), OLD), encoding="utf-8"))
 t0 = time.time()
 for ep_no in range(1, EPS + 1):
     first.clear()
@@ -95,6 +98,14 @@ for ep_no in range(1, EPS + 1):
         out(f"--- AS FIRST WRITTEN (after cleaning), weight {R.issue_weight(w)}: " + "; ".join(f"{i['where']} {i['rule']}" for i in w))
         show(first["ep"], first["bible"])
     w = R.screenplay_checks(ep, bible, ep_no, LENGTH)
+    import plain
+    names = plain.names_of(bible)
+    spoken_ = [t for s in ep["scenes"] for b in s["beats"] for t in (b.get("say"), (b.get("line") or {}).get("text")) if t]
+    count = [(len(re.findall(r"[A-Za-z']+", x)), plain.longest(x)) for t in spoken_ for x in plain.sentences(t)]
+    out(f"--- WORDS: {sum(n for n, _l in count)} in {len(count)} sentences, {sum(n for n, _l in count) / max(1, len(count)):.1f} a sentence, the longest {max(l for _n, l in count)}; hard: {sorted({w_ for t in spoken_ for w_ in plain.hard_words(t, names)})}")
+    if first:
+        raw_ = [t for s in first["ep"]["scenes"] for b in s["beats"] for t in (b.get("say"), (b.get("line") or {}).get("text")) if t]
+        out(f"    as first written (after the dictionary): hard {sorted({w_ for t in raw_ for w_ in plain.hard_words(t, names)})}")
     out(f"--- FINISHED, weight {R.issue_weight(w)}: " + "; ".join(f"{i['where']} {i['rule']}: {i.get('problem', '')[:110]}" for i in w))
     show(ep, bible)
     out("LOG:")
