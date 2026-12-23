@@ -1,0 +1,24 @@
+name: ai pictures
+# Pictures from a free open model (FLUX.2 klein 4B, Apache-2.0) on ordinary machines. Every machine draws the pictures of its line in ai/jobs.json.
+on:
+  push: { branches: [ai] }
+permissions: { contents: write }
+env: { GH_TOKEN: "${{ github.token }}" }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { list: "${{ steps.p.outputs.list }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "list=$(python3 -c 'import json; print(json.dumps([{"i":i,"os":j.get("os","ubuntu-24.04"),"id":j["id"]} for i,j in enumerate(json.load(open("ai/jobs.json")))]))')" >> "$GITHUB_OUTPUT"
+  draw:
+    needs: plan
+    name: ${{ matrix.j.id }}
+    runs-on: ${{ matrix.j.os }}
+    timeout-minutes: 100
+    strategy: { fail-fast: false, matrix: { j: "${{ fromJson(needs.plan.outputs.list) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash ai/setup.sh
+      - run: python3 -u ai/draw.py ${{ matrix.j.i }}

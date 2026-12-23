@@ -1,0 +1,302 @@
+[
+ {
+  "id": "hero3d-1",
+  "os": "ubuntu-24.04",
+  "pics": [
+   {
+    "id": "hero3d-1-s",
+    "prompt": "Still from a modern 3D animated feature film, stylized characters with big expressive eyes, soft global illumination, rich real materials, cinematic lighting, shallow depth of field, highly detailed. Character design: a 12-year-old boy named Max with messy brown hair, green hoodie with a white star on the chest, grey cargo pants, red sneakers, a small brass key on a string around his neck. Full body from head to shoes, standing, facing the camera, friendly curious smile, plain light grey studio background, nothing else in the picture.",
+    "w": 432,
+    "h": 768,
+    "seed": 11
+   },
+   {
+    "id": "hero3d-1-b",
+    "prompt": "Still from a modern 3D animated feature film, stylized characters with big expressive eyes, soft global illumination, rich real materials, cinematic lighting, shallow depth of field, highly detailed. Character design: a 12-year-old boy named Max with messy brown hair, green hoodie with a white star on the chest, grey cargo pants, red sneakers, a small brass key on a string around his neck. Full body from head to shoes, standing, facing the camera, friendly curious smile, plain light grey studio background, nothing else in the picture.",
+    "w": 576,
+    "h": 1024,
+    "seed": 11
+   }
+  ]
+ },
+ {
+  "id": "hero3d-2",
+  "os": "ubuntu-24.04-arm",
+  "pics": [
+   {
+    "id": "hero3d-2-s",
+    "prompt": "Still from a modern 3D animated feature film, stylized characters with big expressive eyes, soft global illumination, rich real materials, cinematic lighting, shallow depth of field, highly detailed. Character design: a 12-year-old boy named Max with messy brown hair, green hoodie with a white star on the chest, grey cargo pants, red sneakers, a small brass key on a string around his neck. Full body from head to shoes, standing, facing the camera, friendly curious smile, plain light grey studio background, nothing else in the picture.",
+    "w": 432,
+    "h": 768,
+    "seed": 12
+   },
+   {
+    "id": "hero3d-2-b",
+    "prompt": "Still from a modern 3D animated feature film, stylized characters with big expressive eyes, soft global illumination, rich real materials, cinematic lighting, shallow depth of field, highly detailed. Character design: a 12-year-old boy named Max with messy brown hair, green hoodie with a white star on the chest, grey cargo pants, red sneakers, a small brass key on a string around his neck. Full body from head to shoes, standing, facing the camera, friendly curious smile, plain light grey studio background, nothing else in the picture.",
+    "w": 576,
+    "h": 1024,
+    "seed": 12
+   }
+  ]
+ },
+ {
+  "id": "hero2d-1",
+  "os": "ubuntu-24.04",
+  "pics": [
+   {
+    "id": "hero2d-1-s",
+    "prompt": "Frame from a hand-drawn 2D animated film, clean confident ink lines, flat cel shading, painted background with visible brush texture, warm cinematic colors. Character design: a 12-year-old boy named Max with messy brown hair, green hoodie with a white star on the chest, grey cargo pants, red sneakers, a small brass key on a string around his neck. Full body from head to shoes, standing, facing the camera, friendly curious smile, plain light grey studio background, nothing else in the picture.",
+    "w": 432,
+    "h": 768,
+    "seed": 11
+   },
+   {
+    "id": "hero2d-1-b",
+    "prompt": "Frame from a hand-drawn 2D animated film, clean confident ink lines, flat cel shading, painted background with visible brush texture, warm cinematic colors. Character design: a 12-year-old boy named Max with messy brown hair, green hoodie with a white star on the chest, grey cargo pants, red sneakers, a small brass key on a string around his neck. Full body from head to shoes, standing, facing the camera, friendly curious smile, plain light grey studio background, nothing else in the picture.",
+    "w": 576,
+    "h": 1024,
+    "seed": 11
+   }
+  ]
+ },
+ {
+  "id": "hero2d-2",
+  "os": "ubuntu-24.04-arm",
+  "pics": [
+   {
+    "id": "hero2d-2-s",
+    "prompt": "Frame from a hand-drawn 2D animated film, clean confident ink lines, flat cel shading, painted background with visible brush texture, warm cinematic colors. Character design: a 12-year-old boy named Max with messy brown hair, green hoodie with a white star on the chest, grey cargo pants, red sneakers, a small brass key on a string around his neck. Full body from head to shoes, standing, facing the camera, friendly curious smile, plain light grey studio background, nothing else in the picture.",
+    "w": 432,
+    "h": 768,
+    "seed": 12
+   },
+   {
+    "id": "hero2d-2-b",
+    "prompt": "Frame from a hand-drawn 2D animated film, clean confident ink lines, flat cel shading, painted background with visible brush texture, warm cinematic colors. Character design: a 12-year-old boy named Max with messy brown hair, green hoodie with a white star on the chest, grey cargo pants, red sneakers, a small brass key on a string around his neck. Full body from head to shoes, standing, facing the camera, friendly curious smile, plain light grey studio background, nothing else in the picture.",
+    "w": 576,
+    "h": 1024,
+    "seed": 12
+   }
+  ]
+ },
+ {
+  "id": "home3d-1",
+  "os": "ubuntu-24.04",
+  "pics": [
+   {
+    "id": "home3d-1-s",
+    "prompt": "Still from a modern 3D animated feature film, stylized characters with big expressive eyes, soft global illumination, rich real materials, cinematic lighting, shallow depth of field, highly detailed. The cozy secret bedroom inside the giant head of the Statue of Liberty: curved walls of green copper plates with iron ribs and rivets, a row of arched crown windows along the front wall with golden morning light and New York harbor far below, a bed with a blue blanket under the windows, a wooden ladder, shelves full of books, string lights, a round red rug on the metal floor. No people.",
+    "w": 432,
+    "h": 768,
+    "seed": 21
+   },
+   {
+    "id": "home3d-1-b",
+    "prompt": "Still from a modern 3D animated feature film, stylized characters with big expressive eyes, soft global illumination, rich real materials, cinematic lighting, shallow depth of field, highly detailed. The cozy secret bedroom inside the giant head of the Statue of Liberty: curved walls of green copper plates with iron ribs and rivets, a row of arched crown windows along the front wall with golden morning light and New York harbor far below, a bed with a blue blanket under the windows, a wooden ladder, shelves full of books, string lights, a round red rug on the metal floor. No people.",
+    "w": 576,
+    "h": 1024,
+    "seed": 21
+   }
+  ]
+ },
+ {
+  "id": "home3d-2",
+  "os": "ubuntu-24.04-arm",
+  "pics": [
+   {
+    "id": "home3d-2-s",
+    "prompt": "Still from a modern 3D animated feature film, stylized characters with big expressive eyes, soft global illumination, rich real materials, cinematic lighting, shallow depth of field, highly detailed. The cozy secret bedroom inside the giant head of the Statue of Liberty: curved walls of green copper plates with iron ribs and rivets, a row of arched crown windows along the front wall with golden morning light and New York harbor far below, a bed with a blue blanket under the windows, a wooden ladder, shelves full of books, string lights, a round red rug on the metal floor. No people.",
+    "w": 432,
+    "h": 768,
+    "seed": 22
+   },
+   {
+    "id": "home3d-2-b",
+    "prompt": "Still from a modern 3D animated feature film, stylized characters with big expressive eyes, soft global illumination, rich real materials, cinematic lighting, shallow depth of field, highly detailed. The cozy secret bedroom inside the giant head of the Statue of Liberty: curved walls of green copper plates with iron ribs and rivets, a row of arched crown windows along the front wall with golden morning light and New York harbor far below, a bed with a blue blanket under the windows, a wooden ladder, shelves full of books, string lights, a round red rug on the metal floor. No people.",
+    "w": 576,
+    "h": 1024,
+    "seed": 22
+   }
+  ]
+ },
+ {
+  "id": "home2d-1",
+  "os": "ubuntu-24.04",
+  "pics": [
+   {
+    "id": "home2d-1-s",
+    "prompt": "Frame from a hand-drawn 2D animated film, clean confident ink lines, flat cel shading, painted background with visible brush texture, warm cinematic colors. The cozy secret bedroom inside the giant head of the Statue of Liberty: curved walls of green copper plates with iron ribs and rivets, a row of arched crown windows along the front wall with golden morning light and New York harbor far below, a bed with a blue blanket under the windows, a wooden ladder, shelves full of books, string lights, a round red rug on the metal floor. No people.",
+    "w": 432,
+    "h": 768,
+    "seed": 21
+   },
+   {
+    "id": "home2d-1-b",
+    "prompt": "Frame from a hand-drawn 2D animated film, clean confident ink lines, flat cel shading, painted background with visible brush texture, warm cinematic colors. The cozy secret bedroom inside the giant head of the Statue of Liberty: curved walls of green copper plates with iron ribs and rivets, a row of arched crown windows along the front wall with golden morning light and New York harbor far below, a bed with a blue blanket under the windows, a wooden ladder, shelves full of books, string lights, a round red rug on the metal floor. No people.",
+    "w": 576,
+    "h": 1024,
+    "seed": 21
+   }
+  ]
+ },
+ {
+  "id": "home2d-2",
+  "os": "ubuntu-24.04-arm",
+  "pics": [
+   {
+    "id": "home2d-2-s",
+    "prompt": "Frame from a hand-drawn 2D animated film, clean confident ink lines, flat cel shading, painted background with visible brush texture, warm cinematic colors. The cozy secret bedroom inside the giant head of the Statue of Liberty: curved walls of green copper plates with iron ribs and rivets, a row of arched crown windows along the front wall with golden morning light and New York harbor far below, a bed with a blue blanket under the windows, a wooden ladder, shelves full of books, string lights, a round red rug on the metal floor. No people.",
+    "w": 432,
+    "h": 768,
+    "seed": 22
+   },
+   {
+    "id": "home2d-2-b",
+    "prompt": "Frame from a hand-drawn 2D animated film, clean confident ink lines, flat cel shading, painted background with visible brush texture, warm cinematic colors. The cozy secret bedroom inside the giant head of the Statue of Liberty: curved walls of green copper plates with iron ribs and rivets, a row of arched crown windows along the front wall with golden morning light and New York harbor far below, a bed with a blue blanket under the windows, a wooden ladder, shelves full of books, string lights, a round red rug on the metal floor. No people.",
+    "w": 576,
+    "h": 1024,
+    "seed": 22
+   }
+  ]
+ },
+ {
+  "id": "stairs3d",
+  "os": "ubuntu-24.04",
+  "pics": [
+   {
+    "id": "stairs3d-s",
+    "prompt": "Still from a modern 3D animated feature film, stylized characters with big expressive eyes, soft global illumination, rich real materials, cinematic lighting, shallow depth of field, highly detailed. The tall narrow spiral iron staircase inside the Statue of Liberty, seen from below, walls are the folded green copper robe with an iron frame, thin shafts of light come through small holes, dust in the air. No people.",
+    "w": 432,
+    "h": 768,
+    "seed": 31
+   },
+   {
+    "id": "stairs3d-b",
+    "prompt": "Still from a modern 3D animated feature film, stylized characters with big expressive eyes, soft global illumination, rich real materials, cinematic lighting, shallow depth of field, highly detailed. The tall narrow spiral iron staircase inside the Statue of Liberty, seen from below, walls are the folded green copper robe with an iron frame, thin shafts of light come through small holes, dust in the air. No people.",
+    "w": 576,
+    "h": 1024,
+    "seed": 31
+   }
+  ]
+ },
+ {
+  "id": "torch3d",
+  "os": "ubuntu-24.04",
+  "pics": [
+   {
+    "id": "torch3d-s",
+    "prompt": "Still from a modern 3D animated feature film, stylized characters with big expressive eyes, soft global illumination, rich real materials, cinematic lighting, shallow depth of field, highly detailed. The round golden balcony around the torch of the Statue of Liberty at sunset, the huge golden flame glows behind the railing, the city and the harbor far below, strong orange clouds. No people.",
+    "w": 432,
+    "h": 768,
+    "seed": 32
+   },
+   {
+    "id": "torch3d-b",
+    "prompt": "Still from a modern 3D animated feature film, stylized characters with big expressive eyes, soft global illumination, rich real materials, cinematic lighting, shallow depth of field, highly detailed. The round golden balcony around the torch of the Statue of Liberty at sunset, the huge golden flame glows behind the railing, the city and the harbor far below, strong orange clouds. No people.",
+    "w": 576,
+    "h": 1024,
+    "seed": 32
+   }
+  ]
+ },
+ {
+  "id": "out3d",
+  "os": "ubuntu-24.04",
+  "pics": [
+   {
+    "id": "out3d-s",
+    "prompt": "Still from a modern 3D animated feature film, stylized characters with big expressive eyes, soft global illumination, rich real materials, cinematic lighting, shallow depth of field, highly detailed. The whole gigantic Statue of Liberty at night on her island, one small crown window is lit warm yellow because somebody lives there, big moon, dark water with reflections, city lights far behind. No people.",
+    "w": 432,
+    "h": 768,
+    "seed": 33
+   },
+   {
+    "id": "out3d-b",
+    "prompt": "Still from a modern 3D animated feature film, stylized characters with big expressive eyes, soft global illumination, rich real materials, cinematic lighting, shallow depth of field, highly detailed. The whole gigantic Statue of Liberty at night on her island, one small crown window is lit warm yellow because somebody lives there, big moon, dark water with reflections, city lights far behind. No people.",
+    "w": 576,
+    "h": 1024,
+    "seed": 33
+   }
+  ]
+ },
+ {
+  "id": "out2d",
+  "os": "ubuntu-24.04",
+  "pics": [
+   {
+    "id": "out2d-s",
+    "prompt": "Frame from a hand-drawn 2D animated film, clean confident ink lines, flat cel shading, painted background with visible brush texture, warm cinematic colors. The whole gigantic Statue of Liberty at night on her island, one small crown window is lit warm yellow because somebody lives there, big moon, dark water with reflections, city lights far behind. No people.",
+    "w": 432,
+    "h": 768,
+    "seed": 33
+   },
+   {
+    "id": "out2d-b",
+    "prompt": "Frame from a hand-drawn 2D animated film, clean confident ink lines, flat cel shading, painted background with visible brush texture, warm cinematic colors. The whole gigantic Statue of Liberty at night on her island, one small crown window is lit warm yellow because somebody lives there, big moon, dark water with reflections, city lights far behind. No people.",
+    "w": 576,
+    "h": 1024,
+    "seed": 33
+   }
+  ]
+ },
+ {
+  "id": "mix",
+  "os": "ubuntu-24.04",
+  "pics": [
+   {
+    "id": "mix-s",
+    "prompt": "Mixed media animation frame: the room is a detailed photorealistic 3D render, the boy is a flat hand-drawn 2D cartoon character with thick ink outlines and cel shading, he casts a soft shadow in the room. The cozy secret bedroom inside the giant head of the Statue of Liberty: curved walls of green copper plates with iron ribs and rivets, a row of arched crown windows along the front wall with golden morning light and New York harbor far below, a bed with a blue blanket under the windows, a wooden ladder, shelves full of books, string lights, a round red rug on the metal floor. The boy, a 12-year-old boy named Max with messy brown hair, green hoodie with a white star on the chest, grey cargo pants, red sneakers, a small brass key on a string around his neck, stands in the middle of the room and waves.",
+    "w": 432,
+    "h": 768,
+    "seed": 41
+   },
+   {
+    "id": "mix-b",
+    "prompt": "Mixed media animation frame: the room is a detailed photorealistic 3D render, the boy is a flat hand-drawn 2D cartoon character with thick ink outlines and cel shading, he casts a soft shadow in the room. The cozy secret bedroom inside the giant head of the Statue of Liberty: curved walls of green copper plates with iron ribs and rivets, a row of arched crown windows along the front wall with golden morning light and New York harbor far below, a bed with a blue blanket under the windows, a wooden ladder, shelves full of books, string lights, a round red rug on the metal floor. The boy, a 12-year-old boy named Max with messy brown hair, green hoodie with a white star on the chest, grey cargo pants, red sneakers, a small brass key on a string around his neck, stands in the middle of the room and waves.",
+    "w": 576,
+    "h": 1024,
+    "seed": 41
+   }
+  ]
+ },
+ {
+  "id": "shot3d-1",
+  "os": "ubuntu-24.04",
+  "pics": [
+   {
+    "id": "shot3d-1-s",
+    "prompt": "Still from a modern 3D animated feature film, stylized characters with big expressive eyes, soft global illumination, rich real materials, cinematic lighting, shallow depth of field, highly detailed. The cozy secret bedroom inside the giant head of the Statue of Liberty: curved walls of green copper plates with iron ribs and rivets, a row of arched crown windows along the front wall with golden morning light and New York harbor far below, a bed with a blue blanket under the windows, a wooden ladder, shelves full of books, string lights, a round red rug on the metal floor. The boy, a 12-year-old boy named Max with messy brown hair, green hoodie with a white star on the chest, grey cargo pants, red sneakers, a small brass key on a string around his neck, kneels on the bed and presses both hands against the crown window, shocked, mouth open: outside a giant ship sails straight at the statue.",
+    "w": 432,
+    "h": 768,
+    "seed": 51
+   },
+   {
+    "id": "shot3d-1-b",
+    "prompt": "Still from a modern 3D animated feature film, stylized characters with big expressive eyes, soft global illumination, rich real materials, cinematic lighting, shallow depth of field, highly detailed. The cozy secret bedroom inside the giant head of the Statue of Liberty: curved walls of green copper plates with iron ribs and rivets, a row of arched crown windows along the front wall with golden morning light and New York harbor far below, a bed with a blue blanket under the windows, a wooden ladder, shelves full of books, string lights, a round red rug on the metal floor. The boy, a 12-year-old boy named Max with messy brown hair, green hoodie with a white star on the chest, grey cargo pants, red sneakers, a small brass key on a string around his neck, kneels on the bed and presses both hands against the crown window, shocked, mouth open: outside a giant ship sails straight at the statue.",
+    "w": 576,
+    "h": 1024,
+    "seed": 51
+   }
+  ]
+ },
+ {
+  "id": "shot3d-2",
+  "os": "ubuntu-24.04-arm",
+  "pics": [
+   {
+    "id": "shot3d-2-s",
+    "prompt": "Still from a modern 3D animated feature film, stylized characters with big expressive eyes, soft global illumination, rich real materials, cinematic lighting, shallow depth of field, highly detailed. Close-up of the boy, a 12-year-old boy named Max with messy brown hair, green hoodie with a white star on the chest, grey cargo pants, red sneakers, a small brass key on a string around his neck. Scared wide eyes, he holds the glowing brass key in front of his face, the golden light shines on his cheeks. Behind him, out of focus, a bedroom with green copper walls and arched windows.",
+    "w": 432,
+    "h": 768,
+    "seed": 52
+   },
+   {
+    "id": "shot3d-2-b",
+    "prompt": "Still from a modern 3D animated feature film, stylized characters with big expressive eyes, soft global illumination, rich real materials, cinematic lighting, shallow depth of field, highly detailed. Close-up of the boy, a 12-year-old boy named Max with messy brown hair, green hoodie with a white star on the chest, grey cargo pants, red sneakers, a small brass key on a string around his neck. Scared wide eyes, he holds the glowing brass key in front of his face, the golden light shines on his cheeks. Behind him, out of focus, a bedroom with green copper walls and arched windows.",
+    "w": 576,
+    "h": 1024,
+    "seed": 52
+   }
+  ]
+ }
+]
