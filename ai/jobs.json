@@ -1,235 +1,79 @@
 [
  {
-  "id": "s1a",
+  "id": "town3",
   "os": "ubuntu-24.04",
   "pics": [
    {
-    "id": "s1a",
-    "prompt": "Still from a modern 3D animated feature film, cinematic lighting, highly detailed, expressive acting. The boy lies asleep in the bed under the blue blanket, one arm hangs down, a lamp swings above him, early morning light. The boy is exactly the boy from image 1: same face, same messy brown hair, same green hoodie with the white star, same grey cargo pants, red sneakers and brass key on a string. The room is exactly the room from image 2: same green copper walls, same arched windows, same bed, same things.",
-    "w": 432,
-    "h": 768,
-    "seed": 5,
-    "refs": [
-     "ai/refs/hero.png",
-     "ai/refs/home.png"
-    ]
+    "id": "e-town3",
+    "prompt": "Environment for a stylized 3D animated film with simple rounded toy-like shapes, soft global illumination, cinematic color, highly detailed materials. A strange quiet little town square at noon: crooked pastel houses with round windows, a tall white lighthouse-like clock tower without hands, street lamps, clean light stone pavement, bright sun from the upper left, clear sky. Street-level view, camera at the eye height of a child, looking straight ahead, level horizon in the middle of the picture, the whole lower half of the picture is wide empty flat ground with nothing on it. No people, no animals, no text.",
+    "w": 576,
+    "h": 1024,
+    "seed": 3
    }
   ]
  },
  {
-  "id": "s1b",
+  "id": "town14",
   "os": "ubuntu-24.04",
   "pics": [
    {
-    "id": "s1b",
-    "prompt": "Still from a modern 3D animated feature film, cinematic lighting, highly detailed, expressive acting. The boy lies asleep in the bed under the blue blanket, one arm hangs down, a lamp swings above him, early morning light. The boy is exactly the boy from image 1: same face, same messy brown hair, same green hoodie with the white star, same grey cargo pants, red sneakers and brass key on a string. The room is exactly the room from image 2: same green copper walls, same arched windows, same bed, same things.",
-    "w": 432,
-    "h": 768,
-    "seed": 77,
-    "refs": [
-     "ai/refs/hero.png",
-     "ai/refs/home.png"
-    ]
+    "id": "e-town14",
+    "prompt": "Environment for a stylized 3D animated film with simple rounded toy-like shapes, soft global illumination, cinematic color, highly detailed materials. A strange quiet little town square at noon: crooked pastel houses with round windows, a tall white lighthouse-like clock tower without hands, street lamps, clean light stone pavement, bright sun from the upper left, clear sky. Street-level view, camera at the eye height of a child, looking straight ahead, level horizon in the middle of the picture, the whole lower half of the picture is wide empty flat ground with nothing on it. No people, no animals, no text.",
+    "w": 576,
+    "h": 1024,
+    "seed": 14
    }
   ]
  },
  {
-  "id": "s2a",
+  "id": "town27",
   "os": "ubuntu-24.04",
   "pics": [
    {
-    "id": "s2a",
-    "prompt": "Still from a modern 3D animated feature film, cinematic lighting, highly detailed, expressive acting. Wide shot: the whole room is shaking, books fly out of the shelves and fall through the air, the lights swing, the boy has just jumped out of the bed and holds on to the ladder with wide scared eyes. The boy is exactly the boy from image 1: same face, same messy brown hair, same green hoodie with the white star, same grey cargo pants, red sneakers and brass key on a string. The room is exactly the room from image 2: same green copper walls, same arched windows, same bed, same things.",
-    "w": 432,
-    "h": 768,
-    "seed": 5,
-    "refs": [
-     "ai/refs/hero.png",
-     "ai/refs/home.png"
-    ]
+    "id": "e-town27",
+    "prompt": "Environment for a stylized 3D animated film with simple rounded toy-like shapes, soft global illumination, cinematic color, highly detailed materials. A strange quiet little town square at noon: crooked pastel houses with round windows, a tall white lighthouse-like clock tower without hands, street lamps, clean light stone pavement, bright sun from the upper left, clear sky. Street-level view, camera at the eye height of a child, looking straight ahead, level horizon in the middle of the picture, the whole lower half of the picture is wide empty flat ground with nothing on it. No people, no animals, no text.",
+    "w": 576,
+    "h": 1024,
+    "seed": 27
    }
   ]
  },
  {
-  "id": "s2b",
+  "id": "townside3",
   "os": "ubuntu-24.04",
   "pics": [
    {
-    "id": "s2b",
-    "prompt": "Still from a modern 3D animated feature film, cinematic lighting, highly detailed, expressive acting. Wide shot: the whole room is shaking, books fly out of the shelves and fall through the air, the lights swing, the boy has just jumped out of the bed and holds on to the ladder with wide scared eyes. The boy is exactly the boy from image 1: same face, same messy brown hair, same green hoodie with the white star, same grey cargo pants, red sneakers and brass key on a string. The room is exactly the room from image 2: same green copper walls, same arched windows, same bed, same things.",
-    "w": 432,
-    "h": 768,
-    "seed": 77,
-    "refs": [
-     "ai/refs/hero.png",
-     "ai/refs/home.png"
-    ]
+    "id": "e-townside3",
+    "prompt": "Environment for a stylized 3D animated film with simple rounded toy-like shapes, soft global illumination, cinematic color, highly detailed materials. A narrow street of a strange quiet little town at noon: crooked pastel houses with round windows on both sides, closed shutters, street lamps, clean light stone pavement leading straight away from the camera, bright sun from the upper left, clear sky. Street-level view, camera at the eye height of a child, looking straight ahead, level horizon in the middle of the picture, the whole lower half of the picture is wide empty flat ground with nothing on it. No people, no animals, no text.",
+    "w": 576,
+    "h": 1024,
+    "seed": 3
    }
   ]
  },
  {
-  "id": "s3a",
+  "id": "townside14",
   "os": "ubuntu-24.04",
   "pics": [
    {
-    "id": "s3a",
-    "prompt": "Still from a modern 3D animated feature film, cinematic lighting, highly detailed, expressive acting. The boy stands at the crown window with both hands on the glass, seen from the side, mouth open in shock: outside, very close, the huge dark bow of a giant cargo ship sails straight at the statue. The boy is exactly the boy from image 1: same face, same messy brown hair, same green hoodie with the white star, same grey cargo pants, red sneakers and brass key on a string. The room is exactly the room from image 2: same green copper walls, same arched windows, same bed, same things.",
-    "w": 432,
-    "h": 768,
-    "seed": 5,
-    "refs": [
-     "ai/refs/hero.png",
-     "ai/refs/home.png"
-    ]
+    "id": "e-townside14",
+    "prompt": "Environment for a stylized 3D animated film with simple rounded toy-like shapes, soft global illumination, cinematic color, highly detailed materials. A narrow street of a strange quiet little town at noon: crooked pastel houses with round windows on both sides, closed shutters, street lamps, clean light stone pavement leading straight away from the camera, bright sun from the upper left, clear sky. Street-level view, camera at the eye height of a child, looking straight ahead, level horizon in the middle of the picture, the whole lower half of the picture is wide empty flat ground with nothing on it. No people, no animals, no text.",
+    "w": 576,
+    "h": 1024,
+    "seed": 14
    }
   ]
  },
  {
-  "id": "s3b",
+  "id": "townside27",
   "os": "ubuntu-24.04",
   "pics": [
    {
-    "id": "s3b",
-    "prompt": "Still from a modern 3D animated feature film, cinematic lighting, highly detailed, expressive acting. The boy stands at the crown window with both hands on the glass, seen from the side, mouth open in shock: outside, very close, the huge dark bow of a giant cargo ship sails straight at the statue. The boy is exactly the boy from image 1: same face, same messy brown hair, same green hoodie with the white star, same grey cargo pants, red sneakers and brass key on a string. The room is exactly the room from image 2: same green copper walls, same arched windows, same bed, same things.",
-    "w": 432,
-    "h": 768,
-    "seed": 77,
-    "refs": [
-     "ai/refs/hero.png",
-     "ai/refs/home.png"
-    ]
-   }
-  ]
- },
- {
-  "id": "s4a",
-  "os": "ubuntu-24.04",
-  "pics": [
-   {
-    "id": "s4a",
-    "prompt": "Still from a modern 3D animated feature film, cinematic lighting, highly detailed, expressive acting. Extreme close-up of the boy's face and his hand: he holds the small brass key up in front of him, the key glows with bright golden light that shines on his cheeks and in his big eyes, dark blurred background. The boy is exactly the boy from image 1: same face, same messy brown hair, same green hoodie with the white star.",
-    "w": 432,
-    "h": 768,
-    "seed": 5,
-    "refs": [
-     "ai/refs/hero.png"
-    ]
-   }
-  ]
- },
- {
-  "id": "s4b",
-  "os": "ubuntu-24.04",
-  "pics": [
-   {
-    "id": "s4b",
-    "prompt": "Still from a modern 3D animated feature film, cinematic lighting, highly detailed, expressive acting. Extreme close-up of the boy's face and his hand: he holds the small brass key up in front of him, the key glows with bright golden light that shines on his cheeks and in his big eyes, dark blurred background. The boy is exactly the boy from image 1: same face, same messy brown hair, same green hoodie with the white star.",
-    "w": 432,
-    "h": 768,
-    "seed": 77,
-    "refs": [
-     "ai/refs/hero.png"
-    ]
-   }
-  ]
- },
- {
-  "id": "s5a",
-  "os": "ubuntu-24.04",
-  "pics": [
-   {
-    "id": "s5a",
-    "prompt": "Still from a modern 3D animated feature film, cinematic lighting, highly detailed, expressive acting. The boy runs up the narrow spiral iron staircase, seen from below, he holds the glowing golden key in his raised hand and looks up, golden light on the green copper walls. The boy is exactly the boy from image 1: same face, hair, green hoodie with the white star, red sneakers. The staircase is exactly the staircase from image 2.",
-    "w": 432,
-    "h": 768,
-    "seed": 5,
-    "refs": [
-     "ai/refs/hero.png",
-     "ai/refs/stairs.png"
-    ]
-   }
-  ]
- },
- {
-  "id": "s5b",
-  "os": "ubuntu-24.04",
-  "pics": [
-   {
-    "id": "s5b",
-    "prompt": "Still from a modern 3D animated feature film, cinematic lighting, highly detailed, expressive acting. The boy runs up the narrow spiral iron staircase, seen from below, he holds the glowing golden key in his raised hand and looks up, golden light on the green copper walls. The boy is exactly the boy from image 1: same face, hair, green hoodie with the white star, red sneakers. The staircase is exactly the staircase from image 2.",
-    "w": 432,
-    "h": 768,
-    "seed": 77,
-    "refs": [
-     "ai/refs/hero.png",
-     "ai/refs/stairs.png"
-    ]
-   }
-  ]
- },
- {
-  "id": "s6a",
-  "os": "ubuntu-24.04",
-  "pics": [
-   {
-    "id": "s6a",
-    "prompt": "Still from a modern 3D animated feature film, cinematic lighting, highly detailed, expressive acting. Night. The boy stands on the round golden balcony at the top of the Statue of Liberty's torch, seen from behind his shoulder, and looks at a tall stranger in a long black hooded cloak who stands on the other side of the balcony and holds the golden flame in a glass bottle. The boy is exactly the boy from image 1. The big flame of the torch is gone, only grey smoke rises, city lights far below.",
-    "w": 432,
-    "h": 768,
-    "seed": 5,
-    "refs": [
-     "ai/refs/hero.png"
-    ]
-   }
-  ]
- },
- {
-  "id": "s6b",
-  "os": "ubuntu-24.04",
-  "pics": [
-   {
-    "id": "s6b",
-    "prompt": "Still from a modern 3D animated feature film, cinematic lighting, highly detailed, expressive acting. Night. The boy stands on the round golden balcony at the top of the Statue of Liberty's torch, seen from behind his shoulder, and looks at a tall stranger in a long black hooded cloak who stands on the other side of the balcony and holds the golden flame in a glass bottle. The boy is exactly the boy from image 1. The big flame of the torch is gone, only grey smoke rises, city lights far below.",
-    "w": 432,
-    "h": 768,
-    "seed": 77,
-    "refs": [
-     "ai/refs/hero.png"
-    ]
-   }
-  ]
- },
- {
-  "id": "s7a",
-  "os": "ubuntu-24.04",
-  "pics": [
-   {
-    "id": "s7a",
-    "prompt": "Still from a modern 3D animated feature film, cinematic lighting, highly detailed, expressive acting. Medium shot: the boy sits on the edge of the bed, puts on his left red sneaker and looks angrily and bravely into the camera. The boy is exactly the boy from image 1: same face, same messy brown hair, same green hoodie with the white star, same grey cargo pants, red sneakers and brass key on a string. The room is exactly the room from image 2: same green copper walls, same arched windows, same bed, same things.",
-    "w": 432,
-    "h": 768,
-    "seed": 5,
-    "refs": [
-     "ai/refs/hero.png",
-     "ai/refs/home.png"
-    ]
-   }
-  ]
- },
- {
-  "id": "s7b",
-  "os": "ubuntu-24.04",
-  "pics": [
-   {
-    "id": "s7b",
-    "prompt": "Still from a modern 3D animated feature film, cinematic lighting, highly detailed, expressive acting. Medium shot: the boy sits on the edge of the bed, puts on his left red sneaker and looks angrily and bravely into the camera. The boy is exactly the boy from image 1: same face, same messy brown hair, same green hoodie with the white star, same grey cargo pants, red sneakers and brass key on a string. The room is exactly the room from image 2: same green copper walls, same arched windows, same bed, same things.",
-    "w": 432,
-    "h": 768,
-    "seed": 77,
-    "refs": [
-     "ai/refs/hero.png",
-     "ai/refs/home.png"
-    ]
+    "id": "e-townside27",
+    "prompt": "Environment for a stylized 3D animated film with simple rounded toy-like shapes, soft global illumination, cinematic color, highly detailed materials. A narrow street of a strange quiet little town at noon: crooked pastel houses with round windows on both sides, closed shutters, street lamps, clean light stone pavement leading straight away from the camera, bright sun from the upper left, clear sky. Street-level view, camera at the eye height of a child, looking straight ahead, level horizon in the middle of the picture, the whole lower half of the picture is wide empty flat ground with nothing on it. No people, no animals, no text.",
+    "w": 576,
+    "h": 1024,
+    "seed": 27
    }
   ]
  }
