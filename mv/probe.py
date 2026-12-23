@@ -1,36 +1,19 @@
-"""One try: does a strong open video model (LTX-2.5) answer a program for free, how long does it take, what does it look like."""
-import json, os, re, subprocess, time, traceback
-import random, sys
+"""The same short action in three simple looks: is the behaviour believable when the figure is only a stickman?"""
+import os, re, subprocess, time, random
 src = open("ai/draw.py").read(); a = src.index("def push("); exec(src[a:src.index("for n, p in enumerate")])
 from gradio_client import Client
-log = []
-def say(*x):
-    s = " ".join(str(y) for y in x); print(s, flush=True); log.append(s[:3000])
-P = ("Vertical video. A young woman in a red rain jacket runs along a wet city street at dusk, her steps splash in the puddles, she stops, turns around to the camera, out of breath, and smiles. "
-     "Natural body movement, correct hands and legs, cinematic light, handheld camera follows her.")
-for space in ("Lightricks/LTX-2.5", "hugging-apps/lightricks-ltx-2-5", "jmcdowell87/ltx-2-5"):
+ACT = ("tiptoes to a closed door, stops, leans forward and listens with one ear on the door, slowly opens it a little and peeks inside, then jumps back in fright with both arms in the air and runs away as fast as possible. "
+       "Believable human body language and timing: weight, balance, anticipation, reaction. One continuous shot, static camera, whole body visible, no text.")
+LOOK = {"stickman": "Simple hand-drawn 2D animation on plain white paper. The only character is a black stickman: a round white head with two dot eyes and a small mouth, thin black lines for body, arms and legs. The stickman ",
+        "kresleny": "Simple flat 2D cartoon animation, few soft colors, thick clean outlines, very simple shapes, plain light background. The only character is a small boy with a big round head, dot eyes, yellow shirt and blue trousers. The boy ",
+        "figurka": "Simple 3D animation, a smooth matte clay figure with a round head, two dot eyes, no other details, soft studio light, plain pastel background with a simple wooden door. The figure "}
+c = Client("Lightricks/LTX-2.5", verbose=False); out = []; log = []
+for k, look in LOOK.items():
+    t = time.time()
     try:
-        t = time.time(); c = Client(space, verbose=False); api = c.view_api(return_format="dict"); say("SPACE", space, round(time.time() - t), "s")
-        for name, e in api["named_endpoints"].items():
-            say(name, json.dumps([{k: p.get(k) for k in ("parameter_name", "label", "component", "parameter_default", "parameter_has_default")} | {"type": str((p.get("python_type") or {}).get("type"))[:60]} for p in e["parameters"]])[:2600], "->", [r.get("component") for r in e["returns"]])
-        best = None
-        for name, e in api["named_endpoints"].items():
-            if any("prompt" in str(p.get("parameter_name")) for p in e["parameters"]) and any("ideo" in str(r.get("component")) for r in e["returns"]):
-                best = best or (name, e)
-        if not best: continue
-        kw = {}
-        for p in best[1]["parameters"]:
-            n = p["parameter_name"]
-            if n == "prompt": kw[n] = P
-            elif "width" in n: kw[n] = 576
-            elif "height" in n: kw[n] = 1024
-            elif "duration" in n: kw[n] = 5
-            elif not p.get("parameter_has_default"): kw[n] = None if "mage" in str(p.get("component")) or "udio" in str(p.get("component")) or "ile" in str(p.get("component")) else 7 if "seed" in n else "" if "ext" in str(p.get("component")) else False
-        say("CALL", best[0], json.dumps(kw)[:600]); t = time.time(); r = c.predict(api_name=best[0], **kw); say("ANSWER after", round(time.time() - t), "s", str(r)[:500])
-        m = re.search(r"(/[^'\"\s]+\.mp4)", str(r))
-        if m:
-            subprocess.run(["cp", m.group(1), "/tmp/t-ltx.mp4"]); break
+        r = c.predict(prompt=look + ACT, image_path=None, height=1024, width=576, duration_s=7, seed=11, randomize_seed=False, do_enhance=False, api_name="/run"); m = re.search(r"(/[^'\"\s]+\.mp4)", str(r))
+        subprocess.run(["cp", m.group(1), f"/tmp/u-{k}.mp4"], check=True); out.append(f"/tmp/u-{k}.mp4"); log.append(f"{k}: {time.time() - t:.0f} s")
     except Exception as e:
-        say("FAILED", space, repr(e)[:900])
-open("/tmp/t-ltx.txt", "w").write("\n".join(log))
-push([f for f in ("/tmp/t-ltx.txt", "/tmp/t-ltx.mp4") if os.path.exists(f)], "probe")
+        log.append(f"{k}: FAILED {repr(e)[:400]}")
+    print(log[-1], flush=True)
+open("/tmp/u-log.txt", "w").write("\n".join(log)); push(out + ["/tmp/u-log.txt"], "three looks")
