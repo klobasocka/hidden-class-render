@@ -1,0 +1,13 @@
+name: probe
+on:
+  push: { branches: [mv] }
+permissions: { contents: write }
+env: { GH_TOKEN: "${{ github.token }}" }
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q --break-system-packages gradio_client > /dev/null 2>&1 || pip install -q gradio_client; sudo apt-get install -y -qq ffmpeg > /dev/null 2>&1 || true
+      - run: python3 -u mv/probe.py
