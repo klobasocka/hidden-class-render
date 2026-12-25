@@ -48,3 +48,17 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "res-${{ matrix.m }}", path: "${{ runner.temp }}/res", retention-days: 3 }
+  gather:
+    needs: write
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "res-*", path: "${{ runner.temp }}/all", merge-multiple: true }
+      - run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg) >/dev/null 2>&1 || true
+          cd "$RUNNER_TEMP/all" && ls | head -50
+          for f in *.mp4; do [ -f "$f" ] && ffmpeg -y -loglevel error -i "$f" -vf scale=540:-2 -c:v libx264 -crf 27 -preset fast -c:a aac -b:a 96k "small_$f" </dev/null && rm "$f" || true; done
+          git init -q . && git config user.name stress && git config user.email stress@users.noreply.github.com
+          git checkout -q -b writer-results && git add -A && git commit -qm "writer ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" writer-results

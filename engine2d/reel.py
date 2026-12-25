@@ -87,7 +87,7 @@ def film():
         if p - last[0] >= .12 or p >= 1: last[0] = p; report(step=2, progress=max(.03, p), message="Kreslia sa zábery")
     frames = M.render(OUT, log, tick); report(step=2, progress=1, message="Zábery sú nakreslené", event=f"Nakreslených {frames} obrázkov"); report(step=3, progress=.3, message="Pridávajú sa zvuky a hudba"); SO.mix(F, f"{OUT}/mix.wav", b.get("music", "mystery")); report(step=4, progress=.3, message="Kreslí sa náhľadovka")
     F.surf = None; im = CO.cover(F.st, f"{OUT}/cover.jpg", n if N > 1 else None); M.join(OUT, "final.mp4", f"{OUT}/cover.jpg"); report(step=4, progress=1, message="Náhľadovka je hotová", event="Zvuky, hudba a náhľadovka hotové"); report(step=5, progress=.3, message="Kontrola kvality"); q = check(F.end)
-    j = cv2.imencode(".jpg", cv2.resize(im, (540, 960), interpolation=cv2.INTER_AREA), [1, 80])[1]; report(frame={"i": len(F.st.shots), "jpg": base64.b64encode(j.tobytes()).decode(), "say": "Náhľadovka"})
+    j = cv2.imencode(".jpg", cv2.resize(im, (480, 853), interpolation=cv2.INTER_AREA), [1, 76])[1]; report(frame={"i": len(F.st.shots), "jpg": base64.b64encode(j.tobytes()).decode(), "say": "Náhľadovka"})
     result = {"file": "final.mp4", "duration": q["duration"], "title": title[:120], "shots": len(F.cuts), "problems": q["problems"], "summary": ep["summary"], "episode": n, "a": ep.get("a"), "b": ep.get("b"), "engine": "2d"}
     if q["problems"]: report(status="failed", step=5, message="Kontrola našla chyby: " + ", ".join(q["problems"]), result=result); return 1
     repo, tag = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("TAG")
