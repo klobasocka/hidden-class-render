@@ -134,6 +134,29 @@ ALIAS = {"map": "map_", "elevator": "lift", "bag": "money", "money bag": "money"
 NOT = {"draw", "flame", "hi", "name_of", "night_"}
 import types
 THINGS = {k.rstrip("_"): v for k, v in list(globals().items()) if isinstance(v, types.FunctionType) and v.__module__ == __name__ and v.__code__.co_varnames[:3] == ("c", "t", "a") and k not in NOT}; THINGS["elevator"] = THINGS.pop("lift")
+def learn(name, shapes):
+    """A new thing from plain data, for a story that needs something the kit does not have. Measures: thousandths of a grown-up's height, it stands on 0,0, up is minus.
+    ["poly", colour, roundness, x, y, x, y, ...] ["oval", colour, x, y, rx, ry] ["rect", colour, x, y, w, h, roundness] ["line", colour, width, x, y, x, y, ...] ["text", colour, size, x, y, words]"""
+    name = "".join(ch for ch in str(name).lower().strip() if ch.isalnum() or ch == " ")[:30]; L = []; num = lambda v: max(-3000.0, min(3000.0, float(v)))
+    for q in (shapes.get("shapes") if isinstance(shapes, dict) else shapes) or []:
+        try:
+            k, f = str(q[0]).lower(), str(q[1]); f = f if len(f) == 7 and f[0] == "#" and all(z in "0123456789abcdefABCDEF" for z in f[1:]) else "#9aa6b8"
+            if k == "poly": n = [num(v) for v in q[3:]]; len(n) >= 6 and L.append((k, f, num(q[2]), list(zip(n[::2], n[1::2]))))
+            elif k == "oval": L.append((k, f, *[num(v) for v in q[2:6]]))
+            elif k == "rect": L.append((k, f, *[num(v) for v in (list(q[2:7]) + [0])[:5]]))
+            elif k == "line": n = [num(v) for v in q[3:]]; len(n) >= 4 and L.append((k, f, max(4.0, num(q[2])), list(zip(n[::2], n[1::2]))))
+            elif k == "text": L.append((k, f, num(q[2]), num(q[3]), num(q[4]), str(q[5])[:20]))
+        except Exception: continue
+        if len(L) >= 90: break
+    if not name or not L: return None
+    def made(c, t, a):
+        for q in L:
+            if q[0] == "poly": S(c, q[3], q[1], q[2])
+            elif q[0] == "oval": E(c, q[2], q[3], q[4], q[5], q[1])
+            elif q[0] == "rect": R(c, q[2], q[3], q[4], q[5], q[1], q[6])
+            elif q[0] == "line": D(c, q[3], INK, q[2] + 14, False, 20); D(c, q[3], q[1], q[2], False, 20)
+            else: text(c, q[5], q[3], q[4], q[2], q[1], max(8, q[2] * .16))
+    THINGS[name] = made; ALIAS.pop(name, None); height.cache_clear(); return name
 def name_of(q):
     """The nearest thing we can draw; None when there is none."""
     q = str(q or "").lower().strip().replace("_", " "); q2 = q.replace(" ", ""); a = ALIAS.get(q, "").rstrip("_"); a = "elevator" if a == "lift" else a

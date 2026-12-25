@@ -53,11 +53,19 @@ def old_plan(b, prev):
     """A series that began in the old look (3D) goes on in the new one."""
     L = [f"The series is called {b.get('title')}. {b.get('logline') or ''} {b.get('world_rule') or ''}", "Characters: " + "; ".join(f"{c.get('name')} ({c.get('role') or ''}): {c.get('look') or c.get('want') or ''}"[:160] for c in (b.get("cast") or [])[:6])]
     return " ".join(L)[:2200]
+def hook_of(L):
+    """the first sentences, as many as fit into a title"""
+    o = ""
+    for x in L[:3]:
+        if len(o) + len(x["say"]) + 1 > 86 or x["who"].lower() != "narrator" and o: break
+        o = (o + " " + x["say"]).strip()
+    return o or L[0]["say"][:86]
 MUSIC = {"epic": "epic", "mystery": "mystery", "tension": "horror", "calm": "sad", "funny": "funny", "adventure": "adventure", "horror": "horror", "sad": "sad"}
 def write():
     """The plan of the series (once) and the story of this episode -> OUT/story.json"""
     import writer as W
     os.makedirs(OUT, exist_ok=True); S = JOB.get("settings") or {}; n = int(JOB.get("episode") or 1); N = int(JOB.get("episodes") or 1); L = int(S.get("length") or 60); own = os.environ.get("HC_MODEL"); ask = local_ask(own) if own else site_ask()
+    if isinstance(S.get("story"), dict): return ready_story(S["story"], n)
     report(status="running", step=0, progress=.05, message="Píše sa príbeh", event="Začala výroba – vymýšľa sa príbeh" if not own else "Príbeh píše vlastná AI v štúdiu (trvá asi 25 minút)")
     b = JOB.get("bible") if isinstance(JOB.get("bible"), dict) else None; keep = f"{OUT}/plan.json"; b = json.load(open(keep)) if os.path.exists(keep) else b; hero = hero_of(S); prev = JOB.get("previous") or []
     if not b or b.get("kind") != "2d":
@@ -65,18 +73,28 @@ def write():
         nb = W.make_plan(ask, "\n".join([idea[:4000], *extra]), N, json.dumps({k: v for k, v in hero.items() if k in ("id", "is")}) + (" (keep this name; he or she is first in the cast)" if hero else "") if hero else "", log)
         if hero:                                            # the hero looks as in the profile, whatever the AI said
             c0 = nb["cast"][0] if nb["cast"] else {}; c0 = {**{k: v for k, v in c0.items() if k in ("about", "size")}, **hero, "about": c0.get("about", "")}; nb["cast"] = [c0] + [c for c in nb["cast"][1:] if c["id"].lower() != c0["id"].lower()]
-        nb["music"] = MUSIC.get(S.get("music"), nb["music"]) if S.get("music") not in (None, "", "auto", "epic") else nb["music"]
+        mu = S.get("music"); nb["music"] = MUSIC.get(mu, nb["music"]) if mu not in (None, "", "auto") and not (mu == "epic" and S.get("style") != "2d") else nb["music"]
         if b and prev: nb["title"] = b.get("title") or nb["title"]; nb["past"] = [{"n": i + 1, "title": "", "summary": str(x)[:400], "a": "", "b": "", "won": ""} for i, x in enumerate(prev)]
         nb["world_episode"] = n - 1; b = nb; json.dump(b, open(keep, "w"), ensure_ascii=False); report(event=f"Plán: „{b['title']}“, {len(b['cast'])} postáv", progress=.3, message="Píše sa príbeh")
     st, b, ep = W.write_episode(ask, b, n, N if N > 1 else 99, L, log, keep=f"{OUT}/words.json"); report(step=0, progress=.95, message="Príbeh je hotový")
     json.dump(st, open(f"{OUT}/story.json", "w"), ensure_ascii=False); json.dump(b, open(f"{OUT}/bible.json", "w"), ensure_ascii=False); json.dump(ep, open(f"{OUT}/episode.json", "w"), ensure_ascii=False)
+def ready_story(d, n):
+    """The member brought a finished story (Claude wrote it with our file): nothing is asked, it is only looked over."""
+    import writer as W
+    from film import clean, star
+    report(status="running", step=0, progress=.3, message="Číta sa príbeh", event="Príbeh od Clauda prijatý")
+    shots = [q if isinstance(q, dict) else {"say": str(q)} for q in d.get("shots") or []][:60]; L = [{"who": str(q.get("who") or "narrator"), "say": star(q.get("say"))[0]} for q in shots if q.get("say")]
+    if len(L) < 3: raise RuntimeError("v príbehu chýbajú vety")
+    ab = lambda z: clean(d[z].get("text") if isinstance(d.get(z), dict) else d.get(z) or "")[:44]; t = clean(d.get("episode_title") or d.get("title"))[:60] or "Story"; d = {**d, "shots": shots, "cast": [c for c in d.get("cast") or [] if isinstance(c, dict)][:12]}
+    ep = {"title": t, "lines": L, "a": ab("a"), "b": ab("b"), "summary": clean(d.get("summary"))[:420], "new": []}; b = {"version": 2, "kind": "2d", "title": clean(d.get("title"))[:60] or t, "rule": clean(d.get("rule"))[:160], "music": d.get("music") if d.get("music") in ("mystery", "horror", "funny", "adventure", "sad", "epic") else "mystery", "cast": d["cast"], "past": [{"n": n, "title": t, "summary": ep["summary"], "a": ep["a"], "b": ep["b"], "won": ""}], "world_episode": n, "episodes": [{"title": t}]}
+    for f, x in (("story", d), ("bible", b), ("episode", ep)): json.dump(x, open(f"{OUT}/{f}.json", "w"), ensure_ascii=False)
 def thumb(img, w=270, h=480):
     import cv2; ok, j = cv2.imencode(".jpg", cv2.cvtColor(cv2.resize(img, (w, h), interpolation=cv2.INTER_AREA), cv2.COLOR_RGB2BGR), [1, 72]); return base64.b64encode(j.tobytes()).decode()
 def film():
     import make as M, sound as SO, cv2, cover as CO
     d = json.load(open(f"{OUT}/story.json")); b = json.load(open(f"{OUT}/bible.json")); ep = json.load(open(f"{OUT}/episode.json")); S = JOB.get("settings") or {}; n = int(JOB.get("episode") or 1); N = int(JOB.get("episodes") or 1)
     title = f"{b['title']} – {n}. {ep['title']}" if N > 1 else ep["title"] if ep.get("title") else b["title"]; script = [x["say"] for x in ep["lines"]] + ([f"A: {ep['a']} / B: {ep['b']}"] if ep.get("a") and ep.get("b") else [])
-    report(step=0, progress=1, message="Príbeh je hotový", event=f"Príbeh „{ep['title']}“ – {len(ep['lines'])} viet", bible=b, result={"title": title[:120], "script": script, "summary": ep["summary"], "series_title": b["title"], "episode": n, "a": ep.get("a"), "b": ep.get("b")})
+    report(step=0, progress=1, message="Príbeh je hotový", event=f"Príbeh „{ep['title']}“ – {len(ep['lines'])} viet", bible=b, result={"title": title[:120], "script": script, "summary": ep["summary"], "series_title": b["title"], "episode": n, "a": ep.get("a"), "b": ep.get("b"), "hook": hook_of(ep["lines"])})
     report(step=1, progress=.1, message="Postavy sa učia hovoriť"); F = M.build(d, OUT, S.get("voice") or "am_puck", log); report(step=1, progress=1, message="Hlasy sú hotové", event=f"Hlasy hotové – {round(F.end)} s, {len(F.cuts)} záberov")
     ts = [x[0] for x in F.cuts[1:]] + [F.card or F.end]; seen = set()
     for (t0, i, C), t1 in zip(F.cuts, ts):                  # the storyboard: one picture of every sentence

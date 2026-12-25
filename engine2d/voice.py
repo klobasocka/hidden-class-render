@@ -71,9 +71,12 @@ def say(text, v):
     voice, sp, pit, mel, col = v; t = text.replace("...", ","); t = re.sub(r",\s*([.!?])", r"\1", t); a, sr = engine().create(t, voice=voice, speed=sp, lang="en-gb" if voice[0] == "b" else "en-us"); a = trim(np.asarray(a, np.float32)); a = lively(a, mel); a = np.interp(np.arange(0, len(a) - 1, pit), np.arange(len(a)), a).astype(np.float32) if abs(pit - 1) > .005 else a; a = a / max(1e-6, np.abs(a).max()) * .9; d = len(a) / SR
     ws = text.replace("...", ",").split(); w = np.array([weight(z) for z in ws]); e = settle(np.concatenate([[0], np.cumsum(w) / w.sum()]) * (d - .06), ws, a)
     return colour_(a, col), dict(dur=round(d, 3), words=[[re.sub(r"[^\w'$%&+-]", "", z) or z, round(float(e[i]), 3), round(float(e[i + 1]), 3), z[-1] in ",.!?;:"] for i, z in enumerate(ws)])
+def silent(text):
+    """The times of the words without a voice (for looking at the pictures only)."""
+    ws = text.replace("...", ",").split(); w = np.array([weight(z) for z in ws]); d = max(.7, float(w.sum()) * .114 + .5); e = np.concatenate([[0], np.cumsum(w) / w.sum()]) * d; return np.zeros(int(d * SR), np.float32), dict(dur=round(d, 3), words=[[re.sub(r"[^\w'$%&+-]", "", z) or z, round(float(e[i]), 3), round(float(e[i + 1]), 3), z[-1] in ",.!?;:"] for i, z in enumerate(ws)])
 def voices(st, narrator="am_puck", speed=1.0, log=print):
     """All lines of a story (and of the choice at the end)."""
-    LN, VO = {}, {}; nv = (NARR.get(narrator, narrator), speed, 1.0, 1.22, "")
+    LN, VO = {}, {}; nv = (NARR.get(narrator, narrator), speed, 1.0, 1.22, ""); say = (lambda t, v: silent(t)) if os.environ.get("HC_NOVOICE") else globals()["say"]
     for i, q in enumerate(st.shots):
         LN[i] = VO[i] = None
         if q["say"]: VO[i], LN[i] = say(q["say"], cast_voice(q["who"], nv[0]) if q["who"] is not None else nv)

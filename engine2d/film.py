@@ -22,7 +22,7 @@ class Actor:
     def __init__(s, d, i):
         s.id = str(d.get("id") or d.get("name") or f"p{i}"); s.d = d; s.who = CA.person_of(d) if not re.search(r"\b(living|talking|alive)\b", str(d.get("is", "")).lower()) else None; s.beast = None if s.who else CA.beast_of(d); sz = str(d.get("size") or "").lower()
         if s.who: s.h = P * CA.tallness(d); s.w = s.h * .40 * s.who.get("wide", 1) ** .5; s.col = s.who["shirt"]
-        else: s.k = SIZE.get(sz, 1.0) * (P / 1000); s.h = s.beast["nat"] * s.k; s.w = (min(s.beast.get("wide", 640), 1300) if s.beast["kind"] == "thing" else {"dragon": 900, "snake": 620, "spider": 900, "bird": 640}.get(s.beast["kind"], 600)) * s.k; s.col = s.beast["f"] if s.beast["kind"] != "thing" else "#c08aff"
+        else: s.k = SIZE.get(sz, 1.0) * (P / 1000); s.h = s.beast["nat"] * s.k; s.w = (min(s.beast.get("wide", 640), 1300) if s.beast["kind"] == "thing" else {"dragon": 700, "snake": 620, "spider": 860, "bird": 600}.get(s.beast["kind"], 600)) * s.k; s.col = s.beast["f"] if s.beast["kind"] != "thing" else "#c08aff"
         s.i = i
 def tint(h):                                                # a bright caption colour for a person's words
     r, g, b = [int(h[i:i + 2], 16) for i in (1, 3, 5)]; m = max(r, g, b, 1); return mix("#%02x%02x%02x" % tuple(min(255, int(v * 235 / m)) for v in (r, g, b)), "#ffffff", .42)
@@ -40,7 +40,7 @@ def star(say):
     return " ".join(ws), k, n
 class Story:
     def __init__(s, d):
-        s.d = d; s.title = clean(d.get("title") or "Story"); s.actors = [Actor(x if isinstance(x, dict) else {"id": x, "is": x}, i) for i, x in enumerate(d.get("cast") or [])]; s.by = {a.id.lower(): a for a in s.actors}; s.seed = sum(map(ord, s.title + str(d.get("seed", "")))) % 997; s.shots = []; place, light, on, mood = "street", "day", [], "hook"; r = random.Random(s.seed)
+        s.d = d; s.title = clean(d.get("title") or "Story"); [TH.learn(k, v) for k, v in list((d.get("things") if isinstance(d.get("things"), dict) else {}).items())[:12]]; s.actors = [Actor(x if isinstance(x, dict) else {"id": x, "is": x}, i) for i, x in enumerate(d.get("cast") or [])]; s.by = {a.id.lower(): a for a in s.actors}; s.seed = sum(map(ord, s.title + str(d.get("seed", "")))) % 997; s.shots = []; place, light, on, mood = "street", "day", [], "hook"; r = random.Random(s.seed)
         for i, q in enumerate(d.get("shots") or []):
             q = q if isinstance(q, dict) else {"say": q}; say, k, n = star(q.get("say")); p = ST.name_of(q.get("place")); li = str(q.get("light") or "").lower(); li = next((x for x in ST.SKY if x in li), "night" if "moon" in li or "dusk" in li else "sunset" if "dawn" in li or "evening" in li else None); new = bool(p and p != place) or i == 0
             place = p or place; light = li or (light if not new else ("dark" if place in ST.DARKP else "day")); m = moodof(q.get("mood"), None); mood = m or ("hook" if i < 2 else mood if mood != "hook" else "calm")
@@ -215,12 +215,11 @@ class Take:
     def draw(s, c, t, speak):
         sh = s.speed() * t
         if s.solo:                                          # the world slides under the feet
-            st = ST.still(s.q["place"], s.q["light"], s.st.seed % 40); off = (sh + (s.q["i"] * 377) % BW) % (2 * BW)
+            st = ST.still(s.q["place"], s.q["light"], s.st.seed % 40); B_ = BW - 60; off = (sh + (s.q["i"] * 377) % B_) % (2 * B_); k = st.width() / BW; src = skia.Rect.MakeXYWH(30 * k, 0, st.width() - 60 * k, st.height())          # (the outer edges carry outlines: they are left out)
             for i in range(-1, 3):
-                xx = X0 - off + i * BW + (0 if True else 0)
-                if xx > 1500 or xx + BW < -420: continue
-                if i % 2: c.save(); c.translate(xx + BW, 0); c.scale(-1, 1); put(c, st, 0, Y0, BW + 1, BH); c.restore()
-                else: put(c, st, xx, Y0, BW + 1, BH)
+                xx = X0 - off + i * B_
+                if xx > 1500 or xx + B_ < -420: continue
+                c.save(); c.translate(xx + (B_ if i % 2 else 0), 0); i % 2 and c.scale(-1, 1); c.drawImageRect(st, src, skia.Rect.MakeXYWH(0, Y0, B_ + 1, BH), SMP); c.restore()
         else: ST.place(c, s.q["place"], t, s.q["light"], s.st.seed % 40)
         for z in s.els:
             c.save()
@@ -271,7 +270,7 @@ def direct(T, words, last, r, first):
     elif want in ("medium", "close", "huge"): pick.append(F(want, main or tm))
     elif want: pick.append(F(want))
     elif first: pick.append(F("full") if T.ac or T.th else F("wide"))
-    elif q["new"]: pick.append(F("wide"))
+    elif q["new"]: pick.append(F("full") if last[0] == "wide" or body and len(T.ac) > 1 else F("wide"))
     elif body: pick.append(F("full"))
     elif sp: pick.append(F("medium", sp) if last[0] != "medium" or last[1] is not sp["a"] else F("close", sp))
     elif len(T.els) > 1: pick.append(F("full") if last[0] not in ("full", "wide") else F("close" if strong else "medium", main or tm))
@@ -286,7 +285,7 @@ def direct(T, words, last, r, first):
     if main: more += [F("medium", main), F("close", main)]
     more.append(F("full")); key = lambda f: (f[0], (f[1]["a"] if f[1]["kind"] == "a" else f[1]["t"]) if f[1] else None)
     near = {"wide": 0, "full": 1, "medium": 2, "hand": 3, "thing": 3, "close": 3, "huge": 4}
-    if key(pick[0]) == last and not want: pick[0] = next((f for f in more if key(f) != last and near[f[0]] != near[last[0]]), pick[0])
+    if key(pick[0]) == last and not want and not q["new"] and not (body and len(T.ac) > 1): pick[0] = next((f for f in more if key(f) != last and near[f[0]] != near[last[0]]), pick[0])
     n = 1 if d < 2.05 else 2 if d < 4.1 else 3 if d < 6.4 else 4
     while len(pick) < n:
         c_ = next((f for f in more if key(f) != key(pick[-1]) and (f[1] is not pick[-1][1] or abs(near[f[0]] - near[pick[-1][0]]) > 0) and all(key(f) != key(p) for p in pick)), None) or next((f for f in (F("full"), F("close", main)) if key(f) != key(pick[-1]) and (f[1] or f[0] == "full")), F("full")); more = [m for m in more if m is not c_]; pick.append(c_)
@@ -390,7 +389,9 @@ class Film:
             if u > 0: w = font(150).measureText(q["big"].upper()); g = min(1, 900 / w); c.save(); c.translate(540, 440); c.rotate(-3.5 + .6 * math.sin(T * 2)); c.scale(z * g, z * g); text(c, q["big"].upper(), 0, 60, 150, HOT.get(q["mood"], YEL), 30); c.restore()
     def frame(s, T):
         s.surf = s.surf or skia.Surface(W, H); c = s.surf.getCanvas(); c.restoreToCount(1); c.resetMatrix(); c.clear(0xFF000000)
-        if s.card and T >= s.card: s.choice(c, T - s.card, s.end - s.card)
+        if s.card and T >= s.card:
+            if T - s.card < .62: s.safe(c, s.card - .02, s.at(s.card - .02)); c.restoreToCount(1); c.resetMatrix()
+            s.choice(c, T - s.card, s.end - s.card)
         else:
             j = s.at(T); s.safe(c, T, j); i = s.cuts[j][1]; near = min((abs(T - x[0] - .0) for x in s.cuts if s.takes[x[1]][1].q["new"] and x[2]["t"] == 0 and x[1] > 0), default=9)
             if near < .07: a = s.surf.toarray(colorType=skia.kBGRA_8888_ColorType); a = cv2.blur(a, (int(150 * (1 - near / .07)) | 1, 1)); c.restoreToCount(1); c.resetMatrix(); c.drawImage(skia.Image.fromarray(a.copy(), colorType=skia.kBGRA_8888_ColorType), 0, 0)
@@ -406,13 +407,13 @@ class Film:
         """the end: two ways, the viewers choose"""
         F_ = (("a", "#3a7ac0", 0, s.st.a), ("b", "#c8503a", 1, s.st.b)); L = s.st.shots[-1]; hero = next((a for a in s.st.actors if a.who), s.st.actors[0] if s.st.actors else None)
         for n, f, i, v in F_:
-            k = out((t - .05 - .18 * i) / .28); y0 = i * 960; c.save(); c.clipRect(skia.Rect.MakeXYWH(0, y0, W, 960)); c.translate((1 - k) * (1100 if i else -1100), 0); c.drawRect(skia.Rect.MakeXYWH(0, y0, W, 960), fill(f)); [c.drawPath(poly([(540, y0 + 480), (540 + 1500 * math.cos(q + t * .12), y0 + 480 + 1500 * math.sin(q + t * .12)), (540 + 1500 * math.cos(q + .16 + t * .12), y0 + 480 + 1500 * math.sin(q + .16 + t * .12))]), fill(mix(f, "#ffffff", .14))) for q in [z * PI / 9 for z in range(18)]]
+            k = out((t - .05 - .18 * i) / .28); y0 = i * 960; c.save(); c.clipRect(skia.Rect.MakeXYWH(0, y0, W, 960)); c.translate((1 - k) * (1100 if i else -1100), 0); c.clipRect(skia.Rect.MakeXYWH(0, y0, W, 960)); c.drawRect(skia.Rect.MakeXYWH(0, y0, W, 960), fill(f)); [c.drawPath(poly([(540, y0 + 480), (540 + 1500 * math.cos(q + t * .12), y0 + 480 + 1500 * math.sin(q + t * .12)), (540 + 1500 * math.cos(q + .16 + t * .12), y0 + 480 + 1500 * math.sin(q + .16 + t * .12))]), fill(mix(f, "#ffffff", .14))) for q in [z * PI / 9 for z in range(18)]]
             n_ = TH.name_of(v.get("thing") or v.get("text")); a = s.st.find(v.get("id") or v.get("thing") or "") if not n_ else None; cx, by = 700, y0 + 690
             if n_: h, w, _ = tsize(n_); z = min(470 / h, 560 / w) * P / 1000 * (h / (TH.height(n_)[0] * P / 1000)); b = 1 + .02 * math.sin(t * 5 + i); TH.draw(c, n_, cx, by, z * b, t, .5 + .5 * math.sin(t * 2), words=v.get("words", "?"))
             elif a and a.beast: CA.beast(c, a.beast, cx, by, min(500 / a.beast["nat"], 640 / max(640, a.beast.get("wide", 0))), t, 0, 0, .4 + .3 * math.sin(t * 3), .5, "smug", (0, 0))
             elif a or hero: h_ = a or hero; h_.who and person(c, h_.who, cx, by + 90, 600, AC.act(AC.verb(v.get("do") or v.get("text")), t, d, .8, 600)["p"], {"mood": "grit"})
             p = popk(t, .22 + .2 * i); c.save(); c.translate(215, y0 + (470 if i else 520)); c.scale(p, p); E_ = 150; oval(c, 0, 0, E_, E_, "#fffaf0", 16); text(c, n.upper(), 0, 82, 230, f, 0); c.restore(); tx = clean(v.get("text")).upper(); w = font(92).measureText(tx); g = min(1, 960 / w); c.save(); c.translate(540, y0 + (840 if i else 850)); c.scale(g, g); text(c, tx, 0, 0, 92, "#ffffff", 24); c.restore(); c.restore()
-        c.drawRect(skia.Rect.MakeXYWH(0, 950, W, 20), fill(INK))
+        k = out((t - .05) / .28); c.drawRect(skia.Rect.MakeXYWH(0, 950, W * k, 20), fill(INK))
 LOUD = {"boom", "crash", "scream", "thunder", "explosion", "glass", "roar", "punch", "slam", "bang", "growl"}
 SND = {"scream": "scream", "hit": "punch", "fall": "fall", "knock": "knock", "laugh": None}
 def _loud(T, e): return (SND.get(e["do"]) if e["a"] else {"break": "glass", "explode": "explosion", "fall": None}.get(e["thing_do"]))
