@@ -27,4 +27,4 @@ Vyrába kreslené reely pre stránku Hidden Class na bezplatných strojoch GitHu
 - `chain` – celá výroba so stránkou, ktorá na chvíľu vypadne, s AI, ktorá odpovedá zle, a s GitHubom, ktorý odmietne video. Režim `limit`: AI stránky je minutá a príbeh píše otvorený model priamo na stroji.
 - `writer` – otvorený model napíše niekoľko príbehov z ukážkových nápadov a nakreslí ich; výsledky sú vo vetve `writer-results`.
 
-Písma: Lilita One (OFL), Permanent Marker (Apache 2.0). Hlasy: Kokoro (Apache 2.0). Stojany a staršie 3D epizódy sú v histórii repozitára.
+Písma: Lilita One (OFL), Permanent Marker (Apache 2.0). Hlasy: Kokoro (Apache 2.0). Staršie 3D epizódy sú v histórii repozitára.

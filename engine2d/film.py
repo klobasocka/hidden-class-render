@@ -38,9 +38,19 @@ def star(say):
         if a and (not beg or a > 1 or w.rstrip(".,!?").endswith("*")) and on: on = False
         if c: ws.append(c)
     return " ".join(ws), k, n
+def word_(v): v = v[0] if isinstance(v, (list, tuple)) and v else v; return str(v) if isinstance(v, (str, int, float)) and not isinstance(v, bool) else ""
+def tidy(d):
+    """Whatever a model wrote, everything has the kind it should have."""
+    D_ = lambda q, keys, flags=(): {**{k: word_(q.get(k)) for k in keys if word_(q.get(k))}, **{k: True for k in flags if q.get(k) and str(q[k]).lower() not in ("false", "no", "none", "0")}}; L_ = lambda v: v if isinstance(v, list) else [v] if v else []; o = {k: word_(v) for k, v in d.items() if k not in ("cast", "shots", "a", "b", "cover", "things")}
+    o["cast"] = [D_(c, ("id", "name", "is", "color", "hair", "top", "shirt", "pants", "shoe", "skin", "hat", "size", "eyes", "teeth", "about"), ("glasses", "horns", "beard")) if isinstance(c, dict) else {"id": word_(c), "is": word_(c)} for c in L_(d.get("cast")) if isinstance(c, dict) or word_(c)]; o["shots"] = []
+    for q in L_(d.get("shots")):
+        if not isinstance(q, dict): word_(q) and o["shots"].append({"say": word_(q)}); continue
+        z = D_(q, ("say", "who", "place", "light", "cam", "big", "sound", "mood", "fx", "sign", "text", "secs", "voice")); z["on"] = [D_(e, ("id", "name", "thing", "do", "face", "mood", "with", "holds", "to", "at", "text", "words", "many")) if isinstance(e, dict) else word_(e) for e in L_(q.get("on"))]; z["on"] = [e for e in z["on"] if e]; (z.get("say") or z["on"]) and o["shots"].append(z)
+    for k in ("a", "b"): v = d.get(k); o[k] = D_(v, ("text", "thing", "id", "words", "do")) if isinstance(v, dict) else {"text": word_(v)} if word_(v) else None; o[k] = o[k] if o[k] and o[k].get("text") else None
+    o["cover"] = D_(d["cover"], ("id", "face", "with", "words")) if isinstance(d.get("cover"), dict) else {}; o["things"] = d.get("things") if isinstance(d.get("things"), dict) else {}; return o
 class Story:
     def __init__(s, d):
-        s.d = d; s.title = clean(d.get("title") or "Story"); [TH.learn(k, v) for k, v in list((d.get("things") if isinstance(d.get("things"), dict) else {}).items())[:12]]; s.actors = [Actor(x if isinstance(x, dict) else {"id": x, "is": x}, i) for i, x in enumerate(d.get("cast") or [])]; s.by = {a.id.lower(): a for a in s.actors}; s.seed = sum(map(ord, s.title + str(d.get("seed", "")))) % 997; s.shots = []; place, light, on, mood = "street", "day", [], "hook"; r = random.Random(s.seed)
+        d = tidy(d); s.d = d; s.title = clean(d.get("title") or "Story"); [TH.learn(k, v) for k, v in list((d.get("things") if isinstance(d.get("things"), dict) else {}).items())[:12]]; s.actors = [Actor(x, i) for i, x in enumerate(d["cast"])]; s.by = {a.id.lower(): a for a in s.actors}; s.seed = sum(map(ord, s.title + str(d.get("seed", "")))) % 997; s.shots = []; place, light, on, mood = "street", "day", [], "hook"; r = random.Random(s.seed)
         for i, q in enumerate(d.get("shots") or []):
             q = q if isinstance(q, dict) else {"say": q}; say, k, n = star(q.get("say")); p = ST.name_of(q.get("place")); li = str(q.get("light") or "").lower(); li = next((x for x in ST.SKY if x in li), "night" if "moon" in li or "dusk" in li else "sunset" if "dawn" in li or "evening" in li else None); new = bool(p and p != place) or i == 0
             place = p or place; light = li or (light if not new else ("dark" if place in ST.DARKP else "day")); m = moodof(q.get("mood"), None); mood = m or ("hook" if i < 2 else mood if mood != "hook" else "calm")
@@ -67,7 +77,7 @@ class Story:
             for z in re.findall(r"[A-Za-z']+", do)[1:]:
                 A = A or (s.by.get(z.lower()) if s.by.get(z.lower()) is not a else None); W_ = W_ or (TH.name_of(z) if len(z) > 2 and z.lower() not in ("the", "out", "his", "her", "away", "down", "off") else None)
         v = AC.verb(do) if a else "stand"; W_ = W_ or (DEF.get(v) if v != "throw" or W_ else DEF["throw"] if not A else None)
-        return dict(a=a, t=t, do=v, raw=do.lower(), face=AC.mood(e.get("face") or e.get("mood"), None), at=str(e.get("at") or "").lower(), to=A if A is not a else None, w=W_ if a else None, thing_do=next((z for z in re.findall(r"[a-z]+", do.lower().replace("falls", "fall").replace("opens", "open").replace("shakes", "shake").replace("breaks", "break")) if z in BIGWORD), "still"), words=clean(e.get("text") or e.get("words"))[:26], many=int(e.get("many") or 1) if str(e.get("many") or 1).isdigit() else 1)
+        return dict(a=a, t=t, do=v, raw=do.lower(), face=AC.mood(e.get("face") or e.get("mood"), None), at=str(e.get("at") or "").lower(), to=A if A is not a else None, w=W_ if a else None, thing_do=next((z for z in re.findall(r"[a-z]+", do.lower().replace("falls", "fall").replace("opens", "open").replace("shakes", "shake").replace("breaks", "break")) if z in BIGWORD), "still"), words=clean(e.get("text") or e.get("words"))[:26], many=max(1, min(9, int(e.get("many") or 1))) if str(e.get("many") or 1).isdigit() else 1)
 # ---------------------------------------------------------------- where everybody stands
 FACE = {"scream": "shock", "cry": "sad", "laugh": "happy", "dance": "happy", "cheer": "happy", "hug": "happy", "hit": "angry", "hide": "scared", "shake": "scared", "run": "scared", "fall": "shock", "beg": "sad", "sleep": "calm", "wave": "happy", "smile": "happy", "sneak": "grit", "push": "grit", "pull": "grit", "climb": "grit"}
 MF = {"fear": "scared", "funny": "happy", "happy": "happy", "sad": "sad", "action": "scared", "epic": "shock", "hook": "calm", "rules": "calm", "calm": "calm", "choice": "calm"}

@@ -4,7 +4,7 @@ PAL = {"fear": ("#2a1f5a", "#ff5a4a"), "funny": ("#1f7ac8", "#ffe27a"), "happy":
 STY = {"horror": "fear", "mystery": "hook", "funny": "funny", "adventure": "action", "sad": "sad", "epic": "epic"}
 def words_(c, s, y, f, size=205, wmax=970, rot=-3.0):
     """one or two lines, as big as they can be"""
-    w = s.upper().split(); best = None
+    w = (s.upper().split() or ["WHAT?"])[:9]; best = None
     for k in range(1, len(w) + 1): a, b = " ".join(w[:k]), " ".join(w[k:]); m = max(font(100).measureText(a), font(100).measureText(b) if b else 0); z = min(size, 100 * wmax / m) * (1 if b else .96); best = (z, a, b) if best is None or z > best[0] + 1 else best
     z, a, b = best; c.save(); c.translate(540, y); c.rotate(rot); y0 = 0
     for l in (a, b):
@@ -23,7 +23,7 @@ def cover(st, out, n=None, kind=None):
         if hero.who: h = 1560 if hero.h < 560 else 1700; person(c, hero.who, 370, 1130 + .84 * h, h, pose(la=(-.75, -2.1), ra=(.75, 2.1), lean=-.05, tilt=-.05) if f in ("shock", "scared") else pose(la=(-.6, 1.0), ra=(.9, 1.6), tilt=.04), {"mood": f, "turn": .5, "lx": .7, "ly": -.1, "sweat": .3 if f == "scared" else 0}, ground=False)
         else: s = min(1300 / hero.beast["nat"], 900 / max(640, hero.beast.get("wide", 0) or 640)); CA.beast(c, hero.beast, 380, 1860, s, 1.0, 0, 0, .5 if f != "shock" else 0, .7, f, (.5, 0))
     grad(c, (0, 1380, W, 540), [(0, "#05060f"), (1, "#05060f")], a=0) if False else c.drawRect(skia.Rect.MakeLTRB(0, 1300, W, H), skia.Paint(Shader=skia.GradientShader.MakeLinear([skia.Point(0, 1300), skia.Point(0, H)], [col("#05060f", 0), col("#05060f", .82)])))
-    words_(c, clean(C.get("words")) or (st.shots[0]["say"] if st.shots else st.title), 400, hi_)
+    words_(c, clean(C.get("words")) or next((q["say"] for q in st.shots if q["say"]), "") or st.title, 400, hi_)
     t = st.title.upper(); z = min(120, 100 * 900 / font(100).measureText(t)); c.save(); c.translate(540, 1560); c.rotate(-1.5); w = font(z).measureText(t); R_ = skia.Rect.MakeLTRB(-w / 2 - 44, -z * .98, w / 2 + 44, z * .34); c.drawRoundRect(R_, 26, 26, line(INK, 22)); c.drawRoundRect(R_, 26, 26, fill("#fffaf0")); text(c, t, 0, 0, z, INK); c.restore()
     if n: c.save(); c.translate(540, 1672); s_ = f"PART {n}"; w = font(78).measureText(s_); R_ = skia.Rect.MakeLTRB(-w / 2 - 34, -72, w / 2 + 34, 24); c.drawRoundRect(R_, 22, 22, line(INK, 18)); c.drawRoundRect(R_, 22, 22, fill("#e8443a")); text(c, s_, 0, 0, 78, "#ffffff"); c.restore()
     put(c, edge(), 0, 0, W, H); a = sf.toarray(colorType=skia.kBGRA_8888_ColorType)[:, :, :3]; cv2.imwrite(out, a, [1, 92]); return a
