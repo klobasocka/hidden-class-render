@@ -56,7 +56,12 @@ class Story:
         return s.by.get(q) or next((a for a in s.actors if a.id.lower() in q or q in a.id.lower()), None) or next((a for a in s.actors if q == str(a.d.get("is", "")).lower()), None)
     def entry(s, e, i):
         e = e if isinstance(e, dict) else {"id": str(e)}; nm = str(e.get("id") or e.get("name") or e.get("thing") or ""); do = str(e.get("do") or ""); a = s.find(nm); t = None if a else TH.name_of(nm); w = e.get("with") or e.get("holds") or ""; to = e.get("to") or ""; w = w[0] if isinstance(w, list) and w else w; to = to[0] if isinstance(to, list) and to else to
-        if not a and not t: return None
+        if not a and not t:
+            low = nm.lower().strip()
+            if not low: return None
+            if low in ("i", "me", "hero", "the hero", "narrator", "myself"): a = next((x for x in s.actors if x.who), s.actors[0] if s.actors else None)
+            else: b_ = Actor({"id": nm, "is": nm if CA.person_of({"is": nm}) or any(w in CA.BEASTS or w in CA.KIN for w in low.split()) else "girl" if low.endswith("a") else "boy" if nm[:1].isupper() else ""}, len(s.actors)); a = b_ if b_.d["is"] else None; a and (s.actors.append(a), s.by.update({low: a}))
+            if not a: return None
         vb = AC.verb(do); hand = vb in ("eat", "drink", "read", "hold", "carry", "throw", "give", "take", "phone", "ride", "open", "sit", "sleep") and TH.name_of(w); A, W_ = s.find(to) or (None if hand else s.find(w)), TH.name_of(w) if hand or not s.find(w) else None; W_ = W_ or (TH.name_of(to) if not s.find(to) else None)
         if a and not (A or W_):
             for z in re.findall(r"[A-Za-z']+", do)[1:]:
@@ -135,7 +140,7 @@ def walkin(z, q, solo):
     return z["e"]["do"] in ("walk", "sneak", "run") and solo
 class Take:
     """One shot of the story: who is where, and how all of it looks at the time t."""
-    def __init__(s, st, q, side): s.st, s.q = st, q; s.els = layout(st, q, side); s.ac = [z for z in s.els if z["kind"] == "a"]; s.th = [z for z in s.els if z["kind"] == "t"]; s.go = {z["e"]["do"] for z in s.ac}; s.solo = bool(s.ac) and s.go <= {"walk", "run", "sneak"} and not [z for z in s.th if not z.get("own")]; s.k = .5; s.d = 2.0; s.hero = next((z for e in q["on"] if e["a"] for z in s.ac if z["a"] is e["a"]), None)
+    def __init__(s, st, q, side): s.st, s.q = st, q; s.els = layout(st, q, side); s.ac = [z for z in s.els if z["kind"] == "a"]; s.th = [z for z in s.els if z["kind"] == "t"]; s.go = {z["e"]["do"] for z in s.ac}; s.solo = bool(s.ac) and s.go <= {"walk", "run", "sneak"} and not [z for z in s.th if not z.get("own")]; s.k = .5; s.d = 2.0; s.zmax = 9.0; s.hero = next((z for e in q["on"] if e["a"] for z in s.ac if z["a"] is e["a"]), None)
     def speed(s): return 0.0 if not s.solo else max({"run": 1.45, "walk": .52, "sneak": .26}[g] for g in s.go) * P * (s.hero["dir"] if s.hero else 1)
     def mood(s, z, t):
         e = z["e"]; m = e["face"] or FACE.get(e["do"]) or MF.get(s.q["mood"], "calm"); w = next((o for o in s.ac if o["e"]["do"] == "hit" and o["aim"] is z), None)
@@ -300,7 +305,7 @@ def direct(T, words, last, r, first):
 class Film:
     def __init__(s, story, lines, audio):
         """lines[i]: {"dur", "words": [[word, from, to, stop]]} or None; audio[i]: samples at 24 kHz"""
-        s.st = story if isinstance(story, Story) else Story(story); s.LN, s.VO = lines, audio; s.T0 = {}; s.takes = []; s.cuts = []; s.ev = []; side = {}; t = .10; last = (None, None); r = random.Random(s.st.seed); s.surf = None; n = len(s.st.shots); s.sec = []
+        s.st = story if isinstance(story, Story) else Story(story); s.LN, s.VO = lines, audio; s.T0 = {}; s.takes = []; s.cuts = []; s.ev = []; s.bad = set(); side = {}; t = .10; last = (None, None); r = random.Random(s.st.seed); s.surf = None; n = len(s.st.shots); s.sec = []
         for i, q in enumerate(s.st.shots):
             L = lines[i]; T = Take(s.st, q, side); a = t; loud = q["sound"] or next((x for x in (T.loud(e) for e in q["on"]) if x), None); say = L["dur"] if L else 0; wd = L["words"] if L else []; before = q["sound"] in ("knock", "phone", "bell", "alarm", "ding") and i > 0 and say; lead = .06 if i == 0 else .55 if before else .05
             s.T0[i] = a + lead; e = a + lead + say; tail = (.20 if wd and wd[-1][3] else .10) + (.10 if q["mood"] in ("fear", "sad") else 0); k = None
@@ -361,6 +366,15 @@ class Film:
         if C["rays"] and 0 <= hit_ < 9 and C["z"].get("pos"):  # the shock: rays behind a single face
             pass
         s.over(c, K, t, T)
+    def safe(s, c, T, j):
+        """one picture that cannot be drawn must not cost the film: then the place and the people are shown simply"""
+        try: s.shot(c, T, j)
+        except Exception:
+            if os.environ.get("HC_STRICT"): raise
+            a, K = s.takes[s.cuts[j][1]]; j in s.bad or (s.bad.add(j), print("a shot is shown simply:", j, traceback.format_exc()[-300:], flush=True)); c.restoreToCount(1); c.resetMatrix(); c.clear(0xFF000000); c.save(); c.translate(0, -230)
+            try: K.draw(c, T - a, 0.0)
+            except Exception: pass
+            c.restoreToCount(1); c.resetMatrix()
     def over(s, c, K, t, T):
         q, k = K.q, K.k; fx = q["fx"]; r = random.Random(q["i"])
         if q["light"] == "dark" and q["place"] not in ("space", "moon"): put(c, gloom(), 0, 0, W, H)
@@ -378,7 +392,7 @@ class Film:
         s.surf = s.surf or skia.Surface(W, H); c = s.surf.getCanvas(); c.restoreToCount(1); c.resetMatrix(); c.clear(0xFF000000)
         if s.card and T >= s.card: s.choice(c, T - s.card, s.end - s.card)
         else:
-            j = s.at(T); s.shot(c, T, j); i = s.cuts[j][1]; near = min((abs(T - x[0] - .0) for x in s.cuts if s.takes[x[1]][1].q["new"] and x[2]["t"] == 0 and x[1] > 0), default=9)
+            j = s.at(T); s.safe(c, T, j); i = s.cuts[j][1]; near = min((abs(T - x[0] - .0) for x in s.cuts if s.takes[x[1]][1].q["new"] and x[2]["t"] == 0 and x[1] > 0), default=9)
             if near < .07: a = s.surf.toarray(colorType=skia.kBGRA_8888_ColorType); a = cv2.blur(a, (int(150 * (1 - near / .07)) | 1, 1)); c.restoreToCount(1); c.resetMatrix(); c.drawImage(skia.Image.fromarray(a.copy(), colorType=skia.kBGRA_8888_ColorType), 0, 0)
         c.restoreToCount(1); c.resetMatrix(); put(c, edge(), 0, 0, W, H); ks = sorted(k for k in s.words if k < len(s.st.shots))
         for n_, i in enumerate(ks):

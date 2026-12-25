@@ -13,8 +13,10 @@ else:
     r = done[0]["result"]
     if not (r.get("asset") and r.get("size") and r["size"] == os.path.getsize(sys.argv[2])):
         bad.append(f"the stored file does not fit: {r}")
-    if r["rendered"] != r["shots"]:
-        bad.append(f"{r['shots'] - r['rendered']} shots were not drawn")
+    if not r.get("cover"):
+        bad.append("no thumbnail was stored")
+    if not 15 < r["duration"] < 100:
+        bad.append(f"a strange length: {r['duration']}")
 if any(r.get("status") == "failed" for r in said):
     bad.append("somebody said that it failed")
 info = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_type,width,height", "-of", "json", sys.argv[2]], capture_output=True, text=True).stdout or "{}")

@@ -1,6 +1,6 @@
 """writer.py - the story of an episode, written by a free AI and checked by a program. ask(prompt, max_new, temp, effort) -> text.
 A series is a "bible": {"title", "rule", "music", "cast", "past": [{"n", "title", "summary", "a", "b", "won"}]}; an episode is a story for film.py."""
-import json, re, random
+import json, os, re, random
 import things as TH, cast as CA, stage as ST, acts as AC, sound as SO
 from film import star, clean
 PLACES = ", ".join(ST.PLACES); PEOPLE = ", ".join(CA.PEOPLE); BEASTS = "slime, monster, ghost, shadow, snake, spider, bird, crow, dragon, robot, alien, giant eye, skeleton, cat, dog, wolf, bear, rabbit, mouse, shark, giant hand, living tree"; THINGS = ", ".join(sorted(TH.THINGS)); ACTS = "stand, walk, leave, run, chase, sneak, jump, fall, sit, sleep, wake up, wave, point, hold, carry, take, give, throw, eat, drink, read, knock, open, press, push, pull, climb, hide, cry, laugh, scream, think, dance, hit, hug, beg, look up, look down, look around, shake, shrug, cheer, phone, shh, swim, fly, cook, ride, talk, nod"
@@ -196,8 +196,12 @@ Answer with JSON only: {{"shots": [{len(L)} objects], "a": {{"thing": a thing or
         q.update(say=say, who=x["who"]); out.append(q)
     ab = lambda z: {"text": ep[z], **({k: v for k, v in d[z].items() if k in ("thing", "id")} if isinstance(d.get(z), dict) else {})}
     return {"title": b["title"], "episode_title": ep["title"], "music": b.get("music", "mystery"), "seed": b["title"], "cast": allc, "shots": out, "a": ab("a") if ep["a"] else None, "b": ab("b") if ep["b"] else None, "cover": d.get("cover") if isinstance(d.get("cover"), dict) else {}}
-def write_episode(ask, b, n, last=14, length=60, log=print, more=""):
+def write_episode(ask, b, n, last=14, length=60, log=print, more="", keep=None):
     """-> the story for film.py, and the bible with this episode in it"""
-    ep = write_words(ask, b, n, last, length, log, more); st = make_shots(ask, b, ep, log); st["n"] = n; b = json.loads(json.dumps(b)); have = {c["id"].lower() for c in b["cast"]}; b["cast"] += [c for c in ep["new"] if c["id"].lower() not in have and len(b["cast"]) < 9]; b["past"] = [x for x in b.get("past", []) if x["n"] != n] + [{"n": n, "title": ep["title"], "summary": ep["summary"], "a": ep["a"], "b": ep["b"], "won": ""}]; b["world_episode"] = n; eps = b.setdefault("episodes", [])
+    ep = json.load(open(keep)) if keep and os.path.exists(keep) else None          # (the words were ready when the AI ran out)
+    if not ep:
+        ep = write_words(ask, b, n, last, length, log, more)
+        if keep: json.dump(ep, open(keep, "w"), ensure_ascii=False)
+    st = make_shots(ask, b, ep, log); st["n"] = n; b = json.loads(json.dumps(b)); have = {c["id"].lower() for c in b["cast"]}; b["cast"] += [c for c in ep["new"] if c["id"].lower() not in have and len(b["cast"]) < 9]; b["past"] = [x for x in b.get("past", []) if x["n"] != n] + [{"n": n, "title": ep["title"], "summary": ep["summary"], "a": ep["a"], "b": ep["b"], "won": ""}]; b["world_episode"] = n; eps = b.setdefault("episodes", [])
     while len(eps) < n: eps.append({"title": f"Episode {len(eps) + 1}"})
     eps[n - 1] = {"title": ep["title"], "summary": ep["summary"]}; return st, b, ep

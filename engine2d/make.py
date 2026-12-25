@@ -19,9 +19,11 @@ def render(out, log=print, tick=None):
     with mp.get_context("fork").Pool(cpu) as pool:
         for j, _ in enumerate(pool.imap_unordered(part, [(i, b[i], b[i + 1], out) for i in range(k)], 1)): tick and tick((j + 1) / k)
     open(f"{out}/parts.txt", "w").write("".join(f"file 'part{i}.mp4'\n" for i in range(k))); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{out}/parts.txt", "-c", "copy", f"{out}/silent.mp4"], check=True); [os.remove(f"{out}/part{i}.mp4") for i in range(k)]; log("frames", N, "in", round(time.time() - t), "s"); return N
-def join(out, name="final.mp4"):
+def join(out, name="final.mp4", first=None):
+    """picture + sound at one loudness; first: a thumbnail that is the very first picture (1/30 s), the networks take their cover from there"""
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", f"{out}/mix.wav", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr; gain = -14 - float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{out}/silent.mp4", "-i", f"{out}/mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "fast", "-crf", "22", "-maxrate", "6500k", "-bufsize", "13000k", "-pix_fmt", "yuv420p", "-af", f"aresample=48000,volume={gain:.2f}dB,alimiter=limit=0.84:attack=3:release=80:level=disabled", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", f"{out}/{name}"], check=True)
+    v = ["-i", first, "-filter_complex", "[2:v]scale=1080:1920,setsar=1,format=yuv420p[c];[0:v][c]overlay=0:0:enable='eq(n,0)':eof_action=repeat[v]", "-map", "[v]"] if first else ["-map", "0:v"]
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{out}/silent.mp4", "-i", f"{out}/mix.wav", *v, "-map", "1:a", "-c:v", "libx264", "-preset", "fast", "-crf", "22", "-maxrate", "6500k", "-bufsize", "13000k", "-pix_fmt", "yuv420p", "-af", f"aresample=48000,volume={gain:.2f}dB,alimiter=limit=0.84:attack=3:release=80:level=disabled", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", f"{out}/{name}"], check=True)
 def sheet(fn, times, cols=6, size=(300, 533)):
     ims = [cv2.resize(F.frame(T), size, interpolation=cv2.INTER_AREA) for T in times]; ims += [np.zeros_like(ims[0])] * (-len(ims) % cols); cv2.imwrite(fn, cv2.cvtColor(np.vstack([np.hstack(ims[i:i + cols]) for i in range(0, len(ims), cols)]), cv2.COLOR_RGB2BGR), [1, 87])
 if __name__ == "__main__":

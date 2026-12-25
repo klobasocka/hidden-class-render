@@ -1,6 +1,6 @@
 """cast.py - who can be in a story: people of every kind, creatures built from a few words, and things that are alive."""
 from ink import *
-import ink, things as TH
+import re, ink, things as TH
 from things import O, R, E, S, D, DD, hi, flame
 # ---------------------------------------------------------------- hats (units: head radii, the head is a circle around 0, 0)
 def _b(c, pts, f, o, r=.12, x=0): body(c, [(p + x, q) for p, q in pts], r, f, o)
@@ -41,6 +41,9 @@ def person_of(spec):
     if not k: return None
     w = dict(PEOPLE[k]); hr = str(spec.get("hair") or "").lower(); f = next((v for q, v in HAIR.items() if q in hr), None)
     if f: w["hair"] = f; w["beard"] = f if w.get("beard") else None
+    if re.fullmatch(r"#[0-9a-f]{6}", hr): w["hair"] = hr; w["beard"] = hr if w.get("beard") else None
+    if spec.get("top") in ("mop", "long", "bald", "bun", "pig"): w["top"] = spec["top"]
+    if re.fullmatch(r"#[0-9a-f]{6}", str(spec.get("shoe") or "")): w["shoe"] = spec["shoe"]
     for q in ("long", "bald", "bun", "pig"):
         if q in hr: w["top"] = q
     if spec.get("shirt") or spec.get("color"): w["shirt"] = colour(spec.get("shirt") or spec.get("color"), w["shirt"])

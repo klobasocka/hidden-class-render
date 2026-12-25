@@ -1,8 +1,7 @@
 name: render
-# One 3D episode for the Hidden Class site: story and voice on one machine, the frames drawn with Blender
-# on up to 19 machines at once (CPU), then edited into the video on one machine.
+# One drawn reel for the Hidden Class site: story, voices, drawing, sound, thumbnail - all on one ordinary machine, about ten minutes.
 # Started by the site only. The finished video waits in this run's draft release, which is not public.
-# The steps live in .github/*.sh; the workflow "chain" tests the very same scripts with a site and a network that misbehave.
+# The steps live in .github/*.sh and engine2d/; the workflow "chain" tests the very same scripts with a site and a network that misbehave.
 run-name: "Hidden Class ${{ inputs.video }}"
 on:
   workflow_dispatch:
@@ -10,7 +9,7 @@ on:
       video: { description: "video id on the site", required: true, type: string }
       site: { description: "address of the site", required: true, type: string }
 permissions:
-  contents: write   # the draft release that carries the work files and the finished video
+  contents: write   # the draft release with the finished video
   id-token: write   # proves to the site that this is this repository's workflow
 concurrency: { group: "video-${{ inputs.video }}", cancel-in-progress: false }
 env:
@@ -18,78 +17,19 @@ env:
   SITE: ${{ inputs.site }}
   GH_TOKEN: ${{ github.token }}
   TAG: v-${{ inputs.video }}-${{ github.run_id }}
-  BLENDER_URL: https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz
   PYTHONUNBUFFERED: "1"
-  HC_ASSETS: ${{ github.workspace }}/assets   # rooms, furniture and gear (KayKit, CC0) for the 3D engine
-
 jobs:
-  prepare:
-    runs-on: ubuntu-latest
-    timeout-minutes: 110
-    outputs:
-      parts: ${{ steps.story.outputs.parts }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.11" }
-      - name: Get the job
-        run: bash .github/fetch.sh
-      - name: Story, voice and the split of frames
-        id: story
-        run: bash .github/prepare.sh
-
-  render:
-    needs: prepare
-    runs-on: ubuntu-latest
-    timeout-minutes: 150
-    strategy:
-      fail-fast: false
-      max-parallel: 19
-      matrix:
-        part: ${{ fromJson(needs.prepare.outputs.parts) }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.11" }
-      - uses: actions/cache@v4
-        with: { path: ~/blender, key: blender-5.0.1-pillow-2 }
-      - name: Blender
-        run: bash .github/blender.sh
-      - name: Get the job
-        run: bash .github/fetch.sh
-      - name: Draw this part
-        run: bash .github/draw.sh ${{ matrix.part }}
-
-  # a machine that was lost (it does happen) left a hole: its part is drawn once more before the cut
-  repair:
-    needs: [prepare, render]
-    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.render.result != 'success' }}
+  reel:
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
-      - uses: actions/cache@v4
-        with: { path: ~/blender, key: blender-5.0.1-pillow-2 }
-      - name: Blender
-        run: bash .github/blender.sh
+      - run: echo "RUN_T0=$(date +%s)" >> "$GITHUB_ENV"
       - name: Get the job
         run: bash .github/fetch.sh
-      - name: Draw what is missing
-        env: { PARTS: "${{ needs.prepare.outputs.parts }}" }
-        run: bash .github/draw.sh missing
-
-  finish:
-    needs: [prepare, render, repair]
-    if: ${{ always() && needs.prepare.result == 'success' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.11" }
-      - name: Get the job
-        run: bash .github/fetch.sh
-      - name: Edit, check and store the episode
-        run: bash .github/finish.sh
+      - name: The machine
+        run: bash .github/machine.sh || python "$RUNNER_TEMP/run.py" sorry
+      - name: Story and film
+        run: bash .github/reel.sh
