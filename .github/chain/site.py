@@ -4,7 +4,7 @@ plan of the series comes cut in the middle, the screenplay comes wrapped in talk
 
     python site.py PORT LOG.jsonl
 """
-import base64, collections, http.server, json, sys, threading
+import base64, collections, http.server, json, os, sys, threading
 
 PORT, LOG = int(sys.argv[1]), sys.argv[2]
 JOB = {"video_id": "chaintest", "token": "chain-test-token", "site": f"http://127.0.0.1:{PORT}", "title": "Test", "idea": "", "engine": 2, "episode": 1, "episodes": 3,
@@ -33,6 +33,9 @@ PLAY = {"title": "Three", "summary": "Tom's number falls to three, the lanterns 
         {"line": {"who": "karn", "text": "Good evening, Tom. Again.", "mood": "evil"}, "shot": {"type": "closeup", "on": "karn"}}]}]}
 LINES = {"lines": [{"beat": "s1b2", "who": "mara", "text": "Tom... your wrist!", "mood": "scared", "keep": ""}, {"beat": "s1b3", "who": "tom", "text": "What is happening?!", "mood": "shocked", "keep": "Every lantern turned blue."},
                    {"beat": "s2b1", "who": "tom", "text": "You? ... Who are you?", "mood": "worried", "keep": "But a hooded man was already waiting."}]}
+HERE = os.path.dirname(os.path.abspath(__file__))
+if os.path.exists(os.path.join(HERE, "again.on")):         # an old series that starts again from its first episode (the plan is there, the world is worn)
+    JOB["bible"] = json.load(open(os.path.join(HERE, "again.json"), encoding="utf-8"))
 calls, lock = collections.Counter(), threading.Lock()
 
 
@@ -63,6 +66,13 @@ def model(prompt):
         p["scenes"][1]["beats"][1]["say"] = "But a hooded man waits on the square."
         p["scenes"][1]["beats"].append({"do": [{"who": "tom", "act": "go", "to": "right"}], "card": {"title": "Cliffhanger", "value": "What now?", "kind": "mystery"}})
         return json.dumps({"review": [{"where": "s1b5", "rule": "but", "why": "no obstacle"}], "screenplay": p})
+    if "episode is too short" in prompt[:300]:
+        return json.dumps({"beats": [{"after": "s1b3", "line": {"who": "tom", "text": "Who is there? ... Say something!", "mood": "scared"}, "shot": {"type": "closeup", "on": "tom"}},
+                                     {"after": "s2b2", "say": "Somebody had been there before him.", "shot": {"type": "wide"}}, {"after": "s7b1", "say": "There is no such place."}, 7]})
+    if "too hard" in prompt[:200] and "The plan (JSON):" in prompt:              # an older plan told again in simple English
+        plan = json.loads(prompt[prompt.index("The plan (JSON):") + 16:prompt.rindex("Reply with only JSON")])
+        return json.dumps({**{k: plan.get(k) for k in ("logline", "world_rule", "hidden_rule")},
+                           "episodes": [{**e, "summary": str(e.get("summary") or "")[:300] + " Then the bell rings."} for e in plan["episodes"]]})
     if "spoken lines" in prompt[:200]:
         return json.dumps(LINES)
     return "I cannot help with that."
@@ -103,7 +113,7 @@ class Site(http.server.BaseHTTPRequestHandler):
                 return self.answer(502, json.dumps({"error": "shared @cf/openai/gpt-oss-120b: capacity"}))
             t = model(p)
             note(path="ai", call=k, asked=p[:60], length=len(t))
-            return self.answer(200, json.dumps({"text": t}))
+            return self.answer(200, json.dumps({"text": t, "usage": {"prompt_tokens": len(p) // 4, "completion_tokens": len(t) // 4}, "left": max(0, 9000 - 1200 * k)}))        # the share of today runs out while the editor works
         if self.path == "/api/worker/progress":
             d = json.loads(raw)
             with lock:

@@ -65,22 +65,14 @@ jobs:
       - name: The stories
         env: { M: "${{ matrix.m }}", EFFORT: "${{ inputs.effort }}" }
         run: |
-          pip install -q numpy
-          export ENG="$RUNNER_TEMP/eng"; python .github/stress/unpack.py "$ENG"
-          timeout 19000 python .github/stress/real_writer.py http://127.0.0.1:8080 "$M" "$RUNNER_TEMP/res" "${{ inputs.episodes }}" || true
-          tail -5 "$RUNNER_TEMP/server.txt"
+          pip install -q numpy scipy skia-python opencv-python-headless kokoro-onnx praat-parselmouth soundfile
+          timeout 14000 python .github/stress/write2d.py http://127.0.0.1:8080 "$M" "$RUNNER_TEMP/res" "${{ inputs.episodes }}" || true
+          tail -3 "$RUNNER_TEMP/server.txt"; pkill llama-server || true
+      - name: The films
+        env: { M: "${{ matrix.m }}" }
+        run: |
+          command -v ffmpeg || (sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg)
+          cd "$RUNNER_TEMP/res" && for f in s${M}_*.json; do [ -f "$f" ] || continue; D="$RUNNER_TEMP/w_${f%.json}"; time python "$GITHUB_WORKSPACE/engine2d/make.py" "$f" "$D" film 2>&1 | grep -v -i fontconfig; python "$GITHUB_WORKSPACE/engine2d/make.py" "$f" "$D" stills 2>&1 | tail -3; cp "$D/final.mp4" "${f%.json}.mp4"; cp "$D/stills.jpg" "${f%.json}.jpg"; done; ls -la
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "res-${{ matrix.m }}", path: "${{ runner.temp }}/res", retention-days: 2 }
-  gather:
-    needs: write
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with: { pattern: "res-*", path: "${{ runner.temp }}/all", merge-multiple: true }
-      - run: |
-          cd "$RUNNER_TEMP/all" && ls | head -50
-          git init -q . && git config user.name stress && git config user.email stress@users.noreply.github.com
-          git checkout -q -b writer-results && git add -A && git commit -qm "writer ${{ github.run_id }}"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" writer-results
+        with: { name: "res-${{ matrix.m }}", path: "${{ runner.temp }}/res", retention-days: 3 }
