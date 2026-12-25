@@ -16,7 +16,12 @@ RULES = """HOW A GOOD ONE SOUNDS
 - 3 to 6 lines are spoken by the characters themselves, short, like real people talk.
 - Somewhere in lines 3 to 8 there is a small clue. In the last quarter comes the TWIST: the clue was important, and somebody is not what we believed. It is fair and simple to understand.
 - The last line leaves the hero in the middle of danger. Then the viewers choose between A and B: two different things to do, 2 to 5 words each, both dangerous, both lead somewhere else.
-NOT ALLOWED: "suddenly", "little did I know", "it was all a dream", poetry, long words, blood, killing, guns, brands, real people."""
+NOT ALLOWED: "suddenly", "little did I know", "it was all a dream", poetry, long words, blood, killing, guns, brands, real people.
+
+TWO COMPLETE EPISODES THAT WORKED. Learn how one line leads to the next. Never use their story, their names or their twist.
+EXAMPLE 1, told by the hero: There is a monster under my bed. And he is scared of me. His name is Gus. Gus eats my shoes. But every night, at midnight, Gus hides. [hero] Gus, what are you afraid of? [Gus] The thing in your closet. I laughed. My closet is empty. So Gus gave me one rule. [Gus] If it knocks, do not open. That night, something knocked. [voice] It's Dad. Open the door. It was my dad's voice. But my dad was behind me. Then the closet opened, all by itself. And out came, me. [other me] Thank you for keeping my bed warm. Gus grabbed my hand. [Gus] Run! -> A: Trust Gus. B: Trust the other me.
+EXAMPLE 2, told by somebody else: This dragon has one job. He must eat the princess. But Bob only eats pizza. So the king sent a knight. [king] Kill that lazy dragon! The knight rode for three days. He climbed the tower. And he found this. [Bob] Do you want a slice? [princess] Hey! That is my brother! The knight threw away his sword. But high above them, something fell. A real monster was coming. [princess] Everybody run! They hid in a boat. But the water opened its eyes. [princess] Bob, wake up! He opened one eye. And he smiled. -> A: Trust the dragon. B: Take the sword.
+What they share: line 1 is strange, line 2 turns it around, one person wants one thing, every line happens BECAUSE of the line before it, the characters talk to each other about what is happening right now, and the end is a new danger that nobody expected."""
 def find_json(t):
     """the first whole json object or list in an answer"""
     t = re.sub(r"```(json)?", "", str(t or "")); best = None
@@ -90,6 +95,8 @@ def faults(L, d, b, lo, hi):
         n = len(x["say"].split())
         if n > 13: f.append(f"line {i + 1} is too long ({n} words): split it or cut it")
         if re.search(BAD, x["say"], re.I): f.append(f"line {i + 1} uses a forbidden word: {re.search(BAD, x['say'], re.I)[0]!r}")
+    for i, x in enumerate(L):        # small models let a character read the narrator's lines
+        if x["who"].lower() != "narrator" and re.match(r"(He|She|They|It|The|A|An) ", x["say"]) and not re.search(r"\b(I|I'm|me|my|you|your|we|us|our|this|that|here)\b|[!?]", x["say"], re.I): f.append(f"line {i + 1} is said by {x['who']}, but it sounds like the narrator: let the narrator say it, or let {x['who']} say something to somebody")
     sp = [x for x in L if x["who"].lower() != "narrator"]
     if len(sp) < 2: f.append("the characters never speak: 3 to 6 lines must be said by characters")
     if len(sp) > len(L) * .6: f.append("too many spoken lines: the narrator tells the story")
