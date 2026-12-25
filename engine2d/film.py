@@ -14,6 +14,9 @@ HELD = {"key", "book", "phone", "apple", "bread", "cup", "note", "coin", "gem", 
 DEF = {"eat": "apple", "drink": "cup", "read": "book", "phone": "phone", "throw": "ball", "give": "gift", "hold": None, "carry": "box"}
 BIGWORD = {"open", "break", "burn", "ring", "fall", "drop", "fly", "float", "appear", "vanish", "disappear", "shake", "move", "grow", "shrink", "roll", "glow", "explode", "spin", "close", "still"}
 SEAT = {"bed": 300, "chair": 330, "throne": 420, "couch": 300, "bench": 300, "bathtub": 130, "swing": 260, "box": 270, "rock": 190, "table": 340, "car": 150, "boat": 120, "bike": 330}
+#        in front of it?, everything under this part of its height is inside and is not seen, how high he sits (thousandths)
+INTO = {"rocket": (1, None, 0), "boat": (1, .27, 60), "car": (0, .42, 90), "ufo": (0, .55, 130), "plane": (0, .55, 150), "bathtub": (0, .60, 40), "cauldron": (0, .80, 60), "trash": (0, .85, 120), "box": (0, .80, 20), "suitcase": (0, .75, 20), "bucket": (0, .8, 20), "chest": (0, .55, 20), "well": (0, .40, 60), "bus": (0, .98, 700), "hole": (0, .5, -200)}
+RIDE = {"boat": 250, "car": 250, "bus": 560, "plane": 260, "bike": 170, "rocket": 420, "ufo": 330, "bathtub": 200, "bed": 300, "cauldron": 260, "balloon": 100, "broom": 420, "suitcase": 260, "chair": 330, "trash": 330, "box": 200}
 # ---------------------------------------------------------------- reading the story
 class Actor:
     def __init__(s, d, i):
@@ -54,7 +57,7 @@ class Story:
     def entry(s, e, i):
         e = e if isinstance(e, dict) else {"id": str(e)}; nm = str(e.get("id") or e.get("name") or e.get("thing") or ""); do = str(e.get("do") or ""); a = s.find(nm); t = None if a else TH.name_of(nm); w = e.get("with") or e.get("holds") or ""; to = e.get("to") or ""; w = w[0] if isinstance(w, list) and w else w; to = to[0] if isinstance(to, list) and to else to
         if not a and not t: return None
-        A, W_ = s.find(to) or s.find(w), TH.name_of(w) if not s.find(w) else None; W_ = W_ or (TH.name_of(to) if not s.find(to) else None)
+        vb = AC.verb(do); hand = vb in ("eat", "drink", "read", "hold", "carry", "throw", "give", "take", "phone", "ride", "open", "sit", "sleep") and TH.name_of(w); A, W_ = s.find(to) or (None if hand else s.find(w)), TH.name_of(w) if hand or not s.find(w) else None; W_ = W_ or (TH.name_of(to) if not s.find(to) else None)
         if a and not (A or W_):
             for z in re.findall(r"[A-Za-z']+", do)[1:]:
                 A = A or (s.by.get(z.lower()) if s.by.get(z.lower()) is not a else None); W_ = W_ or (TH.name_of(z) if len(z) > 2 and z.lower() not in ("the", "out", "his", "her", "away", "down", "off") else None)
@@ -79,8 +82,8 @@ def layout(st, q, side):
     near = lambda e: (e["w"] and e["w"] not in HELD) or (e["w"] and e["do"] in ("open", "press", "push", "pull", "knock", "climb", "hide", "sit", "sleep", "ride", "hit", "lookup", "point", "cook"))
     # from left to right: everyone needs his width; a thing that is used stands in front of the one who uses it
     row = []
-    for i, e in enumerate(ac): a = e["a"]; lie = e["do"] in ("sleep", "fall", "swim", "fly"); row.append(dict(e=e, a=a, w=a.w * (1.7 if lie else 1.0), h=a.h * (.42 if e["do"] == "sleep" else .82 if e["do"] in ("sit", "hide", "beg", "ride") else 1.0)))
-    gap = 34 if q["cam"] in ("wide", "") else 18; tight = {"hug": -110, "give": 16, "take": 24, "hit": 10, "phone": 60}
+    for i, e in enumerate(ac): a = e["a"]; lie = a.who is not None and e["do"] in ("sleep", "fall", "swim", "fly", "run"); row.append(dict(e=e, a=a, w=a.w * (1.7 if lie else 1.0), h=a.h * (.42 if e["do"] == "sleep" and a.who else .82 if e["do"] in ("sit", "hide", "beg", "ride") else 1.0)))
+    gap = 34 if q["cam"] in ("wide", "") else 18; tight = {"hug": -110, "give": 16, "take": 24, "hit": 10, "phone": 60}; reach = {"push": 62, "pull": 50, "press": 34, "open": 20, "knock": 40, "hit": 44, "cook": 0}
     for z in row: z["thing"] = None
     for z in list(row):
         e = z["e"]
@@ -98,7 +101,7 @@ def layout(st, q, side):
     for b in small[:2]: h, w, k = tsize(b["t"]); seq.insert(0 if b["at"] == "left" else len(seq) if len(seq) < 2 or b["at"] == "right" else 1, ("t", None, dict(t=b["t"], w=w * min(3, b["many"]), h=h, k=k, own=False, e=b, y=G + 12)))
     for j, (kind, z, t) in enumerate(seq):
         w = max(z["w"], t["w"]) if kind == "on" else z["w"] if kind == "a" else t["w"]
-        if j: pz = seq[j - 1]; g = gap + (tight.get(z["e"]["do"], 0) if kind == "a" and z else 0) + (min(0, tight.get(pz[1]["e"]["do"], 0)) if pz[1] and pz[0] == "a" else 0); g = -26 if (kind == "t" and z is pz[1] and z) or (pz[0] == "t" and pz[1] is z and z) else g; x += g if len(chase) < 2 else 170
+        if j: pz = seq[j - 1]; g = gap + (tight.get(z["e"]["do"], 0) if kind == "a" and z else 0) + (min(0, tight.get(pz[1]["e"]["do"], 0)) if pz[1] and pz[0] == "a" else 0); g = -26 + reach.get((z or pz[1])["e"]["do"], 0) if (kind == "t" and z is pz[1] and z) or (pz[0] == "t" and pz[1] is z and z) else g; x += g if len(chase) < 2 else 170
         cx = x + w / 2; x += w
         if kind != "t": z["x"] = cx
         if kind != "a": t["x"] = cx
@@ -107,13 +110,13 @@ def layout(st, q, side):
     for kind, z, t in seq:
         if kind != "t": z["x"] += off; e = z["e"]; els.append(dict(kind="a", e=e, a=z["a"], x=z["x"], y=G + (0 if z["a"].who else -6), dir=z["dir"], h=z["h"], w=z["w"], seat=0, on=t["t"] if kind == "on" else None)); side[z["a"].id] = -1 if z["x"] < 540 else 1
         if kind != "a": t["x"] += off; els.append(dict(kind="t", e=t["e"], t=t["t"], x=t["x"], y=t["y"], h=t["h"], w=t["w"], k=t["k"], own=z["a"] if z else None, flip=bool(z and z["dir"] > 0 and kind == "t")))
-        if kind == "on": els[-2]["seat"] = SEAT.get(t["t"], t["h"] / P * 1000 * .5) * P / 1000 if e["do"] in ("sit", "sleep", "ride") else 0
+        if kind == "on": els[-2]["into"] = INTO.get(t["t"]) if e["do"] in ("ride", "sit", "hide", "sleep") and not (e["do"] == "hide" and t["t"] in ("box", "suitcase")) else None; els[-2]["seat"] = (RIDE.get(t["t"], t["h"] / P * 1000 * .45) if e["do"] == "ride" else SEAT.get(t["t"], t["h"] / P * 1000 * .5)) * P / 1000 if e["do"] in ("sit", "sleep", "ride") else 0; els[-2]["x"] += {"boat": -70, "car": -20, "bus": 60, "plane": 60}.get(t["t"], 0) * (1 if z["dir"] > 0 else -1) * P / 1000 if e["do"] == "ride" else 0; els[-2].update(seat=els[-2]["into"][2] * P / 1000, box=(t["x"], t["y"], t["w"], t["h"])) if els[-2]["into"] else None
     for z in els:                                            # who looks at whom
         if z["kind"] != "a": continue
         e = z["e"]; o = next((w for w in els if w["kind"] == "a" and w["a"] is e["to"]), None) if e["to"] else None; o = o or next((w for w in els if w["kind"] == "t" and w.get("own") is z["a"] and not z["on"]), None) or (next((w for w in els if w["kind"] == "a" and w is not z), None) if len(ac) > 1 and len(chase) < 2 else None); z["aim"] = o
         if o and e["do"] not in ("leave", "run") and abs(o["x"] - z["x"]) > 20: z["dir"] = 1 if o["x"] > z["x"] else -1
         if not o and e["do"] not in ("leave", "run", "sleep") and any(w["kind"] == "t" for w in els) and not z["on"]: w = min((w for w in els if w["kind"] == "t"), key=lambda w: abs(w["x"] - z["x"])); z["dir"] = 1 if w["x"] >= z["x"] else -1
-    order = lambda z: (0 if z["kind"] == "t" and z["y"] < G and not (z.get("own") and next((w for w in els if w["kind"] == "a" and w["a"] is z["own"] and w["on"] and w["e"]["do"] in ("hide", "ride")), None)) else 1 if z["kind"] == "a" and z["e"]["do"] in ("hide", "ride") else 2 if z["kind"] == "t" and z.get("own") and z["y"] < G else 3 if z["kind"] == "a" and z["a"].beast else 4 if z["kind"] == "a" else 5)
+    order = lambda z: (0 if z["kind"] == "t" and z["y"] < G and not (z.get("own") and next((w for w in els if w["kind"] == "a" and w["a"] is z["own"] and w["on"] and (w["into"][0] == 0 if w.get("into") else w["e"]["do"] == "hide" or w["e"]["do"] == "ride" and w["on"] != "bike")), None)) else 1 if z["kind"] == "a" and (z["into"][0] == 0 if z.get("into") else z["e"]["do"] == "hide" or z["e"]["do"] == "ride" and z["on"] != "bike") else 2 if z["kind"] == "t" and z.get("own") and z["y"] < G else 3 if z["kind"] == "a" and z["a"].beast else 4 if z["kind"] == "a" else 5)
     return sorted(els, key=order)
 # ---------------------------------------------------------------- drawing one of them
 def blinked(t, s): return .04 if (t + s * 1.37) % 3.1 < .10 else 1.0
@@ -146,16 +149,19 @@ class Take:
             elif t < stop: x -= dr * min(sp * (stop - t), 700)
             else: v = "stand"
         if a.who:
-            r = AC.act(v, t, d, k, a.h, has=held or (th and v == "ride"), talk=talk); L = {"mood": m, "turn": .62, "open": blinked(t, a.i)} | r["look"]; lk = r["look"].get("mood"); L["mood"] = e["face"] if e["face"] and v not in ("cry", "laugh", "scream") else (lk or m); L["mood"] = "shock" if m == "shock" and z["e"]["do"] != "hit" else L["mood"]
+            r = AC.act(v, t, d, k, a.h, has=held or (th and v == "ride"), talk=talk); L = {"mood": m, "turn": .62, "open": blinked(t, a.i)} | r["look"]; lk = r["look"].get("mood"); L["mood"] = e["face"] if e["face"] and (v not in ("cry", "laugh", "scream") or v == "scream" and e["face"] == "angry") else (lk or m); L["mood"] = "shock" if m == "shock" and z["e"]["do"] != "hit" else L["mood"]
             if talk > 0 and L["mood"] == "happy" and v != "laugh": L["mood"] = "calm"
             if v in ("walk", "sneak", "leave") and (s.solo or v == "leave" or t < stop): pass
             aim = z["aim"]; dy = 0
             if aim and v in ("stand", "talk", "hold", "take", "give", "beg", "smile", "wave") and "ly" not in r["look"]: ty = aim["y"] - aim["h"] * (.75 if aim["kind"] == "a" else .5); L["ly"] = clamp((ty - (y - a.h * .85)) / 260, -1, 1); L["lx"] = max(.35, L.get("lx", 0)) if abs(aim["x"] - x) > 60 else 0
-            if z["seat"]: S = z["seat"]; dy = -S - (.0 if v == "sleep" else 0) if v == "sleep" else -max(0, S - (.44 - r["p"]["y"]) * a.h)
+            if z["seat"]: S = z["seat"]; dy = -S if v == "sleep" else -S + (.44 - r["p"]["y"]) * a.h - .03 * a.h if v == "ride" else -max(0, S - (.44 - r["p"]["y"]) * a.h)
             if v == "climb" and th: x += -dr * a.h * .10; dy = 0
             hitby = next((o for o in s.ac if o["e"]["do"] == "hit" and o["aim"] is z and o is not z), None); u = clamp((t - k) / .22) * (1 - clamp((t - k - .5) / .5)) if hitby and t > k else 0; x += (hitby["dir"] if hitby else 1) * 90 * u
+            if z.get("into"): bx, by, bw, bh = z["box"]; dy = -z["seat"]; c.save()
+            if z.get("into") and z["into"][1] is None: q_ = P / 1000; jh = ink.joints(r["p"], a.who.get("legs", 1.0), a.who.get("arms", 1.0))["head"]; dy = by - 780 * q_ - y - jh[1] * a.h; x = bx - dr * jh[0] * a.h; c.clipPath(skia.Path().addCircle(bx, by - 780 * q_, 96 * q_), True)
+            elif z.get("into"): c.clipRect(skia.Rect.MakeLTRB(-3000, -3000, 4000, by - bh * z["into"][1]))
             px, py = x + dr * r["dx"] * a.h * (1 if v == "hit" else 0), y + r["dy"] * a.h + dy; spin = r["spin"] + (-.45 * u if hitby and hitby["dir"] != dr else 0) * (1 if hitby else 0)
-            j = person(c, a.who, px, py, a.h, r["p"], L, flip=flip, ground=r["ground"] and not z["seat"], spin=spin); z["pos"] = (px, py); hx, hy = px + dr * j["rh"][0] * a.h, py + j["rh"][1] * a.h; z["hand"] = (hx, hy); top = py + (j["head"][1] - ink.HR * 1.3) * a.h; hxh = px + dr * j["head"][0] * a.h
+            j = person(c, a.who, px, py, a.h, r["p"], L, flip=flip, ground=r["ground"] and not z["seat"], spin=spin); z["pos"] = (px, py); hx, hy = px + dr * j["rh"][0] * a.h, py + j["rh"][1] * a.h; z["hand"] = (hx, hy); top = py + (j["head"][1] - ink.HR * 1.3) * a.h; hxh = px + dr * j["head"][0] * a.h; z.get("into") and c.restore()
             s.item(c, z, held, r["item"], t, hx, hy, px, py)
             kind = "zzz" if v == "sleep" else "love" if v == "hug" else "?" if v == "think" else "lines" if m == "shock" and k <= t < k + .9 and not r["spin"] else "angry" if m == "angry" and v != "hit" else None
             if v == "sleep": hxh, top = px - dr * a.h * .44, py - a.h * .16
@@ -196,6 +202,7 @@ class Take:
         if do == "move": x += 60 * math.sin(t * 2.2)
         if do == "glow" or n in ("gem", "star", "treasure", "trophy"): glow(c, x, y - h * .5, max(h, 160) * (.95 + .08 * math.sin(t * 4)), YEL, .55 if do == "glow" else .28)
         many = max(1, min(5, e["many"]))
+        if v == "press" and ow["a"].h > 0 and h < ow["a"].h * .5: up = ow["a"].h * .47 - h * .4; rect(c, x - z["w"] * .32, y - up, z["w"] * .64, up, "#7a8698", 8, 10); rect(c, x - z["w"] * .44, y - up - 6, z["w"] * .88, 26, "#9aa6b8", 8, 8); y -= up; z["y0"] = up
         for i in range(many): dx = (i - (many - 1) / 2) * min(z["w"] / many if many > 1 else 0, 260); c.save(); c.translate(x + dx, y); sc_ = sc * (1 - .04 * (i % 2)); hh = 0 if do in ("fly", "spin", "roll") else 0; c.translate(0, -h * .5 if do in ("spin", "roll") else 0); c.rotate(rot); c.translate(0, h * .5 if do in ("spin", "roll") else 0); TH.draw(c, n, 0, 0, sc_, t + i * .7, a, flip=z.get("flip", False) and n in ("lever", "chair", "car", "bus", "boat", "plane", "bike", "bathtub", "bed"), words=e["words"] or s.q["words"] or ("?" if n == "sign" else "")); c.restore()
         if do == "burn": [TH.draw(c, "fire", x + (i - 1) * z["w"] * .30, y - h * .25, P / 1000 * 1.1, t + i * .4, 1.0) for i in range(3)]
         if do in ("break", "explode") or v == "hit": burst(c, x, y - h * .5, 260 if do == "explode" else 170, u)
@@ -216,7 +223,7 @@ class Take:
             except Exception as x: os.environ.get("HC_STRICT") and traceback.print_exc()
             c.restore()
 # ---------------------------------------------------------------- the camera
-BODY = {"walk", "run", "jump", "fall", "dance", "throw", "climb", "fly", "swim", "leave", "sneak", "push", "pull", "hit", "hug", "ride", "sleep", "cheer", "sit", "wake", "beg", "give", "carry", "knock"}
+BODY = {"walk", "run", "jump", "fall", "dance", "throw", "climb", "fly", "swim", "leave", "sneak", "push", "pull", "hit", "hug", "ride", "sleep", "cheer", "sit", "wake", "beg", "give", "carry", "knock", "open", "press", "cook", "hide"}
 CAMS = {"wide": "wide", "full": "full", "far": "wide", "group": "full", "medium": "medium", "mid": "medium", "close": "close", "closeup": "close", "close-up": "close", "face": "close", "huge": "huge", "extreme": "huge", "eyes": "huge", "thing": "thing", "object": "thing", "insert": "thing", "detail": "thing"}
 def bound(cx, cy, z, m=1.0, free=False): hw, hh = W / 2 / z * m, H / 2 / z * m; return (cx if free else clamp(cx, X0 + hw, X0 + BW - hw) if 2 * hw < BW else X0 + BW / 2), (clamp(cy, Y0 + hh, Y0 + BH - hh) if 2 * hh < BH else Y0 + BH / 2)
 def look_at(T, kind, z, t):
@@ -229,7 +236,7 @@ def look_at(T, kind, z, t):
     if z["kind"] == "t":
         if z["w"] > 900 or z["h"] > 1000: k = clamp(min(980 / z["w"], 940 / z["h"]), .9, 3)
         else: k = clamp(min(720 / max(z["w"], 60), 700 / max(z["h"], 60)), 1.1, 5.2)
-        x, y = z.get("now", (z["x"], z["y"])); return x, y - z["h"] * .5 + (0 if z["e"]["thing_do"] not in ("fly", "float") else -380) + 150 / k, k
+        x, y = z.get("now", (z["x"], z["y"])); y = z["y"] if z["e"]["thing_do"] in ("fall", "drop") else y; return x, y - z["h"] * .5 + (0 if z["e"]["thing_do"] not in ("fly", "float") else -380) + 150 / k, k
     a = z["a"]; px, py = z.get("pos", (z["x"], z["y"])); v = z["e"]["do"]; lie = v in ("sleep", "fall", "swim", "fly")
     if kind == "hand" and z.get("hand"): n = z["e"]["w"]; h, w, _ = tsize(n) if n else (120, 120, 1); k = clamp(560 / max(h, w, 90), 1.6, 5.0); return z["hand"][0], z["hand"][1] + 110 / k, k
     if a.who:
@@ -238,6 +245,8 @@ def look_at(T, kind, z, t):
         elif lie: hx, hy = px, py - a.h * .5
         else: hx = px + z["dir"] * a.h * {"run": .16, "push": .20, "sneak": .14, "hide": .12}.get(v, .02)
         if lie and v != "sleep": k = clamp(760 / a.h, 1.0, 3.0); return hx, hy + 120 / k, k
+        nt = next((w for w in T.th if w.get("own") is a and w["w"] < 900), None)
+        if kind == "medium" and nt: x0, x1 = min(px - a.w * .5, nt["x"] - nt["w"] / 2), max(px + a.w * .5, nt["x"] + nt["w"] / 2); k = clamp(min(980 / (x1 - x0), 900 / max(a.h, nt["h"] * .8)), 1.0, 2.8); return (x0 + x1) / 2, G - max(a.h, nt["h"] * .8) * .5 + 60 / k, k
         if kind == "medium": k = clamp(600 / (a.h * .52), 1.2, 3.2); return hx + z["dir"] * 60 / k, hy + a.h * .10 + 210 / k, k
         k = clamp((235 if kind == "close" else 370) / R, 1.5, 9); return hx, hy + (150 if kind == "close" else 120) / k, k
     hh = a.h; w = a.w; fy = py - hh * .60
