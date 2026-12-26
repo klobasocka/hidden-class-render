@@ -57,7 +57,7 @@ def make_plan(ask, idea, episodes=14, hero="", log=print):
 
 THE AUTHOR WANTS: {idea}
 {f'THE HERO: {hero}' if hero else ''}
-Make the series out of this wish. Everything in English, in easy words.
+Make the series out of this wish: his people, his places and his rule, when he names them. Everything in English, in easy words.
 
 title: 2 to 4 words that make people curious.
 rule: the one rule or danger of this world, at most 12 words, clear to a 9-year-old.
@@ -86,8 +86,38 @@ Think of five different series first and take the one that would stop a stranger
         seen.add(n.lower()); cast.append({k: v for k, v in {"id": n, "is": clean(c.get("is") or "boy").lower(), "color": clean(c.get("color")).lower(), "hair": clean(c.get("hair")).lower(), "hat": clean(c.get("hat")).lower(), "size": clean(c.get("size")).lower(), "eyes": c.get("eyes"), "teeth": clean(c.get("teeth")).lower(), "about": clean(c.get("about"))[:120]}.items() if v})
     m = str(d.get("music", "")).lower(); return {"version": 2, "kind": "2d", "title": clean(d["title"])[:60], "rule": clean(d.get("rule"))[:160], "wish": clean(d.get("wish"))[:120], "music": next((k for k in SO.STYLES if k in m), "mystery"), "cast": cast, "past": [], "world_episode": 0, "episodes": []}
 # ---------------------------------------------------------------- the words of an episode
-def faults(L, d, b, lo, hi):
-    f = []; ids = {c["id"].lower() for c in b["cast"]}
+# What the author wrote is more than an idea for the plan: how it begins, how it ends, sentences he wants word for word.
+def wish_text(asked, n=1):
+    if not asked: return ""
+    return ("THE AUTHOR ASKED FOR THIS, in his own words. Where he says clearly who, what happens, how it begins or how it ends, do exactly that: it is more important than the rules below. "
+            "The sentences he put in quotes are said word for word. You write everything in English.\n<<<\n" + asked.strip()[:2000] + "\n>>>" + ("\nThis is not the first episode: go on with the story and do not tell its beginning again." if n > 1 else ""))
+plain = lambda s: " ".join(re.sub(r"[^a-z0-9 ]", " ", str(s).lower().replace("'", "").replace("\u2019", "")).split())
+def promises(asked, n=1):
+    """The sentences in quotes and where the author wants them: "first", "last" or "" (anywhere)."""
+    out = []
+    for m in re.finditer("[\"\u201c\u201e]([^\"\u201c\u201d\u201e]{8,260})[\"\u201d\u201c]", asked or ""):
+        q = clean(m[1]); before = re.split("[\"\u201c\u201d\u201e\n]", asked[max(0, m.start() - 70):m.start()])[-1].lower()
+        if len(q.split()) < 3: continue
+        where = "last" if re.search(r"\b(last|end|ends|ending|finish|final|finally)\b|posled|kon[c\u010d]", before) else "first" if re.search(r"\b(first|start|starts|begin|begins|beginning|opening)\b|prv|za[c\u010d]n", before) else ""
+        if n == 1 or where == "last": out.append((q, where))
+    return out
+def broken(L, must):
+    all_ = plain(" ".join(x["say"] for x in L)); f = []
+    for q, w in must:
+        p = plain(q)
+        if w == "first" and not all_.startswith(p): f.append(f'the author wants the episode to begin with exactly these words: "{q}"')
+        elif w == "last" and not all_.endswith(p): f.append(f'the author wants the episode to end with exactly these words: "{q}"')
+        elif not w and p not in all_: f.append(f'the author wants exactly these words in the episode: "{q}"')
+    return f
+def keep_promises(L, must):
+    """The last word belongs to the author: what the model forgot is put where he wanted it."""
+    for q, w in must:
+        if not w or not broken(L, [(q, w)]): continue
+        S = [x.strip() for x in re.split(r"(?<=[.!?]) +", q) if x.strip()]; P = {plain(x) for x in S}; rest = [x for x in L if plain(x["say"]) not in P]; mine = [{"who": "narrator", "say": x} for x in S]
+        L = mine + rest if w == "first" else rest + mine
+    return L
+def faults(L, d, b, lo, hi, must=()):
+    f = broken(L, must); ids = {c["id"].lower() for c in b["cast"]}
     if len(L) < lo: f.append(f"it has {len(L)} lines, it needs {lo} to {hi}")
     if len(L) > hi + 3: f.append(f"it has {len(L)} lines, at most {hi} are allowed")
     if L and len(L[0]["say"].split()) > 10: f.append("line 1 is too long (at most 9 words)")
@@ -104,8 +134,8 @@ def faults(L, d, b, lo, hi):
         if not clean(d.get(z)): f.append(f"the choice {z.upper()} is missing")
         elif len(clean(d[z]).split()) > 7: f.append(f"the choice {z.upper()} is longer than 5 words")
     return f
-def write_words(ask, b, n, last, length=60, log=print, more=""):
-    lo, hi = SECS.get(int(length), (20, 25)); final = n >= last
+def write_words(ask, b, n, last, length=60, log=print, more="", asked=""):
+    lo, hi = SECS.get(int(length), (20, 25)); final = n >= last; must = promises(asked, n)
     head = f"""You write 60-second animated shorts that millions of people watch to the end.
 
 SERIES: {b['title']}
@@ -117,6 +147,7 @@ You may use one new character in an episode when the story needs it.
 WHAT HAPPENED:
 {past_text(b)}
 {more}
+{wish_text(asked, n)}
 {RULES}
 """
     P = head + f"""
@@ -128,7 +159,7 @@ Answer with JSON only:
     for i in range(3):
         d = find_json(ask(P if not best else fix, 2600, .85 if not best else .5, "medium")); L = lines_of(d) if isinstance(d, dict) else []; L = [x for x in L if clean(x["say"])]
         if len(L) < 6: log("no story in the answer, once more"); continue
-        f = faults(L, d, b, lo, hi)
+        f = faults(L, d, b, lo, hi, must)
         if best is None or len(f) <= len(best[2]): best = (d, L, f)
         if not f: break
         log("the story has faults:", "; ".join(f)[:400]); fix = head + "\nThis is a draft of the episode:\n" + json.dumps({"title": best[0].get("title"), "lines": best[1], "a": best[0].get("a"), "b": best[0].get("b"), "summary": best[0].get("summary"), "clue": best[0].get("clue"), "new": best[0].get("new")}, ensure_ascii=False) + "\n\nIt has these faults:\n- " + "\n- ".join(best[2][:9]) + "\nRepair them and keep everything that is good. Answer with the whole JSON in the same form."
@@ -150,10 +181,11 @@ Keep {lo} to {hi} lines, 3 to 10 words each. Answer with JSON only, in the same 
         e = find_json(ask(E, 2400, .5, "medium")); L2 = [x for x in lines_of(e) if clean(x["say"])] if isinstance(e, dict) else []
         if len(L2) >= lo - 2:
             d2 = {**d, **{k: e[k] for k in ("a", "b", "summary") if clean(e.get(k))}}
-            if len(faults(L2, d2, b, lo, hi)) <= len(f): d, L = d2, L2; log("the editor's version is used")
+            if len(faults(L2, d2, b, lo, hi, must)) <= len(f): d, L = d2, L2; log("the editor's version is used")
     except Exception as x: log("no editor:", repr(x)[:160])
+    L = keep_promises(L[:hi + 3], must)
     new = [c for c in (d.get("new") or []) if isinstance(c, dict) and clean(c.get("id")) and clean(c.get("is"))][:2]
-    return {"title": clean(d.get("title"))[:60] or f"Episode {n}", "lines": L[:hi + 3], "a": clean(d.get("a"))[:44], "b": clean(d.get("b"))[:44], "summary": clean(d.get("summary"))[:420], "new": [{"id": clean(c["id"]).split(" ")[0][:14], "is": clean(c["is"]).lower(), "color": clean(c.get("color")).lower(), "about": clean(c.get("about"))[:120]} for c in new]}
+    return {"title": clean(d.get("title"))[:60] or f"Episode {n}", "lines": L, "a": clean(d.get("a"))[:44], "b": clean(d.get("b"))[:44], "summary": clean(d.get("summary"))[:420], "new": [{"id": clean(c["id"]).split(" ")[0][:14], "is": clean(c["is"]).lower(), "color": clean(c.get("color")).lower(), "about": clean(c.get("about"))[:120]} for c in new]}
 # ---------------------------------------------------------------- the pictures of an episode
 def make_shots(ask, b, ep, log=print):
     ids = [c["id"] for c in b["cast"]] + [c["id"] for c in ep["new"]]; L = ep["lines"]; T = "\n".join(f"{i + 1}. [{x['who']}] {x['say']}" for i, x in enumerate(L)); allc = b["cast"] + ep["new"]
@@ -203,11 +235,11 @@ Answer with JSON only: {{"shots": [{len(L)} objects], "a": {{"thing": a thing or
         q.update(say=say, who=x["who"]); out.append(q)
     ab = lambda z: {"text": ep[z], **({k: v for k, v in d[z].items() if k in ("thing", "id")} if isinstance(d.get(z), dict) else {})}
     return {"title": b["title"], "episode_title": ep["title"], "music": b.get("music", "mystery"), "seed": b["title"], "cast": allc, "shots": out, "a": ab("a") if ep["a"] else None, "b": ab("b") if ep["b"] else None, "cover": d.get("cover") if isinstance(d.get("cover"), dict) else {}}
-def write_episode(ask, b, n, last=14, length=60, log=print, more="", keep=None):
+def write_episode(ask, b, n, last=14, length=60, log=print, more="", keep=None, asked=""):
     """-> the story for film.py, and the bible with this episode in it"""
     ep = json.load(open(keep)) if keep and os.path.exists(keep) else None          # (the words were ready when the AI ran out)
     if not ep:
-        ep = write_words(ask, b, n, last, length, log, more)
+        ep = write_words(ask, b, n, last, length, log, more, asked)
         if keep: json.dump(ep, open(keep, "w"), ensure_ascii=False)
     st = make_shots(ask, b, ep, log); st["n"] = n; b = json.loads(json.dumps(b)); have = {c["id"].lower() for c in b["cast"]}; b["cast"] += [c for c in ep["new"] if c["id"].lower() not in have and len(b["cast"]) < 9]; b["past"] = [x for x in b.get("past", []) if x["n"] != n] + [{"n": n, "title": ep["title"], "summary": ep["summary"], "a": ep["a"], "b": ep["b"], "won": ""}]; b["world_episode"] = n; eps = b.setdefault("episodes", [])
     while len(eps) < n: eps.append({"title": f"Episode {len(eps) + 1}"})

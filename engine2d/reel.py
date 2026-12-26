@@ -76,7 +76,7 @@ def write():
         mu = S.get("music"); nb["music"] = MUSIC.get(mu, nb["music"]) if mu not in (None, "", "auto") and not (mu == "epic" and S.get("style") != "2d") else nb["music"]
         if b and prev: nb["title"] = b.get("title") or nb["title"]; nb["past"] = [{"n": i + 1, "title": "", "summary": str(x)[:400], "a": "", "b": "", "won": ""} for i, x in enumerate(prev)]
         nb["world_episode"] = n - 1; b = nb; json.dump(b, open(keep, "w"), ensure_ascii=False); report(event=f"Plán: „{b['title']}“, {len(b['cast'])} postáv", progress=.3, message="Píše sa príbeh")
-    st, b, ep = W.write_episode(ask, b, n, N if N > 1 else 99, L, log, keep=f"{OUT}/words.json"); report(step=0, progress=.95, message="Príbeh je hotový")
+    st, b, ep = W.write_episode(ask, b, n, N if N > 1 else 99, L, log, keep=f"{OUT}/words.json", asked=str(JOB.get("idea") or "").strip()); report(step=0, progress=.95, message="Príbeh je hotový")
     json.dump(st, open(f"{OUT}/story.json", "w"), ensure_ascii=False); json.dump(b, open(f"{OUT}/bible.json", "w"), ensure_ascii=False); json.dump(ep, open(f"{OUT}/episode.json", "w"), ensure_ascii=False)
 def ready_story(d, n):
     """The member brought a finished story (Claude wrote it with our file): nothing is asked, it is only looked over."""

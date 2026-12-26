@@ -10,7 +10,8 @@ IDEAS = ["A girl works in a shop that sells memories. She must never open the la
          "A town where it is forbidden to say the word tomorrow",
          "strasidelne pravidla pre nocneho straznika v muzeu",
          "A boy wakes up in the same bus every day and one passenger is always missing",
-         "My new neighbour is a skeleton and he only wants to make friends"]
+         "My new neighbour is a skeleton and he only wants to make friends",
+         'A bakery where the bread talks at night. The baker is afraid of it, but the bread only wants to be eaten. Start with exactly these words: "Our bread talks when we sleep." End with exactly these words: "Do not close the oven. Somebody is inside."']
 URL, NO, OUT = sys.argv[1].rstrip("/"), int(sys.argv[2]), sys.argv[3]; EPS = int(sys.argv[4]) if len(sys.argv) > 4 else 1
 os.makedirs(OUT, exist_ok=True); book = open(f"{OUT}/story_{NO}.txt", "w"); T0 = time.time()
 def out(*a): s = f"[{(time.time() - T0) / 60:5.1f}] " + " ".join(str(x) for x in a); print(s, flush=True); book.write(s + "\n"); book.flush()
@@ -22,6 +23,6 @@ idea = IDEAS[NO % len(IDEAS)]; out("IDEA:", idea)
 try:
     b = W.make_plan(ask, idea, log=out); out("PLAN:", json.dumps(b, ensure_ascii=False))
     for n in range(1, EPS + 1):
-        st, b, ep = W.write_episode(ask, b, n, 14, int(os.environ.get("LENGTH", 60)), log=out); json.dump(st, open(f"{OUT}/s{NO}_{n}.json", "w"), ensure_ascii=False, indent=1)
+        st, b, ep = W.write_episode(ask, b, n, 14, int(os.environ.get("LENGTH", 60)), log=out, asked=idea); json.dump(st, open(f"{OUT}/s{NO}_{n}.json", "w"), ensure_ascii=False, indent=1)
         out(f"EPISODE {n}: {ep['title']}"); [out(f"  {i + 1:2d}. [{x['who']}] {x['say']}") for i, x in enumerate(ep["lines"])]; out("   A:", ep["a"], "| B:", ep["b"]); out("   summary:", ep["summary"]); b["past"][-1]["won"] = "b" if n % 2 else "a"
 except Exception: out(traceback.format_exc())
