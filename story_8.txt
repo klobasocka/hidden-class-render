@@ -1,0 +1,37 @@
+[  0.0] IDEA: A bakery where the bread talks at night. The baker is afraid of it, but the bread only wants to be eaten. Start with exactly these words: "Our bread talks when we sleep." End with exactly these words: "Do not close the oven. Somebody is inside."
+[  1.4]    (model: 854 read, 278 written, stop, 82 s)
+[  1.4] PLAN: {"version": 2, "kind": "2d", "title": "Midnight Loaf", "rule": "Never open the oven while it is still warm.", "wish": "I want my bakery to be safe and quiet.", "music": "mystery", "cast": [{"id": "Baker", "is": "man", "color": "brown", "hair": "brown", "size": "normal", "about": "Fearful of the bread that talks at night."}, {"id": "Loaf", "is": "bread", "color": "yellow", "size": "small", "eyes": 2, "teeth": "none", "about": "Talks only at night, wants to be eaten."}, {"id": "Oven", "is": "living door", "color": "red", "size": "normal", "about": "Seems friendly but holds a secret."}], "past": [], "world_episode": 0, "episodes": []}
+[  3.6]    (model: 1280 read, 657 written, stop, 136 s)
+[  3.6] the story has faults: line 13 is said by Baker, but it sounds like the narrator: let the narrator say it, or let Baker say something to somebody; too many spoken lines: the narrator tells the story
+[  5.8]    (model: 1746 read, 661 written, stop, 130 s)
+[  7.6]    (model: 1762 read, 513 written, stop, 111 s)
+[  7.6] the editor's version is used
+[  9.0]    (model: 1675 read, 33 written, stop, 81 s)
+[  9.0] the pictures were not usable, once more
+[ 11.5]    (model: 1675 read, 1199 written, stop, 153 s)
+[ 11.5] EPISODE 1: Midnight Loaf
+[ 11.5]    1. [narrator] Our bread talks when we sleep.
+[ 11.5]    2. [narrator] It whispers only after midnight.
+[ 11.5]    3. [Baker] I fear the night loaf.
+[ 11.5]    4. [Loaf] I want to be eaten.
+[ 11.5]    5. [Oven] I keep the heat safe.
+[ 11.5]    6. [narrator] Rule: Never open the oven while it is still warm.
+[ 11.5]    7. [Baker] I follow the rule.
+[ 11.5]    8. [narrator] At midnight, the loaf whispers.
+[ 11.5]    9. [Loaf] Tell the baker I am ready.
+[ 11.5]   10. [Baker] I cannot open the oven now.
+[ 11.5]   11. [Oven] I hum softly, keeping the heat.
+[ 11.5]   12. [narrator] The baker checks the oven's temperature.
+[ 11.5]   13. [narrator] It is still warm.
+[ 11.5]   14. [narrator] The loaf leans toward the door.
+[ 11.5]   15. [Loaf] I will wait.
+[ 11.5]   16. [Oven] I feel the loaf's breath.
+[ 11.5]   17. [narrator] A small crack appears on the oven's door.
+[ 11.5]   18. [Oven] I crack open slightly.
+[ 11.5]   19. [narrator] The baker sees the crack.
+[ 11.5]   20. [Baker] I will open it carefully.
+[ 11.5]   21. [narrator] The loaf pushes against the crack.
+[ 11.5]   22. [Loaf] I am ready.
+[ 11.5]   23. [Oven] Do not close the oven. Somebody is inside.
+[ 11.5]    A: Open the oven | B: Close the oven
+[ 11.5]    summary: The baker follows the rule, but the oven cracks, revealing a hidden voice. The loaf and oven team up, forcing the baker to choose his next move.

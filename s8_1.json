@@ -1,0 +1,446 @@
+{
+ "title": "Midnight Loaf",
+ "episode_title": "Midnight Loaf",
+ "music": "mystery",
+ "seed": "Midnight Loaf",
+ "cast": [
+  {
+   "id": "Baker",
+   "is": "man",
+   "color": "brown",
+   "hair": "brown",
+   "size": "normal",
+   "about": "Fearful of the bread that talks at night."
+  },
+  {
+   "id": "Loaf",
+   "is": "bread",
+   "color": "yellow",
+   "size": "small",
+   "eyes": 2,
+   "teeth": "none",
+   "about": "Talks only at night, wants to be eaten."
+  },
+  {
+   "id": "Oven",
+   "is": "living door",
+   "color": "red",
+   "size": "normal",
+   "about": "Seems friendly but holds a secret."
+  },
+  {
+   "id": "O",
+   "is": "living oven door",
+   "color": "red",
+   "about": "The oven is not just a door; it has feelings and a hidden agenda."
+  }
+ ],
+ "shots": [
+  {
+   "place": "kitchen",
+   "light": "night",
+   "on": [
+    {
+     "id": "Bread",
+     "do": "talk",
+     "face": "happy"
+    }
+   ],
+   "cam": "medium",
+   "sound": "",
+   "big": "",
+   "mood": "calm",
+   "say": "Our bread *talks* when we sleep.",
+   "who": "narrator"
+  },
+  {
+   "place": "kitchen",
+   "light": "night",
+   "on": [
+    {
+     "id": "Bread",
+     "do": "whisper",
+     "face": "sad"
+    }
+   ],
+   "cam": "close",
+   "sound": "whisper",
+   "big": "",
+   "mood": "fear",
+   "say": "It *whispers* only after midnight.",
+   "who": "narrator"
+  },
+  {
+   "place": "kitchen",
+   "light": "night",
+   "on": [
+    {
+     "id": "Baker",
+     "do": "stand",
+     "face": "scared"
+    }
+   ],
+   "cam": "full",
+   "sound": "",
+   "big": "",
+   "mood": "fear",
+   "say": "I *fear* the night loaf.",
+   "who": "Baker"
+  },
+  {
+   "place": "kitchen",
+   "light": "night",
+   "on": [
+    {
+     "id": "Bread",
+     "do": "want",
+     "face": "sad"
+    }
+   ],
+   "cam": "medium",
+   "sound": "",
+   "big": "",
+   "mood": "calm",
+   "say": "I *want* to be eaten.",
+   "who": "Loaf"
+  },
+  {
+   "place": "kitchen",
+   "light": "night",
+   "on": [
+    {
+     "id": "Oven",
+     "do": "stand",
+     "face": "calm"
+    }
+   ],
+   "cam": "medium",
+   "sound": "",
+   "big": "",
+   "mood": "calm",
+   "say": "I *keep* the heat safe.",
+   "who": "Oven"
+  },
+  {
+   "place": "kitchen",
+   "light": "night",
+   "on": [
+    {
+     "id": "Oven",
+     "do": "stand",
+     "face": "calm"
+    }
+   ],
+   "cam": "wide",
+   "sound": "",
+   "big": "NEVER",
+   "mood": "rules",
+   "say": "*Rule*: Never open the oven while it is still warm.",
+   "who": "narrator"
+  },
+  {
+   "place": "kitchen",
+   "light": "night",
+   "on": [
+    {
+     "id": "Baker",
+     "do": "stand",
+     "face": "calm"
+    }
+   ],
+   "cam": "full",
+   "sound": "",
+   "big": "",
+   "mood": "rules",
+   "say": "I *follow* the rule.",
+   "who": "Baker"
+  },
+  {
+   "place": "kitchen",
+   "light": "night",
+   "on": [
+    {
+     "id": "Bread",
+     "do": "whisper",
+     "face": "sad"
+    }
+   ],
+   "cam": "close",
+   "sound": "whisper",
+   "big": "",
+   "mood": "fear",
+   "say": "At midnight, the loaf *whispers*.",
+   "who": "narrator"
+  },
+  {
+   "place": "kitchen",
+   "light": "night",
+   "on": [
+    {
+     "id": "Bread",
+     "do": "talk",
+     "face": "sad"
+    }
+   ],
+   "cam": "medium",
+   "sound": "",
+   "big": "",
+   "mood": "calm",
+   "say": "*Tell* the baker I am ready.",
+   "who": "Loaf"
+  },
+  {
+   "place": "kitchen",
+   "light": "night",
+   "on": [
+    {
+     "id": "Baker",
+     "do": "stand",
+     "face": "sad"
+    }
+   ],
+   "cam": "full",
+   "sound": "",
+   "big": "",
+   "mood": "fear",
+   "say": "I *cannot* open the oven now.",
+   "who": "Baker"
+  },
+  {
+   "place": "kitchen",
+   "light": "night",
+   "on": [
+    {
+     "id": "Oven",
+     "do": "hum",
+     "face": "calm"
+    }
+   ],
+   "cam": "medium",
+   "sound": "hum",
+   "big": "",
+   "mood": "calm",
+   "say": "I *hum* softly, keeping the heat.",
+   "who": "Oven"
+  },
+  {
+   "place": "kitchen",
+   "light": "night",
+   "on": [
+    {
+     "id": "Baker",
+     "do": "look",
+     "face": "calm"
+    }
+   ],
+   "cam": "full",
+   "sound": "",
+   "big": "",
+   "mood": "calm",
+   "say": "The baker *checks* the oven's temperature.",
+   "who": "narrator"
+  },
+  {
+   "place": "kitchen",
+   "light": "night",
+   "on": [
+    {
+     "id": "Oven",
+     "do": "still",
+     "face": "calm"
+    }
+   ],
+   "cam": "medium",
+   "sound": "",
+   "big": "",
+   "mood": "calm",
+   "say": "It is still *warm*.",
+   "who": "narrator"
+  },
+  {
+   "place": "kitchen",
+   "light": "night",
+   "on": [
+    {
+     "id": "Bread",
+     "do": "lean",
+     "face": "sad"
+    }
+   ],
+   "cam": "medium",
+   "sound": "",
+   "big": "",
+   "mood": "fear",
+   "say": "The loaf *leans* toward the door.",
+   "who": "narrator"
+  },
+  {
+   "place": "kitchen",
+   "light": "night",
+   "on": [
+    {
+     "id": "Bread",
+     "do": "stand",
+     "face": "sad"
+    }
+   ],
+   "cam": "medium",
+   "sound": "",
+   "big": "",
+   "mood": "calm",
+   "say": "I will *wait*.",
+   "who": "Loaf"
+  },
+  {
+   "place": "kitchen",
+   "light": "night",
+   "on": [
+    {
+     "id": "Oven",
+     "do": "feel",
+     "face": "calm"
+    }
+   ],
+   "cam": "medium",
+   "sound": "",
+   "big": "",
+   "mood": "calm",
+   "say": "I *feel* the loaf's breath.",
+   "who": "Oven"
+  },
+  {
+   "place": "kitchen",
+   "light": "night",
+   "on": [
+    {
+     "id": "Oven",
+     "do": "break",
+     "face": "calm"
+    }
+   ],
+   "cam": "medium",
+   "sound": "creak",
+   "big": "",
+   "mood": "action",
+   "say": "A small *crack* appears on the oven's door.",
+   "who": "narrator"
+  },
+  {
+   "place": "kitchen",
+   "light": "night",
+   "on": [
+    {
+     "id": "Oven",
+     "do": "open",
+     "face": "calm"
+    }
+   ],
+   "cam": "medium",
+   "sound": "creak",
+   "big": "",
+   "mood": "action",
+   "say": "I *crack* open slightly.",
+   "who": "Oven"
+  },
+  {
+   "place": "kitchen",
+   "light": "night",
+   "on": [
+    {
+     "id": "Baker",
+     "do": "look",
+     "face": "scared"
+    }
+   ],
+   "cam": "full",
+   "sound": "",
+   "big": "",
+   "mood": "fear",
+   "say": "The baker *sees* the crack.",
+   "who": "narrator"
+  },
+  {
+   "place": "kitchen",
+   "light": "night",
+   "on": [
+    {
+     "id": "Baker",
+     "do": "open",
+     "face": "calm"
+    }
+   ],
+   "cam": "full",
+   "sound": "creak",
+   "big": "",
+   "mood": "action",
+   "say": "I will *open* it carefully.",
+   "who": "Baker"
+  },
+  {
+   "place": "kitchen",
+   "light": "night",
+   "on": [
+    {
+     "id": "Bread",
+     "do": "push",
+     "face": "sad"
+    }
+   ],
+   "cam": "medium",
+   "sound": "push",
+   "big": "",
+   "mood": "action",
+   "say": "The loaf *pushes* against the crack.",
+   "who": "narrator"
+  },
+  {
+   "place": "kitchen",
+   "light": "night",
+   "on": [
+    {
+     "id": "Bread",
+     "do": "stand",
+     "face": "sad"
+    }
+   ],
+   "cam": "medium",
+   "sound": "",
+   "big": "",
+   "mood": "calm",
+   "say": "I am *ready*.",
+   "who": "Loaf"
+  },
+  {
+   "place": "kitchen",
+   "light": "night",
+   "on": [
+    {
+     "id": "Oven",
+     "do": "open",
+     "face": "calm"
+    }
+   ],
+   "cam": "medium",
+   "sound": "creak",
+   "big": "SOMEONE",
+   "mood": "action",
+   "say": "Do not close the oven. Somebody is *inside*.",
+   "who": "Oven"
+  }
+ ],
+ "a": {
+  "text": "Open the oven",
+  "thing": "Oven"
+ },
+ "b": {
+  "text": "Close the oven",
+  "thing": "Door"
+ },
+ "cover": {
+  "id": "Bread",
+  "face": "sad",
+  "with": "Oven",
+  "words": "BEWARE OF"
+ },
+ "n": 1
+}
